@@ -1,0 +1,1464 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-29T20:47:10.267015+00:00",
+  "window": {
+    "start": "2026-11-28",
+    "end": "2026-11-30"
+  },
+  "topic": {
+    "id": "eeg-methods",
+    "label": "EEG & Signal Methods",
+    "description": "EEG signal processing, sleep staging, neural time series, modeling, and practical analysis methods."
+  },
+  "raw_count": 30,
+  "retrieved_source_counts": {
+    "pubmed": 92,
+    "biorxiv": 7,
+    "medrxiv": 0,
+    "arxiv": 0
+  },
+  "raw_source_counts": {
+    "pubmed": 24,
+    "biorxiv": 6
+  },
+  "prefiltered_count": 28,
+  "analyzed_count": 28,
+  "configured_max_analyzed": 40,
+  "count": 28,
+  "featured_count": 25,
+  "source_counts": {
+    "biorxiv": 6,
+    "pubmed": 22
+  },
+  "errors": {},
+  "ai": {
+    "requested": true,
+    "enabled": true,
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "ranked_count": 28,
+    "newly_ranked": 21,
+    "newly_summarized": 21,
+    "digest_count": 28,
+    "digest_min": 28,
+    "digest_max": 28,
+    "digest_score_threshold": 0,
+    "rank_prompt_version": "paperdaily-ranking-v1-2026-08",
+    "summary_prompt_version": "paperdaily-summary-v3-2026-08",
+    "errors": [],
+    "status": "active",
+    "profile_hash": "499752acfd365ca78e2d",
+    "usage": {
+      "requests": 7,
+      "prompt_tokens": 19046,
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 17254,
+      "completion_tokens": 3947,
+      "total_tokens": 22993
+    },
+    "pricing_cny_per_million": {
+      "currency": "CNY",
+      "unit_tokens": 1000000,
+      "input_cache_hit": 0.02,
+      "input_cache_miss": 1.0,
+      "output": 2.0
+    },
+    "run_cost_cny": 0.025184,
+    "billing": {
+      "currency": "CNY",
+      "run_usage": {
+        "requests": 7,
+        "prompt_tokens": 19046,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 17254,
+        "completion_tokens": 3947,
+        "total_tokens": 22993
+      },
+      "run_cost_cny": 0.025184,
+      "daily_usage": {
+        "requests": 7,
+        "prompt_tokens": 19046,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 17254,
+        "completion_tokens": 3947,
+        "total_tokens": 22993
+      },
+      "daily_cost_cny": 0.025184,
+      "pricing_cny_per_million": {
+        "currency": "CNY",
+        "unit_tokens": 1000000,
+        "input_cache_hit": 0.02,
+        "input_cache_miss": 1.0,
+        "output": 2.0
+      }
+    },
+    "configured_max_analyzed": 40,
+    "analyzed_count": 28
+  },
+  "papers": [
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.27.765080",
+      "title": "Do EEG models fit users or actions? Zero-calibration BCI and limits of cross-user transfer",
+      "abstract": "A brain-computer interface (BCI) that decodes movement must be able to add commands. The gold standard is zero calibration: a new action, learned once from existing users, works for a new user who has given no labelled data. We define this onboarding problem formally, measure it under a pre-specified protocol on four motor-imagery vocabularies, from coarse (hands, feet, tongue) to fine (individual fingers), and use what we find to build a decoder that meets it on fingers. EEG foundation models tend to fit users over actions: frozen LaBraM, CBraMod and REVE identify the person within a session with 88-99% accuracy, and the identity code survives adapters and full fine-tuning. Yet on five-finger imagery no frozen foundation model recognises a newly added finger in an unseen user above 0.60 AUROC. We reveal specific causes to this failure. Frozen pretraining loses to task-supervised training on fine vocabularies; part of the finger information sits in slow (0.3-3 Hz) activity; a softmax readout starves a new class that is outnumbered 7- to 35-fold; and users and sessions shift the embedding. We built a decoder with one component per cause: a task-trained two-band encoder, a prototype readout, and label-free per-user re-centering. On five-finger imagery the decoder reaches 0.705 AUROC in an unseen user, against 0.613 for its pre-specified comparator (8/8 users, = 0.0078), and is ahead of every frozen foundation model in every user. Removing the slow-band pathway costs 0.080 AUROC, pointing to low-frequency activity, below the 8-32 Hz band motor-imagery decoders usually use, as a carrier of finger information that transfers between people. For neuroscience, large pretrained EEG representations are dominated by individual signatures rather than by the shared motor code. For BCI, fine-grained, calibration-free control becomes reachable once decoders are built against that structure.",
+      "authors": [
+        "Bharadwaj, T.",
+        "Parsana, U.",
+        "Venkat, G."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.27.765080",
+      "url": "https://doi.org/10.64898/2026.11.27.765080",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 72,
+        "ai": {
+          "score": 94,
+          "topic": "Zero-calibration cross-user EEG transfer",
+          "reason": "Directly addresses user calibration from small labeled data, cross-dataset EEG transfer, and lightweight decoders—core interests.",
+          "summary": "Formalized the zero-calibration BCI onboarding problem and tested cross-user transfer across four motor-imagery vocabularies, finding that frozen EEG foundation models fit users rather than actions (88-99% identity decoding but ≤0.60 AUROC for a newly added finger in unseen users). A decoder combining a task-trained two-band encoder, prototype readout, and label-free per-user re-centering reached 0.705 AUROC on five-finger imagery in unseen users versus 0.613 for its comparator, with the slow 0.3-3 Hz band contributing 0.080 AUROC.",
+          "keywords": [
+            "brain-computer interface",
+            "zero-calibration decoding",
+            "EEG foundation models",
+            "motor imagery",
+            "cross-user transfer"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106799",
+      "title": "Seizure detection using multiple wearable sensors and multi-class linear discriminant analysis.",
+      "abstract": "Reliably detect a range of seizure types using multiple physiological sensors and multi-class linear discriminant analysis (LDA). We instrumented epilepsy patients with a 3-axis accelerometer, a microphone, and electrodermal-activity, electromyography and electrocardiograph sensors. Epileptologists reviewed concurrently recorded video- electroencephalography to identify seizure events. We also time-stamped periods of normal activities (eating, sleeping, etc.). We post-processed the data into 5-s epochs of multiple features from each sensor to train several LDAs: seizure vs non-seizure, vs multiple activity classes, vs sleep and vs movement. We then coupled the LDAs with Bayesian inference to detect seizures relative to normal activities. We recorded 66 epileptic seizures across 16 patients with diverse seizure types. Non-seizure data separated well from seizure data, with sleep and movement data often separating perfectly. Median detection sensitivity was 95% for both multi-class and seiz-nonseiz LDA, although the latter had lower false alarms (0.003/h vs 0.14/h). Seizures were detected perfectly against sleep data for 9 of 14 patients, with zero false alarms for 11 of 14. Multiple physiological sensors combined with LDA and Bayesian inference can form the basis of reliable seizure detectors. Strong separation of sleep and movement data from seizure data enables user-selectable modes for long-duration activities. Batch LDA updating using patient-labeled seizures and false alarms will improve detector performance during real-world use. Our work supports the hypothesis that multiple wearable sensors, coupled with multi-class LDA, can detect and chronicle a broad range of seizure types.",
+      "authors": [
+        "Erik J Kobylarz",
+        "James H Lever",
+        "Laura Ray",
+        "Susan Taylor",
+        "David McCarthy"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-11-29",
+      "journal": "Clinical neurophysiology practice",
+      "doi": "10.1016/j.cnp.2026.10.009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106799/",
+      "categories": [],
+      "keywords": [
+        "Epilepsy",
+        "Machine learning",
+        "Multi-class LDA",
+        "Seizure detection",
+        "Wearable devices"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 22,
+        "ai": {
+          "score": 80,
+          "topic": "Multimodal wearable seizure detection LDA",
+          "reason": "Lightweight multi-class LDA with ACC/EMG/EDA sensors for seizure vs sleep/activity classification—highly transferable to animal state classification.",
+          "summary": "Used a 3-axis accelerometer, microphone, EDA, EMG, and ECG with multi-class linear discriminant analysis and Bayesian inference to detect seizures in 16 patients, capturing 66 seizures of diverse types. Median detection sensitivity was 95% for both multi-class and seizure-vs-nonseizure LDA, but the seizure-vs-nonseizure model had far fewer false alarms (0.003/h vs 0.14/h).",
+          "keywords": [
+            "seizure detection",
+            "wearable sensors",
+            "multi-class linear discriminant analysis",
+            "Bayesian inference",
+            "electrodermal activity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.26.769206",
+      "title": "Genetic Influence on the Sleep EEG is Distributed Across Multiple Traits",
+      "abstract": "Sleep spindles are among the most promising neurophysiological biomarkers in sleep research: they support memory consolidation, track healthy aging, are altered in psychiatric, neurodevelopmental, and neurodegenerative disorders, and are highly trait-like, varying between individuals while remaining stable within them across nights. Twin studies have shown that conventional spindle features such as density, amplitude, and duration are heritable, but important aspects of spindle activity remain unstudied, including spindle coupling to the slow-oscillation phase, which supports memory consolidation, and the individualized timing patterns that dominate spindle production. Spindles are also only a subset of a broader class of transient oscillations spanning 2-16 Hz that are more stable across nights than conventionally detected spindles and are altered in disorders such as schizophrenia, and whose genetic basis is unknown. Addressing these gaps is difficult because twin cohorts are small, which limits the detection of modest genetic effects one trait at a time. We analyzed sleep EEG (C3/C4) from 47 monozygotic (MZ) and 32 dizygotic (DZ) same-sex twin pairs (mean age 26.9{+/-}6.4 years). The DYNAM-O toolbox characterized transient oscillatory peaks in N2/N3 sleep, yielding 32 traits: event features in four frequency bands, fast-spindle timing patterns, and relative spectral power. MZ-DZ differences in intraclass correlation (ICC) were tested trait by trait with permutation tests (100,000 permutations, false discovery rate (FDR) correction) and jointly with group tests and multivariate co-twin distance. Fast-spindle (11-16 Hz) duration (ICC: MZ 0.82 vs DZ 0.31), prominence (0.81 vs 0.38), and slow-oscillation power (0.55 vs -0.10) showed greater MZ than DZ resemblance, as did the previously unstudied fast-spindle refractory period (0.68 vs 0.16) and the slow-oscillation power of 9-11 Hz and 5-9 Hz events (all FDR-adjusted p[&le;]0.048). Preferred slow-oscillation phase showed no MZ-DZ difference in any band. Joint tests were more sensitive than any single trait: across all 32 traits, MZ co-twins were closer than DZ co-twins (0.86 vs 1.14, p=0.00002) and the mean-Z test was highly significant (p=0.00009), whereas the strongest single trait, corrected for the number of traits tested, was not (p=0.10). Genetic influence on sleep EEG therefore extends beyond fast spindles to lower-frequency transient oscillations and spindle timing, and is distributed across many traits in a pattern that single-trait analyses understate, supporting multivariate sleep biomarkers.",
+      "authors": [
+        "Saremsky, S. R.",
+        "Chen, S.",
+        "Staley, B.",
+        "Pack, A. I.",
+        "Purcell, S. M.",
+        "Prerau, M. J."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.26.769206",
+      "url": "https://doi.org/10.64898/2026.11.26.769206",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 65,
+        "ai": {
+          "score": 68,
+          "topic": "Genetic influence on sleep EEG traits and spindles",
+          "reason": "Sleep EEG transient/spindle analysis is relevant background, but focus is genetics rather than computational methods transferable to the researcher's pipeline.",
+          "summary": "Analyzed sleep EEG from 47 monozygotic and 32 dizygotic twin pairs to assess genetic influence on 32 transient oscillatory traits, finding greater monozygotic than dizygotic resemblance for fast-spindle duration, prominence, refractory period, and slow-oscillation power in lower-frequency bands. Joint multivariate tests were more sensitive than single-trait analyses, indicating that genetic influence on sleep EEG is distributed across multiple traits.",
+          "keywords": [
+            "sleep spindles",
+            "transient oscillations",
+            "heritability",
+            "twin study",
+            "sleep EEG"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107418",
+      "title": "Assessment of hemodynamic responses during cognitive task by modest-depth diffuse speckle contrast analysis.",
+      "abstract": "Diffuse optical blood-flow index (BFI) signals measured over the prefrontal forehead contain not only cortical hemodynamic information but also contributions from scalp blood flow, systemic autonomic responses, respiration, and cardiac pulsation. Therefore, interpreting task-related hemodynamic activation solely from mean BFI changes may be limited. Analysis of frequency-specific BFI spectral-power redistribution may provide a complementary way to characterize task-related prefrontal blood-flow responses. We aimed to evaluate time-domain BFI responses and frequency-domain spectral redistribution during an N -back working-memory task using multimode-fiber diffuse speckle contrast analysis (MMF-DSCA). In particular, we examined task-related changes in relative and absolute spectral power within the very-low-frequency oscillation (VLFO), myogenic/low-frequency oscillation (LFO)-related, respiratory, and cardiac bands at source-detector separations (SDSs) of 15 and 20 mm. Twenty healthy young adults performed an arithmetic N -back task, whereas BFI signals were measured over the right prefrontal forehead at SDSs of 15 and 20 mm. BFI was calculated as the inverse of noise-corrected squared speckle contrast and converted from 200 Hz framewise measurements to 10 Hz signals using 20-frame nonoverlapping averaging. Time-domain mean normalized BFI (nBFI) and frequency-domain relative and log 10 absolute band powers were analyzed for baseline and N -back task conditions. Monte Carlo simulations were performed to characterize the relative depth sensitivity and noise performance of the two SDSs. Monte Carlo simulations indicated that SDS 20 mm provided higher cortical BFI sensitivity and contrast-to-noise ratio than SDS 15 mm. In the time domain, mean nBFI increased significantly relative to baseline at SDS 15 mm during all four N -back conditions (all p < 0.001 ), whereas it did not show consistant task-related change at SDS 20 mm. In the frequency domain, VLFO relative power and log 10 absolute VLFO power decreased repeatedly during N -back task conditions, particularly at SDS 20 mm. Myogenic/LFO-related and respiratory-band changes were not consistent across task conditions. Mean nBFI increased significantly at SDS 15 mm in all four N -back conditions, whereas no increase was observed at SDS 20 mm. By contrast, both VLFO relative power and log 10 absolute VLFO power decreased significantly at SDS 20 mm during one-back, two-back, and four-back. These findings suggest that VLFO spectral analysis provides complementary information on task-associated forehead hemodynamics beyond mean BFI responses.",
+      "authors": [
+        "Gang Min Shin",
+        "Yunyoung Cho",
+        "Hae Ik Chung",
+        "Jae Yoon Park",
+        "Seo Won Jang",
+        "Kijoon Lee"
+      ],
+      "published_date": "2026-Nov",
+      "indexed_date": "2026-11-29",
+      "journal": "Journal of biomedical optics",
+      "doi": "10.1117/1.jbo.31.11.117001",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107418/",
+      "categories": [],
+      "keywords": [
+        "N-back task",
+        "blood-flow index",
+        "multimode-fiber diffuse speckle contrast analysis",
+        "prefrontal cortex",
+        "source–detector separation",
+        "spectral-power redistribution",
+        "very-low-frequency oscillation"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 18,
+        "ai": {
+          "score": 58,
+          "topic": "Diffuse speckle blood-flow spectral analysis",
+          "reason": "Time-domain and spectral-power analysis of physiological signals with artifact contamination; adjacent spectral methods but not EEG.",
+          "summary": "Applied multimode-fiber diffuse speckle contrast analysis at 15 and 20 mm source-detector separations to measure prefrontal blood-flow index during an N-back task in 20 healthy adults, analyzing both time-domain mean BFI and frequency-domain spectral power. Mean nBFI increased at 15 mm across all N-back conditions, while very-low-frequency oscillation power decreased at 20 mm during one-, two-, and four-back, indicating that VLFO spectral analysis complements mean BFI changes.",
+          "keywords": [
+            "diffuse speckle contrast analysis",
+            "cerebral blood flow",
+            "N-back working memory",
+            "very-low-frequency oscillation",
+            "prefrontal cortex"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.25.768844",
+      "title": "Network Correlates of Shared Experience in Musical Improvisation",
+      "abstract": "Shared experiences emerge when individuals feel attuned to one another as they coordinate their actions and mental states, constituting a fundamental part of everyday human life. Yet, the neural mechanisms underpinning these phenomena remain poorly understood. Musical improvisation provides an ecologically valid setting for studying shared experiences, as it combines creativity, joint action, and real-time adaptation. Here, we investigate the neural correlates of shared experience during group musical performance using hyperscanning EEG recordings of professional musicians performing in naturalistic settings in front of an audience. Musicians performed each piece under two conditions: a strict rendition, focused on precise execution of the score, and a letgo version, which encourages improvisation and risk-taking. This approach enables the isolation of neural signatures specifically associated with improvisational and shared states of mind, which we probe using tools from information theory and network science. Our results reveal that, across most pieces and ensembles, letgo performances are associated with greater signal complexity and interdependence within and between brains, alongside denser, more cohesive information flow and a more synergistic combination of the musicians' brain networks. These findings point to more integrated collective neural dynamics during letgo, consistent with the emergence of a shared experience, and suggest that neural signatures of conscious states may extend beyond individual brains to interacting systems. Beyond these empirical findings, this work introduces a methodological toolkit combining complexity measures, higher-order information-theoretic metrics, and network-based analyses to investigate inter-brain coordination and collective cognition in naturalistic settings.",
+      "authors": [
+        "Liardi, A.",
+        "Sas, M. I.",
+        "Rajpal, H.",
+        "Bratu, I.-F.",
+        "Rosas, F. E.",
+        "Mediano, P. A. M.",
+        "Jensen, H. J."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.25.768844",
+      "url": "https://doi.org/10.64898/2026.11.25.768844",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 26,
+        "ai": {
+          "score": 52,
+          "topic": "Hyperscanning EEG improvisation",
+          "reason": "EEG hyperscanning with information-theory and network measures; adjacent signal-processing relevance but not sleep/artifact/normalization focused.",
+          "summary": "Used hyperscanning EEG of professional musicians performing strict versus improvisational ('letgo') renditions before an audience to probe neural correlates of shared experience with information theory and network analyses. Letgo performances showed greater signal complexity and interdependence within and between brains, denser information flow, and more synergistic brain-network combination across most pieces and ensembles.",
+          "keywords": [
+            "hyperscanning EEG",
+            "musical improvisation",
+            "inter-brain coupling",
+            "shared experience",
+            "information theory"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106147",
+      "title": "OGEC: Development and internal evaluation of a unified framework for seven-class recognition from resting-state QEEG.",
+      "abstract": "BackgroundResting-state quantitative electroencephalography (QEEG) has potential for computer-assisted recognition of psychiatric disorders, but multiclass classification remains challenging because of class imbalance, high-dimensional features, and inter-subject variability.ObjectiveThis study aimed to develop and internally evaluate the Optimized GAN Enhanced EEG Classifier (OGEC) for seven-class recognition from resting-state QEEG.MethodsWe retrospectively analyzed the public BRMH dataset collected at the SMG-SNU Boramae Medical Center from 2011 to 2018, comprising 945 participants across seven diagnostic categories. Predictors included 1140 QEEG features together with age, education, and intelligence quotient. OGEC was evaluated using subject-level stratified 10-fold cross-validation repeated across three random seeds, with preprocessing and augmentation restricted to the corresponding training data.ResultsAcross folds, OGEC achieved an accuracy of 87.05 ± 0.72%, a macro-F1 of 0.8600 ± 0.0079, and a macro-AUC of 0.8972 ± 0.0047. Seed-averaged pooled out-of-fold evaluation yielded 86.98% accuracy, 0.8594 macro-F1, and 0.8964 macro-AUC. OGEC achieved the highest overall performance among the internally retrained models evaluated under the same subject-level protocol.ConclusionOGEC showed promising internal performance for computer-assisted seven-class recognition from resting-state QEEG. Independent validation in larger, multicenter cohorts is required before broader clinical application.",
+      "authors": [
+        "Lei Zhu",
+        "Jiong Zhao",
+        "Ying Xu",
+        "Aiai Huang",
+        "Jianhai Zhang"
+      ],
+      "published_date": "2026-Nov-28",
+      "indexed_date": "",
+      "journal": "Technology and health care : official journal of the European Society for Engineering and Medicine",
+      "doi": "10.1177/09287329261510366",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106147/",
+      "categories": [],
+      "keywords": [
+        "BRMH",
+        "generative adversarial network",
+        "internal validation",
+        "multiclass classification",
+        "quantitative EEG",
+        "resting-state EEG"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 74,
+        "ai": {
+          "score": 45,
+          "topic": "GAN-enhanced QEEG psychiatric multiclass classifier",
+          "reason": "Involves QEEG feature extraction and efficiency but is disease-classification focused with GAN augmentation, only adjacent to sleep/animal methods.",
+          "summary": "Developed and internally evaluated OGEC, a GAN-enhanced classifier for seven-class psychiatric diagnosis recognition from resting-state QEEG using the BRMH dataset of 945 participants and 1140 QEEG features. Under subject-level stratified repeated cross-validation it achieved 87.05% accuracy, 0.8600 macro-F1, and 0.8972 macro-AUC, with pooled out-of-fold results of 86.98% accuracy.",
+          "keywords": [
+            "quantitative EEG",
+            "multiclass classification",
+            "generative adversarial network",
+            "resting-state EEG",
+            "subject-level cross-validation"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.27.769822",
+      "title": "Spatiotemporal dynamics of pulvinar-cortical coupling during human seizures with implications for neuromodulation",
+      "abstract": "Despite growing interest in the pulvinar as a neuromodulation target, its dynamic engagement in human seizure networks remains poorly characterized. We analyzed simultaneous pulvinar and cortical stereo-electroencephalography from 15 participants and 30 seizures using time-resolved phase-amplitude coupling (tPAC). Ictal coupling between pulvinar theta-, alpha-, and beta-phase activity and cortical high-frequency activity increased significantly, with greater seizure-related increases in seizure-onset-zone (SOZ) cortex for alpha and beta. Pulvinar beta-phase coupling in SOZ cortex showed the earliest cohort-level departure from calibrated preictal fluctuations. SOZ coupling exhibited greater post-onset rise rates across all bands and earlier peaks for pulvinar theta- and alpha-phase coupling. Early-ictal pulvinar theta- and alpha-phase coupling was numerically strongest in parahippocampal regions, and beta-phase coupling in inferior occipital regions. Temporal cortex exhibited the earliest regional departure in pulvinar beta-phase coupling, whereas occipital cortex reached peak coupling fastest across all bands. These findings suggest frequency-dependent and anatomically differentiated pulvinar engagement during human seizures.",
+      "authors": [
+        "Cai, Y.",
+        "Ganne, C.",
+        "Harward, S.",
+        "Grant, G.",
+        "Southwell, D. G.",
+        "Agashe, S."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.27.769822",
+      "url": "https://doi.org/10.64898/2026.11.27.769822",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 22,
+        "ai": {
+          "score": 45,
+          "topic": "Pulvinar-cortical seizure coupling",
+          "reason": "Time-resolved phase-amplitude coupling methods on sEEG; spectral technique transferable but clinical seizure focus.",
+          "summary": "Analyzed simultaneous pulvinar and cortical stereo-EEG from 15 participants across 30 seizures using time-resolved phase-amplitude coupling to characterize pulvinar engagement in human seizure networks. Ictal pulvinar theta-, alpha-, and beta-phase coupling to cortical high-frequency activity increased, with seizure-onset-zone cortex showing steeper post-onset rise rates and earliest departure in beta-phase coupling, supporting frequency-dependent and anatomically differentiated pulvinar involvement relevant to neuromodulation.",
+          "keywords": [
+            "pulvinar",
+            "stereo-EEG",
+            "phase-amplitude coupling",
+            "seizure onset zone",
+            "neuromodulation"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105823",
+      "title": "Neural dynamics of naturalistic body motion processing in humans.",
+      "abstract": "As a social species, body motion cues facilitate human interactions, prompting decades of research on the neural dynamics underlying visual body features. Building on recent fMRI evidence for widespread cortical networks sensitive to naturalistic body motion, the present study used electroencephalography (EEG) in human subjects to identify temporal markers of naturalistic body motion compared to faces and objects. Stimuli were naturalistic videos depicting bodies, faces, and objects, as well as scrambled videos controlling for low-level visual features. Consistent with previous research on visual body processes and biological motion, the present findings show that approximately 220 ms after stimulus onset, the cortex may already distinguish naturalistic body motion from face and object motion. Post hoc analyses indicated similar body-sensitive modulations across stimulus species, with a widespread scalp distribution and modulations of alpha- and beta-band power. These findings expand our understanding of body motion processing and support integrative models of multi-faceted body processes.",
+      "authors": [
+        "Jane Chesley",
+        "Lars Riecke",
+        "Beatrice de Gelder"
+      ],
+      "published_date": "2026-Dec-22",
+      "indexed_date": "2026-11-28",
+      "journal": "iScience",
+      "doi": "10.1016/j.isci.2026.118245",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105823/",
+      "categories": [],
+      "keywords": [
+        "EEG",
+        "ERP",
+        "body motion",
+        "body sensitivity",
+        "motion processing"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 35,
+        "ai": {
+          "score": 40,
+          "topic": "Event-related body motion EEG dynamics",
+          "reason": "Cognitive ERP/time-frequency study with limited methodological novelty; alpha/beta analysis is adjacent but not broadly transferable to the researcher's sleep or tooling needs.",
+          "summary": "Using EEG in human subjects viewing naturalistic videos, this study identified temporal markers distinguishing body motion from face and object motion, finding that the cortex may differentiate naturalistic body motion approximately 220 ms after stimulus onset, with widespread scalp distribution and modulations of alpha- and beta-band power.",
+          "keywords": [
+            "EEG",
+            "naturalistic body motion",
+            "ERP",
+            "alpha/beta-band power",
+            "body sensitivity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43104972",
+      "title": "Early detection of drug-resistant epilepsy via multi-domain EEG fusion with prefrontal candidate biomarkers.",
+      "abstract": "Drug-resistant epilepsy (DRE) is associated with poor clinical outcomes. Interictal scalp EEG-based DRE identification faces a methodological limitation: segment-level models often capture individual-specific EEG patterns rather than group-level pathological differences. In this retrospective study of 42 patients (21 DRE, 21 non-DRE), we constructed an EEG-based DRE recognition framework. Multi-domain features (temporal, spectral, nonlinear) were extracted, and a mutual validation strategy integrating patient-level statistical tests and machine learning was applied to verify the pathological discriminative validity of features. A multi-domain support vector machine was built with ReliefF feature selection, evaluated via leave-one-out cross-validation and hold-out validation, and further analyzed for interpretability and clinical correlations. Significant between-group differences were found in clinical and electrophysiological features, with prominent alterations in prefrontal temporal statistics, θ/β band power and entropy features. The multi-domain model consistently outperformed single-domain models; prefrontal β/γ power and entropy features were identified as core candidate biomarkers, significantly correlated with disease duration and seizure frequency. This study identifies prefrontal EEG features as candidate DRE biomarkers, and the combined validation framework supports the pathological basis of classification performance. Nevertheless, the single-dataset retrospective design and limited benchmark comparisons restrict conclusion generalizability. Further multicenter external validation is warranted to assess the framework's generalization capacity and clinical translational potential.",
+      "authors": [
+        "Shen Xu",
+        "Minghao Xu",
+        "Runze Zheng",
+        "Lu Liu",
+        "Hui Ke",
+        "Tiejia Jiang",
+        "Chunlin Wang",
+        "Tao Jiang"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-11-28",
+      "journal": "Frontiers in neurology",
+      "doi": "10.3389/fneur.2026.1991746",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104972/",
+      "categories": [],
+      "keywords": [
+        "drug-resistant epilepsy",
+        "interictal EEG",
+        "machine learning identification",
+        "multi-domain feature fusion",
+        "prefrontal candidate biomarkers"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 66,
+        "ai": {
+          "score": 40,
+          "topic": "Drug-resistant epilepsy EEG feature fusion",
+          "reason": "Clinical epilepsy classification with SVM and ReliefF; some interpretable spectral features but not aligned with sleep/vigilance or generalizable pipelines.",
+          "summary": "Built a multi-domain EEG feature framework combining temporal, spectral, and nonlinear features with ReliefF-selected SVM classification to identify drug-resistant epilepsy from interictal scalp EEG in 42 patients. Prefrontal beta/gamma power and entropy features were identified as candidate biomarkers and correlated with disease duration and seizure frequency, with multi-domain models outperforming single-domain models.",
+          "keywords": [
+            "drug-resistant epilepsy",
+            "interictal EEG",
+            "multi-domain feature fusion",
+            "prefrontal biomarkers",
+            "beta/gamma power"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106154",
+      "title": "Decreased nucleus basalis cholinergic arousal in focal limbic seizures: Inhibitory pathways from the lateral septum.",
+      "abstract": "Temporal lobe epilepsy is the most common form of focal epilepsy and is characterized by seizures originating from limbic structures, including the hippocampus. Patients with temporal lobe epilepsy often experience impaired consciousness. Recent animal model studies have shown that decreased behavioral responsiveness and cortical slow-wave activity in focal limbic seizures are related to decreased extracellular acetylcholine release in the frontal cortex. But the mechanisms for reduced extracellular acetylcholine in the cortex are not fully understood. This study employs an awake behaving mouse model with electrophysiology, calcium and neurotransmitter sensing, and immediate early gene measurements in key network nodes, including nucleus basalis (NB), the major source of acetylcholine in the cortex. We demonstrate that decreased NB cholinergic neuronal activity was associated with both increased extracellular γ-aminobutyric acid (GABA) and decreased extracellular glutamate release in NB. Increased GABAergic neuronal activity was seen in the lateral septum, especially somatostatin-containing neurons. Decreased neuronal activity was found in the thalamic paratenial nucleus, which in turn also showed increased extracellular GABA release. These findings support a candidate circuit mechanism involving parallel pathways that may contribute to NB suppression during focal limbic seizures, with direct inhibition of NB from the lateral septum and indirect reduced excitatory drive to NB via the paratenial nucleus. This work contributes to a deeper understanding of the neural mechanisms of impaired consciousness during focal seizures and may open the way to new treatments for this disorder.",
+      "authors": [
+        "Jiayang Liu",
+        "Lim-Anna Sieu",
+        "Isabel Shi",
+        "Vivian Doan",
+        "Shixin Liu",
+        "Chengsan Sun",
+        "Anastasia Brodovskaya",
+        "Jaideep Kapur",
+        "Jessica A Cardin",
+        "Hal Blumenfeld"
+      ],
+      "published_date": "2026-Nov-28",
+      "indexed_date": "",
+      "journal": "Epilepsia",
+      "doi": "10.1002/epi.70609",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106154/",
+      "categories": [],
+      "keywords": [
+        "consciousness",
+        "lateral septum",
+        "nucleus basalis",
+        "paratenial nucleus",
+        "temporal lobe epilepsy"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 38,
+          "topic": "Cholinergic arousal in limbic seizures",
+          "reason": "Animal electrophysiology of arousal circuits relevant to sleep/vigilance biology, but mechanistic, not methodological.",
+          "summary": "Using an awake behaving mouse model with electrophysiology, calcium and neurotransmitter sensing, and immediate early gene measurements, the authors showed that decreased nucleus basalis cholinergic activity during focal limbic seizures coincided with increased extracellular GABA and decreased glutamate in the nucleus basalis. They propose parallel circuit mechanisms, including direct inhibition from lateral septum somatostatin neurons and indirect reduced excitatory drive via the paratenial nucleus.",
+          "keywords": [
+            "nucleus basalis",
+            "lateral septum",
+            "paratenial nucleus",
+            "temporal lobe epilepsy",
+            "cholinergic arousal"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105245",
+      "title": "Multineuron whole-cell patch-clamp dataset of layer 5 pyramidal cell synaptic connectivity in juvenile rat somatosensory cortex.",
+      "abstract": "Reconstructing the wiring rules of the neocortical microcircuit ideally requires simultaneous electrophysiological access to many neighboring neurons together with a precise record of the stimuli that probe their connections. This dataset extends the whole-cell patch-clamp recordings from Perin, Berger, and Markram (2011, Proceedings of the National Academy of Sciences of the United States of America [PNAS]), in which synaptic connectivity was mapped within local groups of thick-tufted layer 5 pyramidal neurons in the juvenile rat somatosensory cortex. It comprises 47 recording sessions, stored as Neurodata Without Borders (NWB) HDF5 files, in which up to 12 neurons were patched and recorded simultaneously in current-clamp mode using a purpose-built multineuron (\"12-patch\") setup. Across these sessions, the dataset includes 150,121 membrane-voltage acquisition sweeps (CurrentClampSeries; each a 5,000-20,000-sample waveform sampled at 5-10 kHz), 68,968 injected-current stimulus series (CurrentClampStimulusSeries-recorded on the secondary channel where available, otherwise reconstructed from the Igor wave-note protocol definitions), delivered under 160 distinct stimulus protocols, and 482 patched-cell electrode configurations. To make the collection queryable and artificial intelligence (AI)-ready without opening every HDF5 file, four analytical index tables are provided in Apache Parquet format-session_metadata (47 rows), acquisition_series (150,121 rows), electrode_metadata (482 rows) and stimulus_series (68,968 rows)-joined on session_id and the source NWB file path. The package is distributed as a FAIR² data product with machine-readable metadata in MLCommons Croissant format, World Wide Web Consortium (W3C) PROV Ontology (PROV-O) provenance, a full data dictionary and reproducible extraction scripts, under an Open Data Commons (ODC)-By version 1.0 attribution license. It offers a large, standardized, connectivity-oriented electrophysiology resource for microcircuit modeling, synaptic physiology methods development, and machine-learning applications on raw intracellular signals.",
+      "authors": [
+        "Rodrigo Perin",
+        "Rajnish Ranjan",
+        "Liviu Soltuzu",
+        "Henry Markram"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-11-28",
+      "journal": "Frontiers in neuroscience",
+      "doi": "10.3389/fnins.2026.1971447",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105245/",
+      "categories": [],
+      "keywords": [
+        "AI-ready dataset",
+        "FAIR² data",
+        "cortical microcircuit",
+        "current clamp",
+        "electrophysiology",
+        "icephys",
+        "layer 5 pyramidal neurons",
+        "multineuron recording"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 29,
+        "ai": {
+          "score": 35,
+          "topic": "Multineuron patch-clamp dataset",
+          "reason": "Neural electrophysiology dataset in NWB format, but cellular connectivity rather than EEG/time-series analysis methods.",
+          "summary": "The authors present an extended multineuron whole-cell patch-clamp dataset of synaptic connectivity among thick-tufted layer 5 pyramidal neurons in juvenile rat somatosensory cortex, comprising 47 recording sessions with up to 12 simultaneously patched neurons. The release includes 150,121 membrane-voltage sweeps and 68,968 injected-current stimulus series, organized as AI-ready NWB HDF5 files with Parquet index tables and machine-readable metadata.",
+          "keywords": [
+            "whole-cell patch-clamp",
+            "layer 5 pyramidal neurons",
+            "cortical microcircuit",
+            "synaptic connectivity",
+            "Neurodata Without Borders"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.23.768538",
+      "title": "Lesion network mapping of depressive rumination identifies candidate brain stimulation targets",
+      "abstract": "Rumination is a recurrent dwelling on depressed feelings and a prominent feature of depression and other mood disorders, yet its neural organization remains incompletely understood. Here we integrate lesion network mapping, functional MRI, and intracranial electrophysiology across five datasets to delineate a brain circuit associated with rumination. In patients with diffuse glioma (n = 59), functional connectivity (FC) from lesions was estimated from a normative connectome database (n = 3001) and associated with individual ruminative traits. The resulting map was highly consistent across connectomes derived from individuals with depression and healthy controls. Its spatial organization followed the cortical modulation-representation gradient and showed associations with synaptic gene-expression profiles and neurotransmitter receptor distributions. Testing against random-coordinate null models identified anterior and posterior ventrolateral prefrontal and temporoparietal nodes. Independent task datasets provided convergent functional evidence for the anterior ventrolateral prefrontal cortex (aVLPFC) and temporoparietal junction (TPJ). Induced rumination increased local functional synchrony (ReHo) in the identified significant rumination nodes and their functional coupling with the frontoparietal network (FPN). Intracranial recordings revealed reduced gamma band power in aVLPFC and increased delta band power in TPJ during rumination. These findings link lesion-associated variation in rumination to distinct local neural dynamics and distributed functional interactions. They provide a lesion-informed framework for investigating persistent negative thought and nominate candidate sites for prospective neuromodulation studies.",
+      "authors": [
+        "Fan, Z.",
+        "Chen, Y.-Y.",
+        "Li, H.-J.",
+        "Huang, T.",
+        "Yuan, D.",
+        "Wang, X.-Y.",
+        "Zhu, X.-N.",
+        "Zhang, Y.",
+        "Yuan, Z.-W.",
+        "Zhou, W.-J.",
+        "Yan, C.-G.",
+        "Yuan, T.-F.",
+        "Chen, X."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.23.768538",
+      "url": "https://doi.org/10.64898/2026.11.23.768538",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 17,
+        "ai": {
+          "score": 32,
+          "topic": "Lesion network mapping of rumination",
+          "reason": "Multimodal neuroimaging connectivity and intracranial electrophysiology; tangential to EEG methods and sleep.",
+          "summary": "Integrating lesion network mapping, functional MRI, and intracranial electrophysiology across five datasets, the authors delineated a brain circuit associated with depressive rumination, identifying anterior and posterior ventrolateral prefrontal and temporoparietal nodes. Induced rumination increased local synchrony in these nodes and frontoparietal coupling, with reduced gamma power in aVLPFC and increased delta power in TPJ, nominating candidate neuromodulation targets.",
+          "keywords": [
+            "lesion network mapping",
+            "rumination",
+            "ventrolateral prefrontal cortex",
+            "temporoparietal junction",
+            "intracranial electrophysiology"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106230",
+      "title": "The Neural Correlates of Parochial Empathy: Semantic Group Labels Modulate Late ERP Responses.",
+      "abstract": "Research in intergroup relations suggests that social categorization shapes empathic processes, including self-reported empathy and prosocial behavior. At the neural level, EEG studies reported intergroup differences in early and mid-latency electrophysiological components, often interpreted as evidence for reduced empathy toward outgroup members (i.e., parochial empathy). However, these findings typically rely on visually salient group markers (e.g., skin color, facial features), with this work thus confounding perceptual differences with conceptual group membership. We tested whether semantic cues alone modulate neural responses in an empathy-for-pain paradigm, and whether any intergroup modulation emerges at earlier or later ERP stages. Thirty-six participants completed a pain decision task in which they viewed ingroup (\"psychologists\") and outgroup (\"alcoholics\") members receiving painful or non-painful stimulation. Group membership was conveyed exclusively through semantic priming. We recorded behavioral responses (response times; accuracy) and EEG (N2 and P3 components). In a paradigm where group membership was conveyed exclusively through semantic labels, we observed that intergroup modulation of responses to others' pain emerged at a later ERP stage, reflected in the P3 component. Exploratory analyses further indicated that this late parochial pattern was attenuated among participants high in dispositional empathic concern. These findings indicate that social knowledge can shape neural responses to others' pain independently of perceptual cues, with intergroup modulation emerging at a later ERP stage.",
+      "authors": [
+        "Marine Granjon",
+        "Antoine Vanbeneden",
+        "Odile Rohmer",
+        "Pierre Maurage",
+        "Karl-Andrew Woltin",
+        "Vincent Yzerbyt"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-28",
+      "journal": "Psychophysiology",
+      "doi": "10.1111/psyp.70471",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106230/",
+      "categories": [],
+      "keywords": [
+        "empathy for pain",
+        "event‐related potentials",
+        "parochial empathy",
+        "social categorization",
+        "temporal dynamics",
+        "top‐down processing"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 30,
+          "topic": "ERP parochial empathy",
+          "reason": "ERP component study on social cognition; EEG but focused on psychological paradigm, not methods of interest.",
+          "summary": "In a pain decision task where group membership was conveyed only through semantic labels, 36 participants showed intergroup modulation of neural responses to others' pain at the late P3 ERP stage rather than earlier components. Exploratory analyses indicated this late parochial pattern was attenuated in participants high in dispositional empathic concern.",
+          "keywords": [
+            "parochial empathy",
+            "empathy for pain",
+            "event-related potentials",
+            "social categorization",
+            "P3 component"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105525",
+      "title": "Spectral analysis of oversmoothing in graph neural networks: a theoretical and experimental study.",
+      "abstract": "Graph Neural Networks (GNNs) have become the main technique for learning from graph-structured data in various fields such as computer science, physics, and social network analysis. Even though GNNs have been very successful, one of the challenges when deepening GNNs is the oversmoothing phenomenon in which nodes' representations become less distinguishable. Here, we delve deeper into oversmoothing phenomenon by performing a mathematically rigorous analysis with the help of spectral graph theory. Our work mathematically explains that successive graph convolutions result in a decreasing of node features, the rate of which is determined by the eigenvalues of the normalized adjacency matrix. We have come up with a new oversmoothing bound that accounts for degree heterogeneity and determined the depth at which representations collapse. Tests on standard datasets confirm the theory. This work not only demonstrates mathematically why oversmoothing happens in GNNs but also sheds light on how the models can be better designed and understood theoretically.",
+      "authors": [
+        "Uma Yadav",
+        "Priya Dasarwar"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-28",
+      "journal": "MethodsX",
+      "doi": "10.1016/j.mex.2026.104254",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105525/",
+      "categories": [],
+      "keywords": [
+        "Critical depth",
+        "Deep learning on graphs",
+        "Degree heterogeneity",
+        "Eigenvalue analysis",
+        "Graph convolutional networks",
+        "Graph neural networks",
+        "Network diffusion",
+        "Oversmoothing",
+        "Representation collapse",
+        "Spectral graph theory"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 38,
+        "ai": {
+          "score": 30,
+          "topic": "Spectral analysis of GNN oversmoothing",
+          "reason": "Spectral graph theory method potentially transferable to graph-based neural modeling, but generic ML without EEG or sleep application.",
+          "summary": "The authors provide a mathematically rigorous spectral graph theory analysis showing that successive graph convolutions reduce node feature distinguishability at a rate determined by eigenvalues of the normalized adjacency matrix, and derive a new oversmoothing bound accounting for degree heterogeneity and the depth of representation collapse. Experiments on standard datasets confirm the theory.",
+          "keywords": [
+            "graph neural networks",
+            "oversmoothing",
+            "spectral graph theory",
+            "eigenvalue analysis",
+            "degree heterogeneity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105686",
+      "title": "BrainMoE: Cognition Joint Embedding via Mixture-of-Expert Towards Robust Brain Foundation Model.",
+      "abstract": "Given the large scale of public functional Magnetic Resonance Imaging (fMRI), e.g., UK Biobank (UKB) and Human Connectome Projects (HCP), brain foundation models are emerging. Although the amount of samples under rich environmental variables is unprecedented, existing brain foundation models learn from fMRI derived from a narrow range of cognitive states stimulated by similar environments, causing the limited robustness demonstrated in various applications and datasets acquired with different pipelines and limited sample size. By capitalizing on the variety of cognitive status as subjects performing explicit tasks, we present the mixture of brain experts, namely BrainMoE, pre-training on tasking fMRI with rich behavioral tasks in addition to resting fMRI for a robust brain foundation model. Brain experts are designed to produce embeddings for different behavioral tasks related to cognition. Afterward, these cognition embeddings are mixed by a cognition adapter via cross-attention so that BrainMoE can handle orthogonal embeddings and be robust on those boutique downstream datasets. We have pre-trained two existing self-regressive architectures and one new supervised architecture as brain experts on 68,251 fMRI scans among UKB and HCP, containing 12 different cognitive states. Then, BrainMoE is evaluated on a variety of applications, including sex, age prediction, human behavior recognition, disease early diagnosis of Autism, Parkinson's disease, Alzheimer's disease, and Schizophrenia, and fMRI-EEG multimodal applications, where promising results in eight datasets from three different pipelines indicate great potential to facilitate current neuroimaging applications in clinical routines.",
+      "authors": [
+        "Ziquan Wei",
+        "Tingting Dan",
+        "Tianlong Chen",
+        "Guorong Wu"
+      ],
+      "published_date": "2025-Dec",
+      "indexed_date": "",
+      "journal": "Advances in neural information processing systems",
+      "doi": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105686/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 26,
+        "ai": {
+          "score": 28,
+          "topic": "fMRI brain foundation model",
+          "reason": "Large fMRI foundation model with MoE; not EEG and leans toward heavy deep learning outside core needs.",
+          "summary": "The authors introduce BrainMoE, a mixture-of-experts brain foundation model pre-trained on task and resting fMRI, in which cognition-specific expert embeddings are combined via a cross-attention cognition adapter. Pre-trained on 68,251 fMRI scans from UKB and HCP across 12 cognitive states, it showed promising results across eight downstream datasets including sex and age prediction, behavior recognition, and diagnosis of autism, Parkinson's disease, Alzheimer's disease, and schizophrenia.",
+          "keywords": [
+            "brain foundation model",
+            "mixture of experts",
+            "fMRI",
+            "cross-attention",
+            "cognitive states"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107320",
+      "title": "Multimethod assessment of resting state brain asymmetry in anxious youth: A preliminary investigation.",
+      "abstract": "Asymmetry of EEG resting brain activity has long been considered a neural marker of emotion. Specifically, the approach-withdrawal model suggests greater left frontal cortical activity is associated with positive affect and approach tendencies, while greater right frontal activity is associated with negative affect and withdrawal tendencies (Davidson et al., 1990). Extending this, the valence-arousal model proposes that arousal may help distinguish anxiety subtypes (Heller et al., 1997). Specifically, this model suggests that anxious apprehension, associated with worry and generalized anxiety disorder (GAD), is associated with greater left frontal cortical activity, while anxious arousal, exhibited in panic disorder or phobias, is associated with greater right parietotemporal activity. Recent studies suggest hemispheric asymmetry can be examined with functional MRI using fractional amplitude of low-frequency fluctuations (fALFF) as a measure of spontaneous brain activity. Despite the high prevalence of anxiety disorders during adolescence, there is limited work on the association between hemispheric asymmetries and emotion during this developmental period. The aim of this study was to examine the relationship between hemispheric asymmetry and anxiety in a sample of anxious adolescents (N = 58) using both EEG and fMRI. No associations between asymmetric activity and anxiety scores were found for any cortical region examined via EEG or fALFF. Greater left-than-right amygdala activity was associated with total anxiety scores and GAD scores but not Panic/Somatic scores. Given the continued development of prefrontal structures during adolescence, asymmetric resting activity in subcortical structures may be an important marker or predictor of anxiety that deserves further investigation.",
+      "authors": [
+        "Ava Moore",
+        "Jennifer de Rutte",
+        "Tracy Dennis-Tiwary",
+        "Mariah DeSerisy",
+        "Amy Krain Roy"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-29",
+      "journal": "Journal of mood and anxiety disorders",
+      "doi": "10.1016/j.xjmad.2026.100214",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107320/",
+      "categories": [],
+      "keywords": [
+        "Adolescence",
+        "Amygdala",
+        "Anxiety",
+        "EEG",
+        "FMRI",
+        "Hemispheric asymmetry"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 13,
+        "ai": {
+          "score": 22,
+          "topic": "Clinical EEG asymmetry in anxiety",
+          "reason": "Clinical resting-state hemispheric asymmetry study in anxious youth; uses gross EEG asymmetry markers with no computational, sleep, or transferable signal-processing method relevant to the researcher.",
+          "summary": "Used EEG and fMRI fractional amplitude of low-frequency fluctuations (fALFF) to assess resting-state hemispheric asymmetry in 58 anxious adolescents, testing associations with anxiety scores. No EEG or fALFF cortical asymmetry correlated with anxiety, but greater left-than-right amygdala activity was associated with total anxiety and GAD scores, though not panic/somatic scores.",
+          "keywords": [
+            "hemispheric asymmetry",
+            "resting-state EEG",
+            "fALFF",
+            "amygdala",
+            "adolescent anxiety"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106141",
+      "title": "From Multimodality Imaging to Cardiac Digital Twins for Ventricular Tachycardia Ablation.",
+      "abstract": "Catheter ablation is an established treatment for scar-related ventricular tachycardia (VT), but durable rhythm control remains challenging in complex structural heart disease. Late gadolinium enhancement cardiac magnetic resonance (LGE-CMR) and cardiac computed tomography (CT) characterize scar, tissue heterogeneity, ventricular geometry, and adjacent structures; positron emission tomography and echocardiography provide complementary biological, functional, and procedural information. Segmentation converts imaging data into patient-specific three-dimensional models, but threshold choices can alter scar-core and border-zone estimates. Integration with electroanatomic mapping (EAM) introduces a separate uncertainty: global surface alignment does not necessarily establish local target accuracy. Computational electrophysiology models described as cardiac digital twins combine patient-specific anatomy with electrophysiological properties to simulate activation, investigate reentrant circuits, and test candidate ablation strategies. Existing studies support mechanistic plausibility, agreement with invasive electrophysiological findings, and early procedural feasibility, but validation methods and target definitions remain heterogeneous. This review examines the imaging-to-twin workflow for VT ablation, focusing on uncertainties in segmentation, image-EAM registration, and electrophysiological modeling that may affect the transition from structural substrate localization to functional target prediction. Further research is needed to clarify the contribution of these factors to predictive performance, establish consistent target definitions and spatial matching criteria, and determine whether addressing these uncertainties improves target-level accuracy and clinical outcomes.",
+      "authors": [
+        "Heng Zhu",
+        "Yuhang Tao",
+        "Ruhong Jiang"
+      ],
+      "published_date": "2026-Nov-28",
+      "indexed_date": "",
+      "journal": "Pacing and clinical electrophysiology : PACE",
+      "doi": "10.1111/pace.70511",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106141/",
+      "categories": [],
+      "keywords": [
+        "cardiac digital twin",
+        "catheter ablation",
+        "computational electrophysiology",
+        "electroanatomic mapping",
+        "multimodality cardiac imaging",
+        "ventricular tachycardia"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "extra": {
+        "prefilter_score": 17,
+        "ai": {
+          "score": 20,
+          "topic": "Cardiac digital twins for VT ablation",
+          "reason": "Cardiac modeling review; dynamical modeling concept but far from neural time-series needs.",
+          "summary": "Reviews the imaging-to-cardiac digital twin workflow for scar-related ventricular tachycardia ablation, integrating LGE-CMR, CT, PET, echocardiography, segmentation, electroanatomic mapping registration, and computational electrophysiology modeling. It highlights uncertainties in segmentation thresholds, image-EAM registration, and model validation that affect functional target prediction, and calls for consistent target definitions and outcome validation.",
+          "keywords": [
+            "cardiac digital twin",
+            "ventricular tachycardia ablation",
+            "computational electrophysiology",
+            "multimodality cardiac imaging",
+            "electroanatomic mapping"
+          ],
+          "paper_type": "Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.11.28.769862",
+      "title": "Neuronal Dysfunction and Isotretinoin-Mediated Modulation in Patient-Derived iPSC Models of Smith Magenis Syndrome: Parallels with Sustained Clinical Improvement in a Patient",
+      "abstract": "Smith-Magenis syndrome (SMS) is a rare neurodevelopmental disorder characterized by intellectual disability, behavioral abnormalities, autistic-like features, sleep disturbances, and distinctive physical characteristics. SMS is primarily caused by a heterozygous deletion of chromosome 17p11.2 encompassing the Retinoic Acid Induced 1 (RAI1) gene or by pathogenic variants within RAI1. Although RAI1 haploinsufficiency is considered the principal molecular cause of SMS, the mechanisms underlying neuronal dysfunction and clinical variability are not fully understood, and the development of targeted therapeutic strategies remains an unmet clinical need. Given the involvement of RAI1 in transcriptional regulation and its reported association with retinoid signaling, we investigated the potential of isotretinoin (13-cis-retinoic acid), a vitamin A derivative, to modulate disease-associated neuronal phenotypes. Human induced pluripotent stem cells (hiPSCs) derived from two individuals with SMS and mutation-negative familial controls were differentiated into midbrain dopaminergic (DA) and hippocampal dentate gyrus (DG) neurons. Neuronal function was evaluated using whole-cell patch-clamp electrophysiology at different maturation stages, while transcriptional responses to 1 uM isotretinoin were characterized using bulk RNA sequencing. Whole-cell patch-clamp recordings revealed distinct patient-specific electrophysiological abnormalities, with neuronal excitability and excitatory synaptic activity deviating from control levels. Isotretinoin treatment partially attenuated these abnormalities, shifting selected electrophysiological parameters toward control values by increasing evoked firing in hypoexcitable neurons and reducing hyperexcitability in patient-derived DA neurons. However, treatment responses varied across patients, neuronal populations, and maturation stages, with limited improvement observed in hyperexcitable hippocampal neurons. Transcriptomic analysis revealed extensive isotretinoin-associated changes involving synaptic signaling, extracellular matrix organization, neuronal development, and retinoid metabolism. In DA neurons, 5,475 genes were differentially expressed following treatment. Hippocampal neurons similarly exhibited retinoid-responsive transcriptional changes, although the magnitude and functional consequences differed between patient lines. Longitudinal clinical observations in an individual with SMS and early-onset Parkinsons disease (PD) revealed sustained improvements in motor function, balance, postural stability, and selected numerical abilities following the initiation of oral isotretinoin treatment, most notably the recovery of independent ambulation. Together, these findings demonstrate substantial heterogeneity in SMS-associated neuronal dysfunction and identify isotretinoin as a modulator of neuronal excitability and transcriptional regulation. The experimental findings, together with the longitudinal clinical observations, provide a rationale for further investigation of retinoid-based therapeutic strategies in SMS.",
+      "authors": [
+        "Rosh, I.",
+        "Hussein, Y.",
+        "Shemen, A.",
+        "Nayak, R.",
+        "Tripathi, U.",
+        "Sadis, H.",
+        "Cordeiro, D.",
+        "Garin-Shkolnik, T.",
+        "Schlesinger, I.",
+        "Stern, S."
+      ],
+      "published_date": "2026-11-28",
+      "indexed_date": "2026-11-28",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.11.28.769862",
+      "url": "https://doi.org/10.64898/2026.11.28.769862",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 17,
+        "ai": {
+          "score": 18,
+          "topic": "iPSC disease modeling SMS",
+          "reason": "Patch-clamp iPSC disease study; mechanistic neurobiology with no analysis-method relevance.",
+          "summary": "Differentiated iPSCs from two Smith-Magenis syndrome patients and controls into midbrain dopaminergic and hippocampal dentate gyrus neurons, finding patient-specific patch-clamp abnormalities in excitability and synaptic activity that isotretinoin (1 µM) partially normalized, with extensive retinoid-responsive transcriptional changes. Longitudinal clinical observation in one SMS patient with early-onset Parkinson's disease reported sustained motor and balance improvements, including recovered independent ambulation, after oral isotretinoin.",
+          "keywords": [
+            "Smith-Magenis syndrome",
+            "RAI1",
+            "iPSC-derived neurons",
+            "isotretinoin",
+            "patch-clamp electrophysiology"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106125",
+      "title": "Ictal semiology of insular and insulo-opercular seizures: A systematic review.",
+      "abstract": "Recent advances in stereo-electroencephalography (SEEG) have improved our knowledge of seizures originating in the insulo-opercular complex, but challenges in surgical planning and outcomes remain. This systematic review aims to assess the reproducibility of signs and symptoms of insular and insulo-opercular seizures based on common denominators. The systematic review was conducted using a PRISMA-based approach. Studies were identified through PubMed and EMBASE, with eligibility criteria focusing on peer-reviewed articles. Bias was assessed using a QUADAS2-adapted evaluation. Data extraction and synthesis focused on ictal signs and symptoms in insular and insulo-opercular epilepsy, with findings reported qualitatively due to study heterogeneity. A total of 52 studies were reviewed, encompassing descriptions of ictal insular and insulo-opercular semiology in 334 patients. Intracranial EEG was performed in 82% of cases (77% SEEG and 5% hybrid implantation combining subdural grid and depth electrodes), 70% of patients undergoing surgery, and 84% of operated patients achieving Engel I outcome. Confidence in the epileptogenic zone was high or very high in approximately 70% of included patients. The most frequent clinical manifestations included sensory symptoms, with non-painful somatosensory sensations reported in 35.6% of patients, as well as motor signs (81.7%), most commonly dystonic posturing (33.8%) and orofacial symptoms (31.1%). This systematic review offers a comprehensive update on ictal semiology of insular and insulo-opercular seizures. By identifying symptom patterns with varying degrees of reliability, this work enhances diagnostic precision in the assessment of insular and insulo-opercular epilepsies.",
+      "authors": [
+        "Errikos Maslias",
+        "Isabelle Beuchat",
+        "Fayçal Zine-Eddine",
+        "Dang-Khoa Nguyen",
+        "Philippe Ryvlin"
+      ],
+      "published_date": "2026-Nov-28",
+      "indexed_date": "",
+      "journal": "Epileptic disorders : international epilepsy journal with videotape",
+      "doi": "10.1002/epd2.70491",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106125/",
+      "categories": [],
+      "keywords": [
+        "focal epilepsy",
+        "ictal signs and symptoms",
+        "insula",
+        "insulo‐opercular onset",
+        "semiology",
+        "systematic review"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "extra": {
+        "prefilter_score": 35,
+        "ai": {
+          "score": 15,
+          "topic": "Insular seizure semiology systematic review",
+          "reason": "Clinical SEEG semiology review; not aligned with computational methods or sleep/vigilance analysis.",
+          "summary": "This PRISMA-based systematic review examined ictal semiology of insular and insulo-opercular seizures across 52 studies (334 patients), most assessed with intracranial EEG (82%). Motor signs were the most frequent manifestation (81.7%), notably dystonic posturing (33.8%) and orofacial symptoms (31.1%), with non-painful somatosensory sensations in 35.6%, identifying symptom patterns of varying reliability to improve diagnostic precision.",
+          "keywords": [
+            "insular epilepsy",
+            "insulo-opercular seizures",
+            "ictal semiology",
+            "stereo-electroencephalography",
+            "dystonic posturing"
+          ],
+          "paper_type": "Systematic Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107049",
+      "title": "When Mind Controls the Heart: A Rare and Diagnostically Challenging Cause of Recurrent Syncope; Ictal Asystole-A Case Report.",
+      "abstract": "Ictal asystole is a rare cause of recurrent syncope that may evade routine evaluation. In a 79-year-old man, simultaneous EEG-ECG captured seizure-triggered asystole. Recurrent episodes despite antiseizure therapy ultimately required permanent pacemaker implantation, highlighting the value of EEG-ECG monitoring and individualized multidisciplinary management.",
+      "authors": [
+        "Armin Sami",
+        "Preston Skinner",
+        "Nicolas Tapia Stoll",
+        "Jesse W St Clair",
+        "Aleksandra Murawska Baptista",
+        "Daniel Kashani"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-29",
+      "journal": "Clinical case reports",
+      "doi": "10.1002/ccr3.74060",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107049/",
+      "categories": [],
+      "keywords": [
+        "asystole",
+        "cardiac pacing",
+        "electroencephalography",
+        "epilepsy",
+        "seizures",
+        "syncope"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 13,
+        "ai": {
+          "score": 15,
+          "topic": "Ictal asystole case report",
+          "reason": "Rare clinical case report on EEG-ECG monitoring; no methodological relevance.",
+          "summary": "Case report of a 79-year-old man with recurrent syncope in whom simultaneous EEG-ECG monitoring captured seizure-triggered ictal asystole; recurrent episodes despite antiseizure therapy ultimately required permanent pacemaker implantation.",
+          "keywords": [
+            "ictal asystole",
+            "syncope",
+            "EEG-ECG monitoring",
+            "epilepsy",
+            "cardiac pacing"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105137",
+      "title": "Design, synthesis, and antiseizure evaluation of benzhydryl 5-arylfuran-2-carboxylates: GABA-A/SV2A targeting, EEG, and ADMET profiling.",
+      "abstract": "Epilepsy is a persistent neurological disorder marked by recurrent, unprovoked seizures and remains a major worldwide healthcare challenge owing to its profound clinical, cognitive, and psychosocial consequences. This research aimed to design and synthesize a novel series of benzhydryl 5-arylfuran-2-carboxylates via Suzuki cross-coupling (5a-5i), affording good to excellent yields (74-96%), and to evaluate antiseizure potential using acute PTZ-induced seizure and 6 Hz psychomotor seizure models. The 3, 5d, 5e, and 5f showed anticonvulsant potential, with notable improvements in mortality, seizure protection, and severity. Further, docking studies against the GABA-A receptor gave scores of -7.318 to -8.594 kcal mol-1, all more favourable than diazepam and levetiracetam, with 5i, 5e and 5c showing the most favourable predicted docking scores. At human SV2A (PDB: 9OKG), scores ranged from -5.498 to -8.048 kcal mol-1, and only 3 and 5f scored better than diazepam and levetiracetam. Compound 5d showed a favourable GABA-A score (-8.126) but a weak SV2A score (-5.854), suggesting that its activity is more consistent with GABA-A than SV2A. Predicted permeability was accompanied by low aqueous solubility and potential toxicity liabilities. Network pharmacology identified 17 candidate genes common to all ten compounds and epilepsy, including PTGS2, ALOX5, GSK3β, and HDAC4/6, which may suggest involvement of neuroinflammatory, eicosanoid, and epigenetic pathways; these are computational predictions that were not validated experimentally. Overall, compound 5d was the most promising candidate from the in vivo data for further preclinical investigation and anticonvulsant agent development.",
+      "authors": [
+        "Almeera Zia",
+        "Nasir Rasool",
+        "Khaled Ahmed Saghir",
+        "Farhan Siddique",
+        "Imran Imran",
+        "Nimra Liaquat",
+        "Aqsa Kanwal",
+        "Muhammad Imran"
+      ],
+      "published_date": "2026-Nov-27",
+      "indexed_date": "",
+      "journal": "RSC advances",
+      "doi": "10.1039/d6ra09076a",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105137/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 39,
+        "ai": {
+          "score": 12,
+          "topic": "Antiseizure drug synthesis and docking",
+          "reason": "Medicinal chemistry study using EEG only as endpoint; no neural-signal analysis methodology relevant here.",
+          "summary": "The authors synthesized a series of benzhydryl 5-arylfuran-2-carboxylates via Suzuki coupling (yields 74–96%) and evaluated antiseizure activity in PTZ-induced and 6 Hz psychomotor seizure models, with compounds 3, 5d, 5e, and 5f showing anticonvulsant potential and improved mortality and seizure severity. Docking suggested GABA-A rather than SV2A engagement for compound 5d, the most promising in vivo candidate, and network pharmacology proposed neuroinflammatory and epigenetic pathways without experimental validation.",
+          "keywords": [
+            "benzhydryl 5-arylfuran-2-carboxylates",
+            "GABA-A receptor",
+            "SV2A",
+            "PTZ-induced seizures",
+            "ADMET profiling"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107166",
+      "title": "Ultrafast, label-free near-intraoperative pathology using machine-learning-assisted broadband photoacoustic spectral analysis, a case study with orofacial tumors.",
+      "abstract": "Ultrafast, label-free histopathological assessment of intraoperative margins remains a critical challenge. Here, we present a near-intraoperative diagnostic approach using broadband Photoacoustic Spectral Analysis (bPASA). With broadband Ultraviolet Photoacoustic Microscopy (bUV-PAM), we acquired spectral signatures from unprocessed tissue specimens and integrated these data into a Logistic Regression (LR) algorithm to develop diagnostic models for ultrafast, label-free assessment. The models were established and validated using over 1000 mouse and human orofacial tumor samples. For murine Oral Squamous Cell Carcinoma (OSCC) and Adenoid Cystic Carcinoma (ACC), the models achieved average Area Under the Curve (AUC) values of approximately 0.86, 0.84, and 0.95 for sections, fresh tissues, and in vivo samples, respectively. In human clinical specimens, we developed sequential diagnostic models covering seven pathological states, achieving an average AUC of approximately 0.87. These findings demonstrate that the method enables ultrafast, label-free assessment of surgical margins within 2 min, a substantial time saving over conventional frozen-section analysis, and positions it as a promising tool for real-time intraoperative pathology. Despite these encouraging results, several limitations should be noted, including the ex vivo nature of most clinical validation, the limited sample sizes in some external validation subgroups, the exclusion of mixed pathological samples, the lack of prospective intraoperative testing, and incomplete evidence for Formalin-Fixed Paraffin-Embedded (FFPE)‑to‑fresh transferability across all diagnostic categories.",
+      "authors": [
+        "Li Zhang",
+        "Xiaojing Wu",
+        "Fan Yang",
+        "Yong Yang",
+        "Jianwei Shang",
+        "Yingbin Yan",
+        "Zhiling Zhang",
+        "Lei Hou",
+        "Changyu Shen",
+        "Xiaocong Yuan"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-29",
+      "journal": "Photoacoustics",
+      "doi": "10.1016/j.pacs.2026.100906",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107166/",
+      "categories": [],
+      "keywords": [
+        "Broadband photoacoustic spectral analysis",
+        "Label-free",
+        "Near-intraoperative pathological diagnosis",
+        "Orofacial tumors",
+        "Ultrafast"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 74,
+        "ai": {
+          "score": 12,
+          "topic": "Photoacoustic tumor pathology",
+          "reason": "Photoacoustic spectral diagnosis of tumors is unrelated to EEG/neural time-series or sleep analysis, despite spectral methods.",
+          "summary": "Developed machine-learning-assisted broadband photoacoustic spectral analysis (bPASA) with broadband ultraviolet photoacoustic microscopy plus logistic regression for label-free near-intraoperative tumor pathology. Models trained on over 1000 mouse and human orofacial tumor samples achieved AUCs of ~0.84-0.95 across murine OSCC/ACC sections, fresh tissue, and in vivo samples, and ~0.87 across seven human pathological states, enabling margin assessment within 2 minutes.",
+          "keywords": [
+            "broadband photoacoustic spectral analysis",
+            "label-free pathology",
+            "orofacial tumors",
+            "logistic regression",
+            "intraoperative margin assessment"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106828",
+      "title": "Surface-enhanced Raman spectroscopy for glioma: from molecular profiling to intraoperative navigation.",
+      "abstract": "High-grade gliomas, especially glioblastoma, are the most malignant primary tumors of the central nervous system and have a poor prognosis due to their highly invasive growth. The precise detection and delineation of tumor margins are still significant challenges in present diagnosis and surgery. Surface-enhanced Raman spectroscopy (SERS) is a highly sensitive spectroscopic technique that leverages plasmonic enhancement, and thus it has been employed to perform molecular-level diagnosis of glioma. Although SERS has been used to some extent in the diagnosis of gliomas, an integrated, multifaceted platform that combines molecular detection, surgical guidance, and artificial intelligence (AI)-assisted analysis for gliomas has not been built yet. Here, we present the general contents of gliomas based on the combination of SERS-enabled liquid biopsy, molecular profiling, intraoperative navigation, and AI for spectral analysis. On this basis, we examine the main translation problems that have arisen in SERS, such as blood-brain barrier crossing, substrate consistency, AI explainability, and safety, and put forward plans for the clinical application of SERS in precision neuro-oncology. Collectively, these advances highlight the considerable potential of SERS to improve glioma diagnosis, intraoperative guidance, and precision neuro-oncology.",
+      "authors": [
+        "Min Zhang",
+        "Ya-Jun Luo",
+        "Ya-Nan Liu",
+        "Ji-Sen Li"
+      ],
+      "published_date": "2027",
+      "indexed_date": "2026-11-29",
+      "journal": "Theranostics",
+      "doi": "10.7150/thno.138284",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106828/",
+      "categories": [],
+      "keywords": [
+        "artificial intelligence (AI)",
+        "glioma",
+        "intraoperative navigation",
+        "liquid biopsy",
+        "surface-enhanced Raman spectroscopy (SERS)"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "extra": {
+        "prefilter_score": 30,
+        "ai": {
+          "score": 10,
+          "topic": "SERS glioma diagnostics",
+          "reason": "Raman spectroscopy tumor imaging review; spectroscopy but no EEG, sleep, or time-series methods.",
+          "summary": "Reviews the integration of surface-enhanced Raman spectroscopy (SERS) with liquid biopsy, molecular profiling, intraoperative navigation, and AI-based spectral analysis for glioma diagnosis and surgical guidance. Discusses key translation barriers including blood-brain barrier crossing, substrate consistency, AI explainability, and safety, and proposes plans for clinical adoption in precision neuro-oncology.",
+          "keywords": [
+            "surface-enhanced Raman spectroscopy (SERS)",
+            "glioma",
+            "intraoperative navigation",
+            "liquid biopsy",
+            "artificial intelligence spectral analysis"
+          ],
+          "paper_type": "Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107314",
+      "title": "Evaluation of the Prevalence of Epilepsy and Congenital Heart Disease Among Patients with Down Syndrome Attending the Paediatric Neurology Clinic of the University of Benin Teaching Hospital.",
+      "abstract": "Down syndrome, characterized by the presence of an extra chromosome 21, is the most common genetic abnormality associated with intellectual disability. The incidence of epilepsy in Down syndrome is significantly higher compared to the general population, yet many cases remain undiagnosed. This study aimed to evaluate the prevalence of epilepsy in patients with Down syndrome and to explore the association between congenital cardiac defects and epilepsy in this population. A retrospective cross-sectional study was conducted involving patients with Down syndrome attending the Paediatric Neurology outpatient clinic at the University of Benin Teaching Hospital over a six-month period. Data were collected on socio-demographic characteristics, seizure history, and results from electroencephalograms, electrocardiograms, and echocardiograms. The study included 30 participants (15 males and 15 females), with a median age of 24 months. The findings revealed that 56.7% of participants reported seizures, and 93.3% had abnormal electro-encephalograms. Additionally, 36.7% had abnormal electrocardiograms, while 43.3% exhibited echocardiographic abnormalities. No statistically significant relationships were found between seizure presence and electrocardiogram or echocardiogram abnormalities, although a notable correlation was observed between seizure activity and abnormal electroencephalograms. There is a high prevalence of epilepsy among individuals with Down syndrome. A significant proportion have electrical seizure activity despite the absence of convulsive seizures. The presence of structural and/or electrical cardiac abnormalities was linked to a higher likelihood of seizures. Clinicians are thus encouraged to investigate for epilepsy in Down syndrome patients presenting with cardiac defects, even in the absence of overt seizures.",
+      "authors": [
+        "P O Okunola",
+        "E U Eyo-Ita",
+        "W E Sadoh"
+      ],
+      "published_date": "2026-Nov-27",
+      "indexed_date": "2026-11-29",
+      "journal": "West African journal of medicine",
+      "doi": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107314/",
+      "categories": [],
+      "keywords": [
+        "Congenital Heart Disease",
+        "Down Syndrome",
+        "Echocardiography",
+        "Electrocardiography",
+        "Electroencephalogram",
+        "Epilepsy",
+        "Seizures"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 14,
+        "ai": {
+          "score": 10,
+          "topic": "Down syndrome epilepsy prevalence",
+          "reason": "Epidemiological clinical study; EEG only diagnostic, no methodological contribution.",
+          "summary": "Retrospective cross-sectional study of 30 Down syndrome patients at a paediatric neurology clinic reporting that 56.7% had seizures and 93.3% had abnormal EEGs, with 36.7% showing abnormal ECG and 43.3% echocardiographic abnormalities. Found no significant relationship between seizures and cardiac abnormalities but a notable correlation between seizure activity and abnormal EEGs.",
+          "keywords": [
+            "Down syndrome",
+            "epilepsy",
+            "congenital heart disease",
+            "electroencephalogram",
+            "echocardiography"
+          ],
+          "paper_type": "Clinical Study",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107258",
+      "title": "A brain-targeted ultrasound-responsive nanoplatform for pharmacological therapy in an acute seizure model.",
+      "abstract": "Ultrasound-responsive nanocarriers offer a means of externally regulating drug release. Here, we developed an RVG29-functionalized UiO-66/liposome formulation loaded with eslicarbazepine acetate (UiO/LipoR@ESL) and evaluated it in a kainic acid (KA)-induced acute seizure model. UiO-66 showed a bias-dependent local electromechanical response by piezoresponse force microscopy and an ultrasound-associated periodic electrical signal in suspension. The final formulation exhibited low short-term passive leakage and increased ESL release during intermittent ultrasound exposure, while maintaining colloidal stability in PBS, complete medium, and 50% serum. RVG29 modification increased translocation of the fluorescent label across an endothelial model and cell-associated fluorescence in vitro. In vivo imaging showed greater brain-associated Cy5.5 fluorescence after administration of the RVG29-modified formulation with ultrasound. In rats, UiO/LipoR@ESL with ultrasound produced a lower-amplitude representative acute EEG pattern, increased open-field locomotor measures toward control values, and attenuated hippocampal injury. Expanded component controls did not demonstrate an independent therapeutic effect of unloaded UiO/LipoR under ultrasound; the data do not establish independent piezoelectric neuromodulation or formal synergy. The safety observations did not reveal a consistent treatment-related injury pattern under the tested single-treatment conditions. These findings support further investigation of this ultrasound-responsive ESL formulation for acute seizure treatment.",
+      "authors": [
+        "Zhenlin Fan",
+        "He Li",
+        "Xingyu Ren",
+        "Xindan Zhang",
+        "Wenhui Qin",
+        "Ruihao Qian",
+        "Xueting Pan",
+        "Yue Yin",
+        "Hai Wang"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-29",
+      "journal": "Materials today. Bio",
+      "doi": "10.1016/j.mtbio.2026.103840",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107258/",
+      "categories": [],
+      "keywords": [
+        "Acute seizure model",
+        "Blood-brain barrier",
+        "Eslicarbazepine acetate",
+        "RVG29",
+        "UiO-66",
+        "Ultrasound-responsive drug delivery"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 10,
+          "topic": "Ultrasound drug delivery nanoplatform",
+          "reason": "Nanocarrier pharmacology in seizure model; incidental EEG, no analytic methods.",
+          "summary": "Developed an RVG29-functionalized UiO-66/liposome nanoplatform loaded with eslicarbazepine acetate (UiO/LipoR@ESL) for ultrasound-triggered drug release and tested it in a kainic acid-induced acute seizure rat model. Ultrasound-triggered formulation increased brain-associated fluorescence and produced lower-amplitude acute EEG patterns, improved open-field locomotion toward control values, and attenuated hippocampal injury, without demonstrating independent piezoelectric neuromodulation or formal synergy.",
+          "keywords": [
+            "ultrasound-responsive drug delivery",
+            "eslicarbazepine acetate",
+            "UiO-66",
+            "RVG29",
+            "acute seizure model"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43107128",
+      "title": "In vivo intravesical photoacoustic imaging via catheter-based light delivery: A porcine feasibility study with gold nanoconstructs.",
+      "abstract": "Early detection of flat and non-visible bladder cancer lesions remains a major clinical challenge, and photoacoustic imaging combined with plasmonic contrast agents has been proposed as a promising approach for improving optical-acoustic contrast. However, translation toward clinically relevant bladder imaging is limited by the poor penetration of externally delivered light through abdominal tissues. In this study, we evaluated a catheter-compatible intravesical light-delivery strategy for photoacoustic imaging in a large-animal bladder model. A customized optical fiber was integrated into an intravesical catheter configuration to deliver pulsed near-infrared laser light directly within the bladder lumen. Healthy porcine bladders were used to reproduce large-animal anatomical dimensions and transabdominal acoustic detection conditions. Localized gold nanorod-based nanoconstruct deposits were generated by ultrasound-guided intramural administration to provide controlled photoacoustic targets. Photoacoustic signals were acquired transabdominally using an external ultrasound/photoacoustic probe. The catheter-based intravesical illumination approach enabled photoacoustic signal acquisition from localized gold nanoconstruct deposits in the porcine bladder. Quantitative paired analyses comparing injected regions with matched non-injected control regions supported detectable nanoparticle-associated photoacoustic contrast relative to matched local control. Spectral analysis in the 805-825 nm window, selected to encompass the expected in vivo plasmonic response peak of the nanoconstructs, and complementary single-wavelength time-domain analysis at 815 nm both showed consistently higher signal in nanoconstruct-containing regions than in matched control regions. These results demonstrate the technical feasibility of catheter-based intravesical light delivery for photoacoustic imaging in a large-animal bladder model. The study does not assess tumor targeting, carcinoma in situ detection, lesion specificity, or diagnostic performance. Rather, it addresses a key translational limitation of bladder photoacoustic imaging by showing that internal light delivery can support photoacoustic signal generation and transabdominal detection from localized intravesical targets under clinically relevant anatomical conditions.",
+      "authors": [
+        "P Armanetti",
+        "C Di Franco",
+        "V Giannini",
+        "C Trono",
+        "E Locatelli",
+        "C Catarinicchia",
+        "M Maturi",
+        "D Terlizzi",
+        "I Nocera",
+        "A Paganelli",
+        "C Cavallini",
+        "I Locatelli",
+        "C Venegoni",
+        "A Ripoli",
+        "S Burchielli",
+        "F Baldini",
+        "M Comes Franchini",
+        "J Jose",
+        "M Alfano",
+        "L Menichetti"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-11-29",
+      "journal": "Photoacoustics",
+      "doi": "10.1016/j.pacs.2026.100903",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107128/",
+      "categories": [],
+      "keywords": [
+        "Bladder cancer",
+        "Carcinoma in situ (CIS)",
+        "Contrast agent",
+        "Endoluminal imaging",
+        "Gold nanorods (GNRs)",
+        "Photoacoustic imaging (PAI)",
+        "Plasmonic nanoparticles",
+        "Porcine model"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 18,
+        "ai": {
+          "score": 8,
+          "topic": "Intravesical photoacoustic imaging",
+          "reason": "Catheter photoacoustic bladder imaging feasibility; unrelated to neural signal analysis.",
+          "summary": "Evaluated a catheter-based intravesical light-delivery strategy for photoacoustic imaging in healthy porcine bladders using localized gold nanorod nanoconstruct deposits as targets. Demonstrated detectable nanoparticle-associated photoacoustic contrast via transabdominal detection, with higher signal in nanoconstruct regions at 805-825 nm and 815 nm time-domain analysis, establishing technical feasibility without assessing tumor targeting or diagnostic performance.",
+          "keywords": [
+            "photoacoustic imaging",
+            "gold nanorods",
+            "intravesical light delivery",
+            "bladder",
+            "porcine model"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43106861",
+      "title": "Asparagine Synthetase Deficiency Mimicking Atypical Non-Ketotic Hyperglycinaemia: A Case Report and Review of the Literature.",
+      "abstract": "Asparagine synthetase deficiency (ASNSD; OMIM 615574) is a rare autosomal recessive neurometabolic disorder characterised by congenital microcephaly, severe psychomotor delay, epileptic encephalopathy and progressive cerebral atrophy. Although asparagine synthetase (ASNS) is ubiquitously expressed at low levels, its high expression in the brain renders the central nervous system particularly vulnerable to deficiency. Reduced ASNS function leads to asparagine depletion and compensatory accumulation of aspartate and glutamate, contributing to neuronal overexcitation and damage. Diagnosis is challenging because of its rarity, non-specific presentation and limitations in detecting low plasma and CSF asparagine levels. To date, 114 patients have been reported. We describe a female infant of Afghan background who presented at 5 weeks of age with epileptic encephalopathy, burst-suppression EEG, recurrent apnoea, progressive microcephaly and biochemical findings that prompted consideration of non-ketotic hyperglycinemia (NKH), including elevated CSF glycine and a mildly elevated CSF:plasma glycine ratio of 0.07 (laboratory reference range 0.01-0.05, based on our population). Targeted analysis of classical and atypical NKH genes was non-contributory. Trio exome sequencing identified novel biallelic ASNS variants. Functional studies in compound heterozygous patient fibroblasts demonstrated a 53% reduction in ASNS protein levels and approximately 60% reduced growth in asparagine-depleted media, consistent with a deleterious effect of the two variants in combination. The clinical and biochemical mimicry of NKH highlights the diagnostic utility of exome sequencing in rare neurometabolic disorders. ASNSD should be considered in neonatal encephalopathy even when biochemical findings suggest an alternative metabolic pathway.",
+      "authors": [
+        "Lisa G Riley",
+        "Fatima M A Ali",
+        "Darshan Parekh",
+        "Aram Niaz",
+        "Beena Devanapalli",
+        "Yiran Guo",
+        "Shanti Balasubramaniam"
+      ],
+      "published_date": "2027-Jan",
+      "indexed_date": "2026-11-29",
+      "journal": "JIMD reports",
+      "doi": "10.1002/jmd2.70146",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106861/",
+      "categories": [],
+      "keywords": [
+        "asparagine synthetase deficiency",
+        "congenital microcephaly",
+        "exome sequencing",
+        "neonatal epileptic encephalopathy",
+        "non‐ketotic hyperglycinaemia"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 33,
+        "ai": {
+          "score": 8,
+          "topic": "Neurometabolic disorder case report",
+          "reason": "Clinical case report on asparagine synthetase deficiency; EEG only incidental, no methodological relevance.",
+          "summary": "Case report of an infant with asparagine synthetase deficiency (ASNSD) presenting with epileptic encephalopathy and biochemical findings mimicking non-ketotic hyperglycinemia, in whom trio exome sequencing identified novel biallelic ASNS variants. Functional studies in patient fibroblasts showed 53% reduced ASNS protein and ~60% reduced growth in asparagine-depleted media, supporting a deleterious combined variant effect.",
+          "keywords": [
+            "asparagine synthetase deficiency",
+            "non-ketotic hyperglycinemia",
+            "neonatal epileptic encephalopathy",
+            "exome sequencing",
+            "congenital microcephaly"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43105691",
+      "title": "A Case Report of Infantile Seizures Caused by Compound Heterozygous PPFIBP1 Variants.",
+      "abstract": "Biallelic pathogenic and likely pathogenic variants in the PPFIBP1 gene cause a rare neurodevelopmental disorder with seizures, microcephaly and brain abnormalities (NEDSMBA). We report a case of an infant presenting with seizures from 8 weeks of life, later diagnosed NEDSMBA caused by compound heterozygous PPFIBP1 loss-of-function gene variants. The infant initially presented with fever and a focal seizure. Investigations including neurometabolic testing, infection screening and CSF investigations were within normal ranges. CT-head scan demonstrated intracranial calcifications and MRI-head scan did not identify any other intracranial abnormalities. EEG initially showed transient sharps noted over the temporal/occipital regions (Left > right). The child later presented with infantile spasms. Repeat EEG showed hypsarrhythmia. An echocardiogram identified a small PFO in keeping with gestational age. Rapid whole genome sequencing identified compound heterozygous variants in the PPFIBP1 gene, a likely pathogenic splice region variant and a pathogenic stop gain variant in PPFIBP1 gene:c.271-1G > C p.(?) and c.1869G > A p.(Trp623Ter). Overall, he presents with global developmental delay and several different seizure types by 6 months of age, requiring multiple antiseizure medications. He continues to be under the care of a multidisciplinary team to monitor his progress. This is a rare condition with limited information available with regards to specific variants identified in this gene, making it difficult to comment on the outcome and prognosis of the disorder to the family. Children affected with this condition have been reported in the medical literature to have significant delay in their development, epilepsy which may be refractory to treatment, brain abnormalities, cardiac abnormalities, poor weight gain, short stature, ophthalmological and hearing difficulties. Whole genome sequencing allows an early diagnosis; however, further case reports are needed to determine a better phenotype and prognosis of this condition.",
+      "authors": [
+        "Abigail L Collis-Smith",
+        "Arveen Kamath",
+        "Maribel Verdesoto Rodriguez",
+        "Victoria Currigan",
+        "Johann Te Water Naude",
+        "Anurag Saxena",
+        "Jagath Munasinghe",
+        "Bawani Anand",
+        "Andrea Liu",
+        "Silvia Sanchez-Marco"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-11-28",
+      "journal": "Case reports in pediatrics",
+      "doi": "10.1155/crpe/9664954",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105691/",
+      "categories": [],
+      "keywords": [
+        "PPFIBP1",
+        "case report",
+        "infantile seizures"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 8,
+          "topic": "PPFIBP1 epileptic encephalopathy case",
+          "reason": "Genetic case report; EEG descriptive only, no methodological relevance.",
+          "summary": "Reports an infant with seizures starting at 8 weeks who was diagnosed with NEDSMBA due to compound heterozygous PPFIBP1 loss-of-function variants identified by rapid whole genome sequencing, with later infantile spasms and hypsarrhythmia on EEG. Contributes rare variant-specific phenotypic information, noting global developmental delay and multiple seizure types by 6 months requiring multiple antiseizure medications.",
+          "keywords": [
+            "PPFIBP1",
+            "NEDSMBA",
+            "infantile spasms",
+            "hypsarrhythmia",
+            "compound heterozygous variants"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    }
+  ]
+}
