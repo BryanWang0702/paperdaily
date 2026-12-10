@@ -1,0 +1,1980 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T03:28:20.636128+00:00",
+  "window": {
+    "start": "2026-12-08",
+    "end": "2026-12-10"
+  },
+  "topic": {
+    "id": "eeg-methods",
+    "label": "EEG & Signal Methods",
+    "description": "EEG signal processing, sleep staging, neural time series, modeling, and practical analysis methods."
+  },
+  "raw_count": 100,
+  "retrieved_source_counts": {
+    "pubmed": 210,
+    "biorxiv": 27,
+    "medrxiv": 5,
+    "arxiv": 7
+  },
+  "raw_source_counts": {
+    "pubmed": 71,
+    "biorxiv": 21,
+    "arxiv": 6,
+    "medrxiv": 2
+  },
+  "prefiltered_count": 40,
+  "analyzed_count": 40,
+  "configured_max_analyzed": 40,
+  "count": 40,
+  "featured_count": 25,
+  "source_counts": {
+    "pubmed": 29,
+    "arxiv": 3,
+    "biorxiv": 7,
+    "medrxiv": 1
+  },
+  "errors": {},
+  "ai": {
+    "requested": true,
+    "enabled": true,
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "ranked_count": 40,
+    "newly_ranked": 33,
+    "newly_summarized": 33,
+    "digest_count": 40,
+    "digest_min": 40,
+    "digest_max": 40,
+    "digest_score_threshold": 0,
+    "rank_prompt_version": "paperdaily-ranking-v1-2026-08",
+    "summary_prompt_version": "paperdaily-summary-v3-2026-08",
+    "errors": [],
+    "status": "active",
+    "profile_hash": "499752acfd365ca78e2d",
+    "usage": {
+      "requests": 9,
+      "prompt_tokens": 29988,
+      "prompt_cache_hit_tokens": 2304,
+      "prompt_cache_miss_tokens": 27684,
+      "completion_tokens": 6636,
+      "total_tokens": 36624
+    },
+    "pricing_cny_per_million": {
+      "currency": "CNY",
+      "unit_tokens": 1000000,
+      "input_cache_hit": 0.02,
+      "input_cache_miss": 1.0,
+      "output": 2.0
+    },
+    "run_cost_cny": 0.041002,
+    "billing": {
+      "currency": "CNY",
+      "run_usage": {
+        "requests": 9,
+        "prompt_tokens": 29988,
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 27684,
+        "completion_tokens": 6636,
+        "total_tokens": 36624
+      },
+      "run_cost_cny": 0.041002,
+      "daily_usage": {
+        "requests": 9,
+        "prompt_tokens": 29988,
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 27684,
+        "completion_tokens": 6636,
+        "total_tokens": 36624
+      },
+      "daily_cost_cny": 0.041002,
+      "pricing_cny_per_million": {
+        "currency": "CNY",
+        "unit_tokens": 1000000,
+        "input_cache_hit": 0.02,
+        "input_cache_miss": 1.0,
+        "output": 2.0
+      }
+    },
+    "configured_max_analyzed": 40,
+    "analyzed_count": 40
+  },
+  "papers": [
+    {
+      "source": "pubmed",
+      "source_id": "43159636",
+      "title": "Multimodal Sleep Staging for Rapid Eye Movement Sleep Behavior Disorder in Clinical Polysomnography: Algorithm Development and Validation Study.",
+      "abstract": "Accurate identification of rapid eye movement (REM) sleep is critical for diagnosing REM sleep behavior disorder (RBD), yet automated sleep staging models, particularly single-channel electroencephalography (EEG) models trained on healthy cohorts, may not generalize to clinical populations in whom REM physiology is altered. This study aimed to quantify how well existing sleep staging models generalize to a clinical cohort including RBD, and to identify, using learned attention weights, which polysomnography signals improve staging, with REM agreement in RBD as the primary outcome. A random forest (RF) using hand-crafted EEG, electro-oculography (EOG) and chin electromyography (EMG) features and AttnSleep, a single-channel EEG deep learning model trained on Sleep-EDF and the Sleep Heart Health Study, were applied without retraining to 89 in-clinic PSGs from 3 UK sites (SleepWearables study) and 53 healthy older controls (Montreal Archive of Sleep Studies [MASS]). AttnSleep was then retrained by 10-fold cross-validation on 119 participants (66 SleepWearables, including 22 with RBD; 53MASS controls), extended to accept multichannel EEG, EOG, chin EMG, and ECG, and used to derive modality weights. Within each fold, these weights guided selection of a reduced model of 4 EEG channels plus one non-EEG modality. Agreement with expert manual scoring was measured using Cohen κ, with participant-level permutation tests and Holm correction. Without retraining, the RF outperformed AttnSleep (overall κ 0.56 vs 0.49), most markedly for REM in RBD (κ 0.51 vs 0.18); this comparison is descriptive, as the models differ in training data, inputs, and architecture. After retraining, the full multimodal montage modestly improved overall agreement over single-channel EEG (κ 0.63 vs 0.61) but not in RBD (κ 0.54 vs 0.53). EOG weighting was higher in RBD than in non-RBD participants (0.286 vs 0.178). A model combining four EEG channels with EOG matched the full montage overall (κ 0.63) and had the highest agreement in RBD (κ 0.56). For the primary outcome, REM agreement in RBD, it did not differ significantly from single-channel EEG after correction (REM κ 0.57 vs 0.53; difference 0.05, 95% CI 0.01 to 0.09; Holm-adjusted P=.09). Relative to the same 4 EEG channels alone, adding EOG significantly improved REM agreement in RBD (Δκ 0.08, Holm-adjusted P=.002), whereas adding EMG or ECG did not. REM agreement in RBD remained below that typically reported between human scorers. Single-channel EEG models trained on healthy cohorts generalized poorly to clinical populations, particularly for REM in RBD. A targeted model combining EEG with EOG did not significantly outperform single-channel EEG for REM in RBD; however, when added to the same EEG channels, EOG was the only modality to improve REM staging, suggesting that the composition of the input signal set may matter more than its size. These preliminary findings require confirmation in larger RBD cohorts.",
+      "authors": [
+        "Katarina Gunter",
+        "Nivedita Bijlani",
+        "Gary Dennis",
+        "Christine Lo",
+        "Timothy Quinnell",
+        "Mkael Symmonds",
+        "Jessica Welch",
+        "Pietro-Luca Ratti",
+        "Michele Hu",
+        "Mauricio Villarroel"
+      ],
+      "published_date": "2026-Dec-09",
+      "indexed_date": "2026-12-09",
+      "journal": "Journal of medical Internet research",
+      "doi": "10.2196/101888",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159636/",
+      "categories": [],
+      "keywords": [
+        "REM sleep behavior disorder",
+        "automatic sleep staging",
+        "deep learning",
+        "electrooculography",
+        "machine learning",
+        "rapid eye movement"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Validation Study"
+      ],
+      "extra": {
+        "prefilter_score": 108,
+        "ai": {
+          "score": 88,
+          "topic": "Sleep staging generalization in clinical/RBD cohort",
+          "reason": "Directly addresses cross-cohort sleep-staging generalization, multichannel signal importance, and model transfer using RF and attended deep models, highly relevant to sleep classification work.",
+          "summary": "Developed and validated multimodal sleep staging models for REM sleep behavior disorder (RBD), showing that a single-channel EEG model trained on healthy cohorts generalized poorly to clinical RBD (REM κ 0.18 vs. 0.51 for random forest). A retrained model combining four EEG channels with EOG achieved the highest REM agreement in RBD (κ 0.56), with EOG being the only added modality that significantly improved REM staging when added to EEG.",
+          "keywords": [
+            "REM sleep behavior disorder",
+            "automatic sleep staging",
+            "polysomnography",
+            "electrooculography",
+            "deep learning"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43159245",
+      "title": "Protocol to quantify excessive daytime sleepiness and sleep fragmentation in a mouse model of Parkinson's disease.",
+      "abstract": "Here, we present a protocol that combines unilateral 6-hydroxydopamine (6-OHDA) lesion of the medial forebrain bundle with 24-h sleep recordings in mice to study sleep alterations in a Parkinson's disease (PD) model. We describe step by step how to classify wakefulness, non-rapid eye movement (NREM) sleep, and rapid eye movement (REM) sleep across the circadian cycle using electroencephalographic (EEG) and electromyographic (EMG) recordings, together with behavioral video monitoring. We describe the construction of the electrodes, the surgical procedures, the polysomnographic recordings, and manual sleep scoring, enabling analysis of sleep macroarchitecture. For complete details on the use and execution of this protocol, please refer to Pisanó et al.1.",
+      "authors": [
+        "Clarissa Anna Pisanó",
+        "Daniel De Castro Medeiros",
+        "Gilberto Fisone"
+      ],
+      "published_date": "2026-Dec-09",
+      "indexed_date": "",
+      "journal": "STAR protocols",
+      "doi": "10.1016/j.xpro.2026.105026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159245/",
+      "categories": [],
+      "keywords": [
+        "Behavior",
+        "Health Sciences",
+        "Neuroscience"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 60,
+        "ai": {
+          "score": 85,
+          "topic": "Mouse EEG/EMG sleep-wake scoring protocol",
+          "reason": "Directly relevant animal sleep protocol covering EEG/EMG construction, recording, and manual wake/NREM/REM scoring, highly transferable to the researcher's animal sleep experiments.",
+          "summary": "Presents a protocol combining unilateral 6-hydroxydopamine lesion of the medial forebrain bundle with 24-hour polysomnographic recordings in mice to quantify excessive daytime sleepiness and sleep fragmentation in a Parkinson's disease model. It details electrode construction, surgical procedures, EEG/EMG recordings, video monitoring, and manual sleep scoring for analyzing sleep macroarchitecture.",
+          "keywords": [
+            "6-hydroxydopamine",
+            "Parkinson's disease",
+            "sleep fragmentation",
+            "polysomnography",
+            "mouse model"
+          ],
+          "paper_type": "Protocol",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.12572v1",
+      "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+      "abstract": "Electroencephalography (EEG) foundation models have shown promising transferability across downstream decoding tasks, yet most studies focus on cross-subject generalization or static within-subject evaluation. In practice, EEG systems are often used repeatedly by the same individual, requiring sustained adaptation to temporally evolving subject-specific signals. In this work, we study multi-block within-subject EEG adaptation from a continual learning perspective. We show that preserving chronological structure is essential, as temporal disruption changes the causal evaluation structure and can overestimate practical adaptation performance. To this end, we introduce a rolling-origin benchmark for continual within-subject EEG adaptation, which preserves temporal structure and enables reproducible evaluation of fixed-label EEG decoding under within-subject temporal drift. We further propose Rolling-Origin Subject-specific Adaptation (ROSA), a continual adaptation framework for pretrained EEG encoders. ROSA combines context-specific low-rank adapters for plastic updates, a lightweight router for task-free context selection, and raw-EEG-free head consolidation for stability across blocks. Experiments on three datasets show that ROSA consistently outperforms representative CL baselines, achieving relative gains of at least 4.88%, 2.67%, and 1.68% on BCI2a, ISRUC, and HMC, respectively. These results highlight the potential of continual within-subject adaptation for long-term personalized EEG foundation models.",
+      "authors": [
+        "Baijia Yu",
+        "Kanglei Zhou",
+        "Dongyang Li",
+        "Liyuan Wang"
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.12572v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "prefilter_score": 66,
+        "ai": {
+          "score": 84,
+          "topic": "Rolling-origin subject-specific continual adaptation for EEG",
+          "reason": "Addresses chronological, user-calibration continual learning with lightweight adapters, directly matching the researcher's adaptation-from-small-labels and longitudinal modeling interests.",
+          "summary": "Introduces a rolling-origin benchmark for continual within-subject EEG adaptation that preserves chronological structure to avoid overestimating performance, and proposes ROSA, a continual adaptation framework for pretrained EEG encoders combining low-rank adapters, a task-free router, and head consolidation. ROSA outperformed continual learning baselines with relative gains of at least 4.88%, 2.67%, and 1.68% on BCI2a, ISRUC, and HMC datasets, respectively.",
+          "keywords": [
+            "EEG foundation models",
+            "continual learning",
+            "within-subject adaptation",
+            "low-rank adapters",
+            "rolling-origin benchmark"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43159393",
+      "title": "BAGCNN: A lightweight end-to-end graph neural network for EEG emotion recognition with insights into trial-to-trial variability.",
+      "abstract": "To address the challenges of limited spatial information capture, unexplored sources of cross-subject performance degradation, and high computational costs in EEG emotion recognition, we propose BAGCNN, an end-to-end spatiotemporal graph convolutional network that directly processes raw EEG signals without manual feature extraction. The model integrates temporal and spatial modules while maintaining a lightweight design with only 0.60 million parameters, 2.5 MB of storage, and 57.49 M FLOPs per inference. Through systematically designed partitioning experiments, we reveal that segment-wise shuffling suffers from inherent data leakage, yielding over-optimistic evaluation results. More importantly, through trial-leakage experiments based on Leave-One-Subject-Out (LOSO), we discover that intra-subject trial-to-trial variability, rather than inter-subject physiological differences, constitutes the primary bottleneck limiting cross-subject generalization-challenging the common assumption that inter-subject differences are the dominant factor. Experiments on the DEAP dataset demonstrate that BAGCNN achieves competitive performance in both subject-dependent and subject-independent settings, with saliency map visualization confirming that the model focuses on emotion-related brain regions including the temporal and frontal lobes. Future work will focus on enhancing cross-trial and cross-subject generalization through domain adaptation techniques and designing lightweight architectures for real-time applications.",
+      "authors": [
+        "Chuncao Li",
+        "Jingguo Dai",
+        "Shuangyan Deng",
+        "Yi Lu",
+        "Xiaoliang Wang"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "PloS one",
+      "doi": "10.1371/journal.pone.0363209",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159393/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 78,
+        "ai": {
+          "score": 82,
+          "topic": "Lightweight end-to-end GNN for EEG with leakage analysis",
+          "reason": "Emphasizes a tiny CPU-friendly model (0.6M params) and rigorously exposes data leakage in cross-subject evaluation, both core to lightweight, reproducible methods.",
+          "summary": "Proposes BAGCNN, a lightweight end-to-end spatiotemporal graph convolutional network processing raw EEG for emotion recognition with only 0.60 million parameters. Through systematic partitioning and trial-leakage experiments, it reveals that segment-wise shuffling causes data leakage and that intra-subject trial-to-trial variability, rather than inter-subject differences, is the primary bottleneck for cross-subject generalization.",
+          "keywords": [
+            "EEG emotion recognition",
+            "graph convolutional network",
+            "trial-to-trial variability",
+            "cross-subject generalization",
+            "data leakage"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43154072",
+      "title": "Uncovering neural signatures of convulsive therapy in depression using massive EEG time-series feature extraction.",
+      "abstract": "Convulsive therapies, including electroconvulsive therapy (ECT) and magnetic seizure therapy (MST), are highly effective for treatment-resistant depression; however, their neural mechanisms remain incompletely understood. We tested whether a data-driven framework applying a massive time-series feature library to electroencephalography (EEG) could reveal novel insights into changes in functional brain dynamics following convulsive therapy and provide preliminary markers of response. Resting-state EEG was analysed before and after a course of ECT or MST in 42 patients. Data were pooled and reduced to three principal components (PCs) capturing 78.1% of total variance, then >7,000 time-series features per PC were extracted from each patient using the highly comparative time-series analysis (hctsa) framework. Linear support vector machines (SVMs) classified pre- versus post-treatment EEG for each PC using five-fold cross-validation grouped by participant. A separate exploratory linear SVM also tested whether baseline features could predict clinical response. hctsa-based classifiers distinguished pre- from post-treatment EEG for each PC (accuracy 64.3-78.6%, pFDR<0.05). Between 2,496-3,021 features significantly differentiated post-stimulation from baseline time-series across the three PCs (pFDR<0.05). The most discriminative features indexed linear and non-linear autocorrelation, correlation, multiscale entropy, and spectral properties. Exploratory prediction of clinical response performed significantly better than chance (balanced accuracy=0.643, area under the curve=0.66, permutation p=0.016). Data-driven analysis using a diverse time-series feature library can uncover novel EEG signatures of brain changes following convulsive therapy. These findings may help clarify treatment-related changes in neural dynamics and inform future research on EEG markers of treatment response.",
+      "authors": [
+        "Aron T Hill",
+        "Kate Godfrey",
+        "Jarrad A G Lum",
+        "Reza Zomorrodi",
+        "Daniel M Blumberger",
+        "Paul B Fitzgerald",
+        "Zafiris J Daskalakis",
+        "Neil W Bailey"
+      ],
+      "published_date": "2026-Dec-03",
+      "indexed_date": "",
+      "journal": "Neural networks : the official journal of the International Neural Network Society",
+      "doi": "10.1016/j.neunet.2026.109982",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43154072/",
+      "categories": [],
+      "keywords": [
+        "ECT",
+        "EEG",
+        "Machine learning",
+        "Magnetic seizure therapy",
+        "Massive feature extraction",
+        "Time-series analysis"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 95,
+        "ai": {
+          "score": 80,
+          "topic": "Massive time-series feature extraction (hctsa) on EEG",
+          "reason": "Uses hctsa feature library with compact SVM classification, an interpretable, reusable time-series feature approach strongly aligned with the researcher's feature-extraction and spectral interests.",
+          "summary": "Applied a massive time-series feature extraction framework (hctsa) to resting-state EEG from 42 patients before and after convulsive therapy (ECT or MST) for treatment-resistant depression, and used SVM classifiers to distinguish pre- from post-treatment EEG (accuracy 64.3–78.6%) and to predict clinical response (balanced accuracy 0.643, AUC 0.66). Discriminative features indexed autocorrelation, multiscale entropy, and spectral properties, revealing novel EEG signatures of treatment-related brain changes.",
+          "keywords": [
+            "electroconvulsive therapy",
+            "magnetic seizure therapy",
+            "EEG time-series features",
+            "treatment-resistant depression",
+            "machine learning"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43159387",
+      "title": "Changes in the Aperiodic Electroencephalogram Spectral Exponent Between Responsive and Unresponsive States During Remimazolam Induction: A Prospective Study.",
+      "abstract": "The electroencephalogram (EEG) power spectrum contains an aperiodic component with superimposed oscillatory components. Within the aperiodic component, power generally decreases as frequency increases. When power and frequency are plotted on logarithmic scales, the aperiodic component can be approximated by a straight line over an appropriate frequency range, and the aperiodic exponent quantifies the steepness of this slope. The aperiodic exponent has been reported to increase during general anesthesia, but its behavior during remimazolam induction is unclear. We assessed changes in the aperiodic exponent between responsive and unresponsive states during remimazolam induction. Consecutive female participants aged 40 to 65 years undergoing elective surgery under general anesthesia were enrolled in this single-center prospective study. Remimazolam infusion was started at t = 0. The Modified Observer's Assessment of Alertness/Sedation (MOAA/S) score was assessed every minute from t = 0 to t = 6 and served as the reference standard. Responsive and unresponsive states were defined a priori as MOAA/S = 5 at t = 0 and MOAA/S = 0-1 at t = 6, respectively. Four-channel EEG was recorded using SedLine (Masimo Corporation), and the aperiodic exponent was estimated offline from 15-second EEG segments 15 to 40 Hz. Patient State index (PSi) and spectral edge frequency 95% (SEF95) were comparator index tests. Index-test values are medians with interquartile ranges (IQRs). Discriminative performance was assessed using the area under the receiver operating characteristic curve (ROC-AUC) with a 95% confidence interval (CI). Twenty-three participants were analyzed, and all were unresponsive at t = 6. The aperiodic exponent increased from 1.39 (interquartile range [IQR], 0.43-2.04) in the responsive state to 5.07 (IQR, 4.76-5.51) in the unresponsive state and distinguished the two states (ROC-AUC, 0.94; 95% confidence interval [CI], 0.85-1.00). PSi decreased from 89 (IQR, 87-93) to 42 (IQR, 38.5-48.5; ROC-AUC, 0.96; 95% CI, 0.89-1.00). Offline-calculated SEF95 did not distinguish between the states (ROC-AUC, 0.51; 95% CI, 0.32-0.69). Remimazolam-induced unresponsiveness was associated with an increase in the aperiodic exponent in this offline analysis.",
+      "authors": [
+        "Takayuki Hasegawa",
+        "Shinju Obara",
+        "Masaya Sekiguchi",
+        "Fuyuko Abe",
+        "Natsuho Akiyama",
+        "Takeyasu Kakamu",
+        "Satoki Inoue"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Anesthesia and analgesia",
+      "doi": "10.1213/ane.0000000000008470",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43159387/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 77,
+        "ai": {
+          "score": 78,
+          "topic": "Aperiodic spectral exponent during sedative induction",
+          "reason": "Directly examines the aperiodic 1/f exponent as a state marker, strongly relevant to spectral analysis and vigilance-state change detection.",
+          "summary": "In a prospective study of 23 women undergoing remimazolam induction, the aperiodic EEG spectral exponent increased from 1.39 to 5.07 between responsive and unresponsive states, distinguishing them with an ROC-AUC of 0.94, comparable to Patient State Index (AUC 0.96), while SEF95 did not discriminate (AUC 0.51).",
+          "keywords": [
+            "aperiodic EEG exponent",
+            "remimazolam",
+            "anesthesia induction",
+            "Modified Observer's Assessment of Alertness/Sedation",
+            "EEG spectral analysis"
+          ],
+          "paper_type": "Clinical Study",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.04.771418",
+      "title": "From Electric Field to Ictal EEG: A Patient-Specific Network Model of Electroconvulsive Therapy Seizures",
+      "abstract": "Electroconvulsive therapy (ECT) induces a generalized seizure with a spatially heterogeneous electric field, but how that field initiates, propagates, and terminates the seizure is unknown. We coupled a finite-element model of one participant's right unilateral ECT field to a network model built from the same participant's connectome, augmented with thalamocortical relay projections. Each thalamus also ran a corticothalamic loop, fitted to resting and anesthetized EEG, that supplied background activity until it seized and relayed the seizure. Calibrated with temporal and amplitude features and map-informed relay targets, the model was tested against high-density ictal EEG of the threshold and treatment seizures. It reproduced the titration outcome, the slowing ictal rhythm, early right lateralization, and abrupt termination into postictal suppression, and approximated the seizure durations. After the first 30 s, it also formed the recorded frontal-midline pattern that the field-only map lacked. In virtual lesions this field depended on the thalamus: removing the thalamus turned it lateral but barely changed recruitment. Recruitment instead required interhemispheric connections, and a simulated callosotomy delayed leftward spread. While the framework does not establish clinical dosing, it provides a platform for testing how individualized fields and connectivity shape ECT seizures.",
+      "authors": [
+        "Deng, Z.-D."
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.04.771418",
+      "url": "https://doi.org/10.64898/2026.12.04.771418",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 60,
+        "ai": {
+          "score": 72,
+          "topic": "Network model of ECT ictal EEG",
+          "reason": "Patient-specific dynamical/network model fitted to EEG and anesthesia states; relevant to dynamical-system modeling and state transitions, though ECT-specific.",
+          "summary": "A patient-specific model coupling a finite-element right unilateral ECT electric field to a connectome-based thalamocortical network reproduced the titration outcome, slowing ictal rhythm, early right lateralization, abrupt postictal suppression, and frontal-midline ictal pattern against high-density EEG. Virtual lesions indicated recruitment required interhemispheric connections, and simulated callosotomy delayed leftward spread.",
+          "keywords": [
+            "electroconvulsive therapy",
+            "thalamocortical network model",
+            "ictal EEG",
+            "connectome",
+            "seizure propagation"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.12584v1",
+      "title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces",
+      "abstract": "When electrodes fail after a brain-computer interface (BCI) has been calibrated, the missing electroencephalography (EEG) channels are usually reconstructed so that the decoder can continue to operate, and the reconstruction method is typically chosen by signal error. Whether this choice preserves the decoder's predictions is unclear. We compared spherical-spline interpolation, three models trained for this study (two generative models and the self-attention model SAITS) and the pretrained ZUNA 1.1 model in nine BCI Competition IV Dataset 2a participants and 30 PhysioNet participants, at two channel-loss levels per dataset, with participant-specific Riemannian tangent-space classifiers held fixed. The ranking of methods depended on the criterion. SAITS achieved the lowest missing-channel mean absolute error (MAE) and spherical splines the lowest Frobenius covariance error, whereas all three study-trained models had lower log-Euclidean and affine-invariant Riemannian errors than splines in the BCI dataset. In participants excluded from model fitting and method selection, choosing the method by MAE rather than by prediction-change rate (the disagreement between predictions for reconstructed and fully observed signals) increased prediction changes by 7.9 and 7.0 percentage points with three and six missing BCI channels and by 7.4 points with eight missing PhysioNet channels, but decreased them by 6.9 points with 16. No criterion therefore transferred consistently to held-out participants. Reconstruction methods for covariance-based BCIs should be validated in held-out participants at the intended downstream endpoint, with prediction preservation reported separately from decoding accuracy.",
+      "authors": [
+        "Jiwoon Lee",
+        "Youngshin Kang",
+        "Junghwan Lee",
+        "Syed Bahauddin Alam",
+        "Cheolsoo Park"
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.12584v1",
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "prefilter_score": 74,
+        "ai": {
+          "score": 72,
+          "topic": "Missing-channel EEG recovery evaluated by decoder preservation",
+          "reason": "Channel imputation with Riemannian tangent-space classifiers and prediction-preservation criteria is highly relevant to artifact/recovery and robust cross-system pipelines.",
+          "summary": "Comparing missing-channel EEG reconstruction methods for BCI, the authors found that selecting methods by mean absolute error rather than prediction-change rate increased prediction changes by up to 7.9 percentage points in held-out participants, indicating that reconstruction should be validated at the downstream prediction endpoint.",
+          "keywords": [
+            "EEG channel reconstruction",
+            "brain-computer interface",
+            "prediction preservation",
+            "Riemannian tangent-space classifier",
+            "spherical spline interpolation"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43156580",
+      "title": "Automated EEG seizure detection in neonates with hypoxic-ischemic encephalopathy using temporal and morphological modeling.",
+      "abstract": "Seizures are common in neonates with hypoxic-ischemic encephalopathy (HIE) and may be difficult to recognize clinically. Automated electroencephalography (EEG) analysis is therefore important for neonatal neurological monitoring. However, variable EEG backgrounds, brief abnormal discharges, and marked inter-patient differences remain major challenges. We developed a temporal EEG framework for neonatal seizure detection. Multi-scale temporal convolution was used to capture local waveform changes, while a hierarchical state-space encoder modeled longer temporal dependencies. Micro-temporal morphological evolution gating, temporal-state attention pooling, and nuisance-state suppression were further introduced to enhance seizure-related information. The model was evaluated on the Helsinki dataset of 79 neonates and an independent clinical HIE cohort of 34 neonates. EEG signals were converted to an 18-channel longitudinal bipolar montage and segmented into 10 s windows with a 5 s stride. Patient-level stratified five-fold cross-validation was performed under the SPEED evaluation framework. On the Helsinki dataset, the model achieved an AUC of 94.78 % ± 2.75 % , AP of 82.58 % ± 11.46 % , F1 score of 75.69 % ± 11.81 % , and MCC of 73.48 % ± 11.37 % . Sensitivity and Specificity were 70.42 % ± 13.59 % and 98.16 % ± 1.15 % , respectively. On the clinical cohort, the corresponding values were 95.51 % ± 2.36 % , 84.24 % ± 10.31 % , 77.31 % ± 10.48 % , and 75.29 % ± 10.08 % , with Sensitivity of 71.28 % ± 12.14 % and Specificity of 98.54 % ± 0.63 % . Ablation and patient-level analyses supported the complementary contributions of morphology modeling, temporal-state selection, and interference suppression. The proposed framework achieved consistent seizure detection performance in both public and clinical neonatal HIE EEG datasets. It may provide useful technical support for automated seizure screening and bedside neurological monitoring in neonates with HIE.",
+      "authors": [
+        "Tianfang Dong",
+        "Shina Zhan",
+        "Yingjie Shen",
+        "Wan Tao",
+        "Feitian Li",
+        "Jinqian Yu"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Frontiers in pediatrics",
+      "doi": "10.3389/fped.2026.2008200",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156580/",
+      "categories": [],
+      "keywords": [
+        "automated detection",
+        "electroencephalography",
+        "hypoxic–ischemic encephalopathy",
+        "neonatal seizures",
+        "state-space model"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 82,
+        "ai": {
+          "score": 68,
+          "topic": "Neonatal seizure detection with temporal CNN and state-space encoder",
+          "reason": "Combines multiscale temporal convolution with hierarchical state-space modeling and nuisance suppression, a transferable architecture hit for the researcher's dynamical modeling interests.",
+          "summary": "A temporal EEG framework using multi-scale temporal convolution and a hierarchical state-space encoder with morphological gating detected neonatal seizures in hypoxic-ischemic encephalopathy, achieving AUCs of 94.78% on the Helsinki dataset and 95.51% on an independent clinical cohort.",
+          "keywords": [
+            "neonatal seizure detection",
+            "hypoxic-ischemic encephalopathy",
+            "state-space model",
+            "temporal convolution",
+            "EEG monitoring"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "medrxiv",
+      "source_id": "10.64898/2026.12.05.26369731",
+      "title": "Incremental Prognostic Value of Automated Quantitative EEG in Emergency Department Patients With Altered Consciousness",
+      "abstract": "Objective. To determine whether automated quantitative electroencephalography (EEG) analysis provides incremental prognostic and etiologic information beyond baseline clinical variables in emergency department patients with altered consciousness, and to assess the sources and retention of this information in simplified EEG representations. Methods. We analyzed 4,141 emergency department encounters in 3,743 patients (2007-2022) with EEG performed for altered consciousness. Fully automated preprocessing and feature extraction generated 3,944 recording-level features from 29 quantitative EEG measures across 17 spatial units and up to 90 artifact-clean 10-second epochs. Models with eight clinical variables alone or with added EEG were compared using patient-grouped five-fold cross-validation. Incremental value was quantified by the difference in the area under the receiver operating characteristic curve ({Delta}AUROC). Retraining-based analyses assessed feature contributions and information retention with reduced EEG representations. Results. Adding EEG increased AUROC for death or prolonged hospitalization from 0.716 to 0.748 ({Delta}AUROC, 0.032; 95% confidence interval [CI], 0.019-0.044) and for poor functional outcome from 0.897 to 0.919 ({Delta}AUROC, 0.021; 95% CI, 0.013-0.029), but did not significantly improve discrimination of structural etiology in the primary model ({Delta}AUROC, 0.015; 95% CI, -0.008 to 0.034). Random forests showed a larger structural-etiology increment ({Delta}AUROC, 0.059; 95% CI, 0.032-0.085). Although macro-averaged AUROC for etiologic classification increased, recall for structural etiology declined from 0.474 to 0.207. Global, time-averaged features captured most of the prognostic increment, with only small changes after removal of individual feature families. Most of this increment was retained with eight electrodes; reducing EEG duration to 120 seconds retained 83-86% of the full-duration increment. Significance. Automated quantitative EEG analysis provides modest but consistent prognostic information beyond baseline clinical variables in emergency department patients with altered consciousness, whereas evidence of incremental value for etiologic classification was model-dependent. Retention of this information in simplified representations supports prospective evaluation of reduced-electrode and short-duration EEG acquisition.",
+      "authors": [
+        "Lee, W.-J.",
+        "Jang, T.-W.",
+        "Park, H.-J.",
+        "Cho, J.-S.",
+        "Kim, J.-H.",
+        "Kook, H. S.",
+        "Kang, D.-W.",
+        "Jeong, H. G.",
+        "Kim, Y. S.",
+        "Kim, H."
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "medrxiv",
+      "doi": "10.64898/2026.12.05.26369731",
+      "url": "https://doi.org/10.64898/2026.12.05.26369731",
+      "categories": [
+        "neurology"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 81,
+        "ai": {
+          "score": 68,
+          "topic": "Automated qEEG prognostic features",
+          "reason": "Fully automated preprocessing and feature extraction from many qEEG measures with reduced-representation analysis; relevant to feature extraction and lightweight reproducible pipelines, though clinical ED focus.",
+          "summary": "In 4,141 emergency department encounters with altered consciousness, fully automated quantitative EEG features added to eight clinical variables improved AUROC for death or prolonged hospitalization (0.716 to 0.748) and poor functional outcome (0.897 to 0.919), but structural-etiology discrimination improved only with random forests and showed reduced recall; most prognostic gain was retained with eight electrodes and 120-second recordings.",
+          "keywords": [
+            "quantitative EEG",
+            "automated feature extraction",
+            "altered consciousness",
+            "prognostic prediction",
+            "emergency department"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43156841",
+      "title": "Patient-specific seizure onset zone localization from intracranial EEG using self-supervised pretraining.",
+      "abstract": "Epilepsy is a neurological disorder in which abnormal electrical activity in the brain causes recurrent seizures. In drug-resistant cases, surgical treatment may be considered when the seizure onset zone (SOZ) is localized, and accurate SOZ localization using intracranial electroencephalography (iEEG) is essential for surgical planning. However, manual inspection of long recordings is time-consuming and subject to inter-observer variation. In this study, a patient-specific self-supervised learning (SSL) framework based on the Barlow Twins contrastive objective for SOZ localization from multichannel iEEG recordings was presented and evaluated on selected patients from the publicly available HUP iEEG Epilepsy dataset. The framework learns patient-specific representations from unlabeled segmented iEEG windows and uses them to discriminate SOZ from non-SOZ channels. Cross-validated performance reached 98.40% accuracy, 94.24% recall, 95.13% precision, 98.78% AUC, and 94.30% F1-score, with pooled micro-averaged F1-score of 90.1% under class imbalance. On channels withheld from all model fitting and threshold selection, the framework achieved a mean F1-score of 84.46% and AUC of 96.11%. Ablation analysis showed that SSL pretraining improved performance over random initialization, and this margin widened as the quantity of labeled training channels was reduced. Linear probes fitted on the frozen embeddings improved over an untrained encoder by 10.90 and 7.11 points in F1-score and AUC, indicating that SOZ-related information is linearly decodable from the self-supervised representation prior to supervised training. These results position the proposed framework as a clinical support tool that narrows the search for SOZ-channels in long iEEG recordings, potentially easing the manual review burden during pre-surgical evaluation.",
+      "authors": [
+        "Hussein Y AbuKhalaf",
+        "Islam Momani",
+        "Amani Al-Ghraibah"
+      ],
+      "published_date": "2027-Dec",
+      "indexed_date": "2026-12-09",
+      "journal": "Cognitive neurodynamics",
+      "doi": "10.1007/s11571-026-10620-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156841/",
+      "categories": [],
+      "keywords": [
+        "Contrastive learning",
+        "Epilepsy",
+        "Intracranial EEG",
+        "Seizure onset localization",
+        "Self-supervised learning"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 74,
+        "ai": {
+          "score": 65,
+          "topic": "Self-supervised pretraining for iEEG seizure onset localization",
+          "reason": "Patient-specific self-supervised learning with rigorous held-out evaluation offers a transferable representation-learning idea, though nonsleep iEEG context is adjacent.",
+          "summary": "A patient-specific self-supervised learning framework with Barlow Twins contrastive pretraining localized seizure onset zones from intracranial EEG, reaching 98.40% cross-validated accuracy and 84.46% mean F1-score on held-out channels in the HUP iEEG dataset.",
+          "keywords": [
+            "seizure onset zone",
+            "intracranial EEG",
+            "self-supervised learning",
+            "contrastive learning",
+            "epilepsy surgery"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153024",
+      "title": "Emotional valence, but not arousal, is associated with aperiodic EEG activity during picture viewing.",
+      "abstract": "Recent evidence suggests that emotional stimuli influence the EEG aperiodic exponent, with negative pictures eliciting steeper exponents than positive pictures. However, it remains unclear whether these effects reflect emotional valence, emotional arousal, or both, and whether they persist after minimizing contributions from phase-locked event-related activity. Participants performed a black-frame-identification task while viewing task-irrelevant emotional pictures selected from the International Affective Picture System (IAPS). Valence (positive vs. negative) and arousal (low vs. high) were manipulated orthogonally. Pictures were presented in both homogeneous and heterogeneous blocks. Behavioral measures, personality questionnaires, and EEG recordings were obtained. Aperiodic exponents were estimated from ERP-corrected spectra to reduce contamination by stimulus-locked activity. Negative pictures were associated with steeper aperiodic exponents than positive pictures, replicating previous observations. In contrast, no reliable effects of arousal were observed. The valence effect was evident across presentation contexts and remained detectable after ERP correction. Behavioral performance showed little evidence for systematic modulation by valence or arousal. Exploratory analyses revealed only limited associations between personality traits and electrophysiological measures. The findings provide converging evidence that emotional picture categories differing in valence are associated with systematic differences in cortical aperiodic activity. Within the range of stimuli examined here, these differences were more strongly related to valence than to arousal. While the underlying neural mechanisms remain to be determined, the results suggest that the aperiodic exponent is sensitive to affective stimulus properties and may serve as a useful marker for investigating interactions between emotion and large-scale brain states.",
+      "authors": [
+        "Jing Fan",
+        "Lorenza Colzato",
+        "Bernhard Hommel"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "2026-12-08",
+      "journal": "Psychological research",
+      "doi": "10.1007/s00426-026-02444-w",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153024/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 60,
+        "ai": {
+          "score": 63,
+          "topic": "Aperiodic EEG and emotion",
+          "reason": "Focuses on aperiodic exponent estimation and ERP correction—useful spectral methodology relevant to normalization and interpretable features, but emotion-focused application.",
+          "summary": "In an EEG picture-viewing experiment with orthogonally manipulated valence and arousal, negative IAPS pictures produced steeper aperiodic exponents than positive pictures after ERP correction, whereas arousal showed no reliable effect, and behavioral performance was largely unmodulated.",
+          "keywords": [
+            "aperiodic exponent",
+            "emotional valence",
+            "arousal",
+            "EEG",
+            "IAPS"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153706",
+      "title": "An explainable Swin-inspired EEG rhythm-flow model for candidate depression biomarker discovery.",
+      "abstract": "Depression is a clinically heterogeneous psychiatric disorder, and objective neurophysiological markers are needed for computational phenotyping. EEG offers a direct and temporally precise measure of brain electrical activity. However, many EEG-based depression studies reduce this signal to isolated band-power, entropy, connectivity or scalar descriptors. These reductions may miss directional and rhythm-dependent flow patterns between brain regions. This study proposes SwinXFE, a deterministic EEG feature engineering framework for candidate depression biomarker discovery. Its extractor, SwinFlowPat, borrows the local-window, shifted-window and window-merging schedule of the Swin Transformer and applies it to EEG rhythm envelopes without learnable parameters. Each epoch is decomposed into delta, theta, alpha, beta and gamma rhythms. For each rhythm, LocalWinFlow, ShiftWinFlow, MergeWinFlow and SwinResFlow count transitions of the dominant channel between consecutive windows. The resulting 20 channel-to-channel transition tables give 20C² indexed features. CWINCA selects features, tkNN classifies epochs and DRLobish decodes the selected feature indices into rhythm-specific region routes. SwinXFE was evaluated on MODMA (53 participants, 128 channels) and on a 22-channel Depression Detection dataset (72 participants). Under nested leave-one-subject-out (LOSO) validation, in which feature selection and classifier choice were refit on training participants only, epoch-level accuracy was 89.59% on MODMA and 98.76% on Depression Detection. The corresponding participant-level accuracies were 88.68% and 98.61%. Non-nested LOSO and epoch-level 10-fold cross-validation gave higher, selection-optimistic values, and subject-level label permutation reduced accuracy to about 50%. The decoded routes were dominated by gamma and beta, but this pattern also appeared in other disorder-versus-control tasks and decreased after muscle-artifact cleaning. The routes are therefore model-derived candidates that require external, artifact-controlled replication.",
+      "authors": [
+        "Kubra Yildirim",
+        "Gulay Tasci",
+        "Mehmet Baygin",
+        "Sengul Dogan",
+        "Turker Tuncer"
+      ],
+      "published_date": "2026-Dec-03",
+      "indexed_date": "",
+      "journal": "Psychiatry research",
+      "doi": "10.1016/j.psychres.2026.117674",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153706/",
+      "categories": [],
+      "keywords": [
+        "Candidate biomarker",
+        "DRLobish explainability",
+        "Depression",
+        "Electroencephalography",
+        "Explainable machine learning",
+        "Nested leave-one-subject-out validation",
+        "Rhythm-flow modeling",
+        "SwinFlowPat"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 52,
+        "ai": {
+          "score": 62,
+          "topic": "Explainable deterministic EEG rhythm-flow features",
+          "reason": "Deterministic, parameter-light feature engineering from EEG rhythm envelopes with interpretable selection; aligns with interpretable feature extraction and low-compute methods, though depression biomarker focus and heavy notation reduce direct relevance.",
+          "summary": "The Swin-inspired SwinXFE framework extracted rhythm-flow transition features from EEG and classified depression with 88.68% participant-level accuracy on MODMA and 98.61% on a 22-channel dataset under nested leave-one-subject-out validation, decoding candidate biomarkers dominated by gamma and beta rhythms.",
+          "keywords": [
+            "depression biomarker",
+            "EEG rhythm-flow",
+            "explainable machine learning",
+            "Swin Transformer",
+            "leave-one-subject-out validation"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43156670",
+      "title": "Participant identity and evaluation leakage in EEG-based emotion recognition.",
+      "abstract": "Many studies report emotion decoding from the electroencephalogram (EEG) with accuracies above 90%, yet these results often do not transfer to unseen participants. We argue that part of this literature commits a category error, reporting within-subject state markers as population-level biomarkers, and that common evaluation protocols hide the distinction by letting participant identity reach the test set. We state this as an identity-confounding hypothesis, organize six mechanisms by which information or confounding reaches the test set, and test it on video-elicited valence and arousal in Database for Emotion Analysis using Physiological signals (DEAP) and DREAMER with a fully specified compact frontal pipeline, repeating the central analyses on Finer-grained Affective Computing EEG Dataset (FACED), a third dataset of 123 participants. Trial-level area under the receiver operating characteristic curve (AUC) rose from 0.71 to 0.91 under window pooling, then fell to between 0.455 and 0.565 once participants were held out. Keeping each trial's windows together lowered performance for every target, and separating participants lowered it further for five of six targets. Participant identity was decodable from the same features far above chance in all three datasets. To test whether identity was used rather than merely available, we compared the EEG model with a no-EEG predictor, decomposed performance into within- and between-participant components, neutralized participant label priors, and removed identity-discriminative feature directions. For arousal, the participant-overlap advantage lay between participants, approached or fell short of a predictor of each participant's base rate, and shrank when base rates were neutralized. For DEAP valence, the advantage did not run through base rates, and linear identity removal left non-linear identity intact, so its source remains open. Target-derived normalization did not inflate performance on unseen participants. In a size-matched design, seeing the test stimuli through other participants helped valence on DREAMER and FACED, not on DEAP. Because FACED presents clips in same-valence blocks, holding out entire blocks accounts for much of the advantage trial grouping leaves in place, roughly two-thirds for valence and a third for arousal. Thus, trial grouping is insufficient when neighboring trials are emotionally similar. We distinguish identity availability from its use, propose minimum reporting and validation requirements, and discuss personalization as an explicit modeling choice.",
+      "authors": [
+        "Ema Pandilova",
+        "Aleksandar Stojmenski",
+        "Ivan Chorbev",
+        "Marko Petrov",
+        "Ivan Kitanovski",
+        "Dimitar Trajanov"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Frontiers in neuroinformatics",
+      "doi": "10.3389/fninf.2026.1953177",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156670/",
+      "categories": [],
+      "keywords": [
+        "EEG emotion recognition",
+        "affective computing",
+        "brain–computer interfaces",
+        "electroencephalography",
+        "evaluation leakage",
+        "participant identity",
+        "personalization",
+        "subject-independent evaluation"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 86,
+        "ai": {
+          "score": 62,
+          "topic": "Participant identity leakage in EEG decoding evaluation",
+          "reason": "Methodological evaluation critique on leakage and participant-held-out protocols; useful caution for reproducible EEG pipelines though not a signal-processing method.",
+          "summary": "This paper argues and tests an identity-confounding hypothesis in EEG-based emotion recognition, showing that trial-level AUC of 0.71–0.91 dropped to 0.455–0.565 once participants were held out across DEAP, DREAMER, and FACED. It distinguishes participant identity availability from its use and proposes minimum reporting and validation requirements.",
+          "keywords": [
+            "EEG emotion recognition",
+            "evaluation leakage",
+            "participant identity",
+            "subject-independent evaluation",
+            "AUC"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.04.28.721343",
+      "title": "Auditory and visual real-time feedback can backfire in closed-loop EEG-based auditory attention decoding",
+      "abstract": "Selective auditory attention decoding (AAD) enables tracking which of multiple concurrent speakers a listener attends to and is a key building block for neuro-steered hearing devices. While AAD integrated in a closed-loop system with real-time neurofeedback (NFB) is hypothesized to improve decoding through neural adaptation and error-correction behaviour, the short-term behavioral and algorithmic impact of such a bilateral human-machine interaction remains poorly understood. Here, nineteen participants performed a single-session selective listening task with enforced attention switches in four conditions: open-loop (OL, no feedback), closed-loop with auditory gain feedback (CLA), closed-loop with visual feedback (CLV), and pseudo-closed-loop auditory feedback (psCLA) decoupled from ongoing neural activity. AAD was performed online with subject-specific and subject-independent linear backward decoders trained once and applied subsequently on 5 s sliding windows, followed by Hidden Markov Model post-processing. Online decoding performance did not differ significantly across conditions. However, offline posthoc analysis on 60 s windows revealed significantly lower AAD accuracy in all three feedback conditions relative to OL, consistently across various subject-specific and subject-independent decoder configurations. As this performance drop occurred in all feedback conditions, it likely reflects the dual-task load of monitoring continuous feedback rather than acoustic gain changes or brain-feedback contingency. Subjectively, only genuine auditory feedback (CLA) modestly increased distraction and attention switching effort. Our results show that presenting continuous, rapidly-varying feedback in alternating visual and auditory modalities within a single-session AAD protocol does not enhance AAD performance and may even degrade it, while increasing cognitive load and distraction. Therefore, unlocking the benefits of neurofeedback in closed-loop AAD will likely depend on pairing more accurate, adaptive decoders with more reliable feedback strategies and multi-session training.",
+      "authors": [
+        "Rotaru, I.",
+        "Geirnaert, S.",
+        "Heintz, N.",
+        "Bertrand, A.",
+        "Francart, T."
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.04.28.721343",
+      "url": "https://doi.org/10.64898/2026.04.28.721343",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "2",
+        "published": "NA",
+        "prefilter_score": 80,
+        "ai": {
+          "score": 58,
+          "topic": "Closed-loop auditory attention decoding and neurofeedback",
+          "reason": "Online subject-specific linear decoders, sliding windows, and HMM post-processing are relevant; the specific auditory attention paradigm is a moderate transfer driver.",
+          "summary": "In 19 participants performing selective listening with enforced attention switches, real-time auditory and visual feedback did not improve online AAD decoding, and offline 60 s-window analysis showed significantly lower AAD accuracy in all feedback conditions versus open-loop, attributed to dual-task load. Only genuine auditory feedback modestly increased distraction.",
+          "keywords": [
+            "auditory attention decoding",
+            "closed-loop neurofeedback",
+            "EEG",
+            "selective listening",
+            "cognitive load"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.02.770162",
+      "title": "A Calibrated Causal Audit of Sparse Autoencoder Features in EEG Decoders",
+      "abstract": "Objective: Sparse autoencoders increasingly attach physiological names to the latent features of electroencephalographic decoders, and a feature that passes semantic checks is routinely read as one the decoder uses. This article tests that inference. Methods: A calibrated causal instrument was applied to three public datasets, with a shallow convolutional decoder, a per-subject sparse autoencoder over spatiotemporal tokens, and a local ablation estimator whose unit is one atom over a short time window. Each claim was bound to a gate fixed before analysis, and the instrument was validated on a paradigm whose causal feature is known in advance. A first-order score obtained from one backward pass was then compared with the measured effect. Results: Semantic agreement did not predict the causal effect, with rank correlations of 0.004 and 0.0005. The first-order score did, at 0.987 and 0.987 with a minimum of 0.944. It transferred across subjects with a slope of 0.916, and it selected atom sets that moved balanced accuracy by 0.052 against 0.056 for an oracle. No reporting unit survived. Cross-seed atom identity was 0.080, the bootstrap pass rate was 0.440 against a report line of 0.70, and cross-subject maps did not transfer. Conclusion: For this decoder family and ablation geometry, what transfers is the relation between a cheap score and the effect of removal, not the identity of features or their names. Significance: Screening tables built on that relation are deployable, feature-level physiological claims are not, and the two must be reported as separate objects.",
+      "authors": [
+        "Chen, C.",
+        "Li, X."
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.02.770162",
+      "url": "https://doi.org/10.64898/2026.12.02.770162",
+      "categories": [
+        "bioengineering"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 59,
+        "ai": {
+          "score": 58,
+          "topic": "Causal audit of SAE features in EEG decoders",
+          "reason": "Interpretability/methodological validation for EEG decoder features in an unsupervised latent space; transferable concept but niche to deep SAE models, limited practical staging utility.",
+          "summary": "Using a calibrated causal ablation instrument on three EEG datasets, the authors found semantic agreement between sparse autoencoder features and physiological names did not predict causal effects (rank correlations 0.004 and 0.0005), whereas a first-order score did (0.987). Feature identity failed to replicate across seeds and subjects, so physiological feature-level claims are not supported for this decoder family.",
+          "keywords": [
+            "sparse autoencoder",
+            "EEG decoder",
+            "causal ablation",
+            "feature attribution",
+            "balanced accuracy"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43154842",
+      "title": "Low-frequency phase temporally coordinates multiple working memory operations.",
+      "abstract": "Working memory unfolds over time, yet how different working memory operations are temporally coordinated remains unclear. Building on prior links between low-frequency neural oscillations and working memory maintenance and retrieval, as well as evidence that low-frequency oscillations help coordinate cognitive functions, we tested whether low-frequency neural oscillations bridge and/or differentiate distinct working memory operations. Specifically, we tested whether low-frequency phase was linked to memory accuracy and event-related neural responses across three operations: (i) encoding, (ii) retrieval, and (iii) distractor processing during maintenance. Using electroencephalography (EEG) in male and female humans, we found that encoding and retrieval were most strongly linked to memory accuracy through theta phase (∼4-7 Hz), measured just prior to each task event. Pre-encoding theta phase also modulated the neural response to memory item onset, suggesting that theta phase influences encoding strength. Critically, the theta phase associated with better memory accuracy differed significantly between encoding and retrieval, consistent with temporally distinct and functionally specific states supporting each working memory operation. In contrast, the influence of distractors on memory accuracy was linked to alpha phase (∼8-10 Hz), with distractor occurrence also appearing to re-engage theta-dependent processes associated with encoding and retrieval. Together, these findings suggest that low-frequency neural oscillations provide a temporal framework that bridges multiple operations of working memory.Significance Statement Working memory (WM) relies on multiple operations that must be coordinated over time, yet how these processes are temporally organized remains unclear. Neural oscillations have been proposed as a timing mechanism for cognition, yet evidence linking distinct oscillatory phases to distinct WM operations remains limited. Here, we used electroencephalography (EEG) in humans to show that memory accuracy depends on the phase of low-frequency neural activity, with encoding and retrieval linked to opposing theta phases (∼4-7 Hz), and distractor interference during maintenance linked to alpha phase (∼8-10 Hz). These findings indicate that distinct WM operations are temporally coordinated within oscillatory cycles, providing evidence that low-frequency neural activity both coordinates and segregates cognitive processes over time.",
+      "authors": [
+        "Yun Ding",
+        "Paul Cavanah",
+        "Hourieh Hayati",
+        "Jordan Klembczyk",
+        "Ian Fiebelkorn"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+      "doi": "10.1523/jneurosci.1385-26.2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43154842/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 47,
+        "ai": {
+          "score": 57,
+          "topic": "Low-frequency theta phase coordination of working memory",
+          "reason": "Neural oscillation phase analysis relevant to spectral/time-frequency understanding and state-timing; cognitive rather than sleep/animal, but methodologically transferable background.",
+          "summary": "Using EEG in humans, the study found encoding and retrieval were linked to opposing theta phases (~4-7 Hz) prior to each event, with pre-encoding theta phase modulating neural responses to memory item onset, while distractor interference during maintenance was linked to alpha phase (~8-10 Hz). This supports a temporal framework in which low-frequency oscillations coordinate and segregate working memory operations.",
+          "keywords": [
+            "theta phase",
+            "alpha phase",
+            "working memory",
+            "encoding",
+            "retrieval"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153693",
+      "title": "Physiology-Guided Temporal Fusion for Cross-Subject EEG-fNIRS Brain-Computer Interfaces.",
+      "abstract": "To improve cross-subject electroencephalography-functional near-infrared spectroscopy (EEG-fNIRS) classification by incorporating a physiologically motivated temporal delay prior into multimodal attention. NVC-DelayFormer couples convolutional EEG and optical encoders via cross-attention constrained by Gaussian delay priors and a token-level directional attention mask, combined with a shallow spectral-optical stream. Evaluation used participant-isolated leave-one-subject-out (LOSO) cross-validation under one unified 20-epoch training and Euclidean alignment (EA) protocol. On the 29-participant TU Berlin mental arithmetic benchmark across three seeds, NVC-DelayFormer achieved 77.39% ± 0.77% accuracy (Seed 42: 76.84% ± 9.54%), significantly outperforming all five multimodal deep baselines, both multimodal linear/kernel baselines, and unimodal CNN/LDA controls (global Benjamini-Hochberg q ≤ 0.0362) while numerically exceeding 2D-EEGNet (76.13%, +1.26 pp, p = 0.4549). In an offline sequential covariance-adaptation simulation, trace-matched recursive alignment lowered accuracy by 3.91 pp relative to matched offline EA (72.93% vs. 76.84%, 94.9% retention) while reducing covariance error to 29.40% within eight trials. Separate task-specific LOSO runs reached 71.74% on 28-channel working memory and 69.02% on motor imagery. NVC-DelayFormer provides an audited multimodal cross-subject baseline using 63,932 parameters and 5.00 ms GPU forward execution time (excluding the observation window and preprocessing).",
+      "authors": [
+        "Hongjie Chen",
+        "Fang Duan"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Medical engineering & physics",
+      "doi": "10.1088/1873-4030/aecb77",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153693/",
+      "categories": [],
+      "keywords": [
+        "Brain-computer interface",
+        "Cross-subject decoding",
+        "Electroencephalography",
+        "Functional near-infrared spectroscopy",
+        "Neurovascular coupling",
+        "Temporal fusion"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 74,
+        "ai": {
+          "score": 55,
+          "topic": "Physiology-guided EEG-fNIRS fusion with covariance alignment",
+          "reason": "Riemannian Euclidean alignment and cross-subject LOSO evaluation are relevant, but the multimodal BCI-specific architecture and heavy fusion limit transfer.",
+          "summary": "The authors introduced NVC-DelayFormer, a cross-attention EEG-fNIRS model constrained by Gaussian neurovascular-coupling delay priors, which achieved 77.39% ± 0.77% accuracy in participant-isolated LOSO cross-validation on the 29-participant TU Berlin mental arithmetic benchmark, significantly outperforming five multimodal deep baselines and unimodal controls.",
+          "keywords": [
+            "EEG-fNIRS",
+            "brain-computer interface",
+            "cross-subject decoding",
+            "neurovascular coupling",
+            "temporal fusion"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.12559v1",
+      "title": "Quantifying Neurophysiological Interpretations of Decoding Models for EEG-Based Brain-Computer Interfaces",
+      "abstract": "Attribution maps are widely used to verify whether deep-learning EEG decoders rely on expected brain regions, but this verification remains visual. Visual comparison cannot distinguish whether a decoder uses the intended physiological mechanism, an adjacent signal, or structure in the data and architecture. This study makes the verification quantitative and falsifiable. We propose the Neurophysiological Interpretability Framework for EEG-Decoders (NIFE), which quantifies whether an EEG decoder relies on a neurophysiological prior, a brain region with a frequency band or time window stated in advance. NIFE checks that recordings carry class information in that brain region, scores the decoder's attribution there against the raw input, an untrained network and a signal-matched reference, and tests whether the decoder's accuracy depends on the brain region. We evaluate NIFE on deep learning architectures (EEGNet, ATCNet, and EEG-Conformer) across three BCI paradigms: SSVEP, P300, and motor imagery (MI). The SSVEP prior held on every test. A P300 prior whose brain region is known to be misspecified failed both the attribution and dependence tests for every decoder. An MI prior misspecified in sign was flagged before training. On SSVEP, the decoder whose attribution was most concentrated on the expected brain region depended on that region least specifically. Neurophysiological grounding cannot be established from accuracy or attribution alone. Validating or comparing decoders requires attribution and dependence tests together, against references from the data and the architecture. NIFE quantifies physiological grounding, which can inform the transparency expected of EEG-based medical devices.",
+      "authors": [
+        "Param Rajpura",
+        "Yogesh Kumar Meena"
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.12559v1",
+      "categories": [
+        "cs.LG",
+        "cs.ET",
+        "cs.HC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "prefilter_score": 60,
+        "ai": {
+          "score": 55,
+          "topic": "Interpretability verification for EEG decoders",
+          "reason": "Methodological framework for quantifying whether EEG decoders use expected physiology; adjacent to interpretable feature extraction, but deep-learning BCI-focused and not directly sleep/staging or GUI-oriented.",
+          "summary": "Proposes NIFE, a framework that quantitatively tests whether EEG decoders for SSVEP, P300, and motor imagery rely on pre-specified neurophysiological priors by combining attribution scoring against raw input, untrained network, and signal-matched references with a dependence test. The SSVEP prior held on every test, while a misspecified P300 prior failed both attribution and dependence tests across all decoders, showing that physiological grounding cannot be established from accuracy or attribution alone.",
+          "keywords": [
+            "EEG decoding interpretability",
+            "attribution maps",
+            "neurophysiological prior",
+            "brain-computer interface",
+            "SSVEP/P300/motor imagery"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43152464",
+      "title": "The Utility of Artificial Intelligence in Electroencephalogram (EEG) Interpretation.",
+      "abstract": "",
+      "authors": [
+        "Ifrah Zawar",
+        "Ioannis Karakis",
+        "Jennifer Hurley",
+        "Brandon Westover"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Annals of neurology",
+      "doi": "10.1002/ana.78426",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152464/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Editorial"
+      ],
+      "extra": {
+        "prefilter_score": 81,
+        "ai": {
+          "score": 50,
+          "topic": "AI for EEG interpretation (review)",
+          "reason": "Broad review of AI in clinical EEG interpretation; potentially useful background on automated EEG pipelines but lacks specific computational methodology or sleep relevance.",
+          "summary": "This editorial discusses the utility of artificial intelligence for electroencephalogram (EEG) interpretation. No abstract was supplied, so no specific findings or contribution can be reported beyond its editorial commentary on AI-assisted EEG interpretation.",
+          "keywords": [
+            "artificial intelligence",
+            "EEG interpretation",
+            "clinical EEG",
+            "automated analysis"
+          ],
+          "paper_type": "Editorial",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.06.771692",
+      "title": "Mid-level visual statistics, not semantic embeddings,are the right target for EEG image retrieval.",
+      "abstract": "Decoding which image a person is viewing from their EEG is normally posed as aligning the neural response to the embedding of a pretrained vision model, almost always a semantic one such as CLIP. The encoder architecture has received considerable attention; the choice of alignment target, which determines what the encoder is asked to predict, has received much less. We compare ten image representations under a single pipeline in which the brain encoder, the data, the split, the objective and the evaluation are held fixed and only the representation varies. Across two datasets and thirty participants, recorded in different laboratories and with different equipment, representations of mid-level visual structure outperform semantic embeddings by a wide margin. The same pattern holds within one network, where only depth changes: successive stages of an ImageNet-trained ResNet50 improve up to the third and then collapse at the fourth and most semantic stage, which falls below every earlier stage and below CLIP. We also replace the usual contrastive objective with one adapted to repeated trials, treating the repeats of an image as simultaneous positives of a single response, and train on single trials rather than on their average. A representation combining oriented energy, texture statistics and local appearance measurements reaches 87.5 % Top-1 in 200-way zero-shot identification on THINGS-EEG2 and 13.8 % on Alljoined-1.6M, in both cases above the best published results, against 35.2 % for CLIP ViT-bigG/14 measured through the same pipeline. Our results show that a representation combining mid-level visual features, rather than one built around semantics, together with a loss function fitted to the structure of the task, produces a substantial improvement in the ability to retrieve images from EEG.",
+      "authors": [
+        "Delgado, J. F.",
+        "Moffat, G.",
+        "McConaghy, T."
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.06.771692",
+      "url": "https://doi.org/10.64898/2026.12.06.771692",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 65,
+        "ai": {
+          "score": 48,
+          "topic": "Mid-level visual statistics as EEG retrieval target",
+          "reason": "Provides a controlled representation comparison and trial-repeat objective; useful methodological rigor but the visual-semantics decoding target is outside core interests.",
+          "summary": "Holds the EEG image-retrieval pipeline fixed and compares ten image representations across two datasets and thirty participants, finding that mid-level visual statistics substantially outperform semantic embeddings such as CLIP. A representation combining oriented energy, texture statistics, and local appearance with a repeated-trial loss reached 87.5% Top-1 in 200-way zero-shot identification on THINGS-EEG2 and 13.8% on Alljoined-1.6M, versus 35.2% for CLIP through the same pipeline.",
+          "keywords": [
+            "EEG image retrieval",
+            "mid-level visual statistics",
+            "semantic embeddings",
+            "contrastive learning",
+            "THINGS-EEG2"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153699",
+      "title": "Identifying synchronized EEG patterns across individuals and datasets during emotional audiovisual stimulation.",
+      "abstract": "Emotional stimuli reliably evoke different neural activity than do neutral stimuli across individuals. However, whether the timing of this activity correlates across participants-and whether it generalizes across stimuli and cultures-is currently unknown.&#xD;&#xD;Approach. We analyzed EEG data from the seven SEED datasets, comprising 102 participants from four language groups and 5,839 film-clip trials recorded with the same 62-channel montage. Inter-subject correlation (ISC), inter-subject functional correlation (ISFC) and within-subject functional connectivity (FC) were computed from log-relative power spectral density in five frequency bands. We measured each emotion against neutral stimuli while accounting for differences between participants and between clips. We tested these effects with a crossed mixed model in each dataset, compared them across datasets and mapped them on topographic scalp maps.&#xD;&#xD;Main results. ISC in the beta band was significantly larger for high-arousal emotional stimuli than for neutral stimuli in four of the seven datasets, with the same direction in SEED-FRA and SEED-GER. This increase was most pronounced over central electrodes. The ISC increase was largest for fear and happy stimuli and not significant for sad stimuli. ISFC showed the same pattern as ISC, but weaker. FC, coupling between electrodes within each participant, was lower for emotional than neutral stimuli in alpha and beta bands, most consistently in the alpha band, where it was significant in four datasets.&#xD;&#xD;Significance. High-arousal emotional stimuli, such as those evoking fear or happiness, evoke synchronized neural activity that is consistent across participants. The beta ISC effect also appeared in Burmese participants and the alpha FC effect in Burmese and German participants, which suggests that these responses to emotional stimuli are not limited to one culture. Overall, beta ISC and alpha FC can serve as a physiological reference for interpreting the features learned by emotion-recognition models trained on the SEED datasets.",
+      "authors": [
+        "Shyamal Dharia",
+        "Stephen D Smith",
+        "Camilo E Valderrama"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Journal of neural engineering",
+      "doi": "10.1088/1741-2552/aecba8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153699/",
+      "categories": [],
+      "keywords": [
+        "Electroencephalogram",
+        "Emotions",
+        "Inter-Subject Correlation",
+        "Synchronization"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 62,
+        "ai": {
+          "score": 45,
+          "topic": "Intersubject EEG correlation under audiovisual emotion",
+          "reason": "Intersubject correlation and cross-dataset generalization are somewhat relevant, but the emotional-stimulus scope and semantic focus are peripheral.",
+          "summary": "Analyzed EEG from seven SEED datasets (102 participants, 5,839 film-clip trials) using inter-subject correlation, inter-subject functional correlation, and within-subject functional connectivity across five frequency bands. Beta-band ISC was significantly higher for high-arousal emotional (fear, happy) than neutral stimuli in four of seven datasets, most pronounced over central electrodes, while alpha- and beta-band within-subject FC was lower for emotional stimuli, with the alpha effect significant in four datasets.",
+          "keywords": [
+            "inter-subject correlation",
+            "EEG emotion",
+            "beta band",
+            "inter-subject functional correlation",
+            "functional connectivity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43158759",
+      "title": "Neuron ASD: An Open Platform for Hypothesis-Generating, In-Silico Exploration of Receptor Agonist/Inhibitor Modulations Relative to a Typically-Developing EEG Reference in Autism.",
+      "abstract": "Neuron ASD is an open-source Python platform coupling a three-population Jansen-Rit-type neural-mass model of cortical excitation/inhibition (E/I) dynamics with eight receptor targets and three neuromodulators to generate per-subject, testable in silico hypotheses from resting-state electroencephalography (EEG). Avoiding ill-posed per-subject parameter inversion, it computes two read-outs relative to an empirical typically-developing (TD) reference: (i) an aperiodic (1/f) read-out placing each recording on a TD-centred putative E/I axis with within-recording uncertainty (Margin A), and (ii) a five-band decibel response-projection read-out ranking single modulations and greedy multi-target combinations by predicted Euclidean distance reduction above a measured simulation-noise floor (0.145 dB), delivered via a precomputed response cache and non-linear residual combination network. In a workflow demonstration on 28 autistic and 28 same-cohort TD adults (plus 56 external TD controls), 25/28 recordings (89%) showed an effective single modulation (median gain 0.38 dB, 0.15-3.05 dB) and 20/28 (71%) an effective combination (median reduction 18%, 3-57%) across 10 leading targets (entropy 0.91); pediatric replication in 61 autistic and 40 TD children (OpenNeuro ds006780) yielded 47/61 (77%) effective single modulations and 39/61 (64%) combinations (median reduction 29%, entropy 0.91). Reliable putative E/I placement requires ≥ 120 s eyes-closed adult EEG (ICC = 0.82, 89% class agreement; ≥180 s pediatric eyes-open, ICC = 0.75) and ≥ 20 same-cohort, age-matched TD controls, whereas cross-cohort and model references fail to transfer and rank-1 calls vary across windows (38-50% exact versus 61-72% top-5 retention). Outputs are narrow hypothesis-generating predictions, never clinical prescriptions.",
+      "authors": [
+        "Ysaías J Alvarado",
+        "Máximo Quintero",
+        "Arlene Cardozo-Urdaneta",
+        "Carla Lossada",
+        "Yovani Marrero-Ponce",
+        "Félix Martinez-Rios",
+        "Yunierkis Pérez-Castillo",
+        "Ariana Delgado",
+        "Lenin González-Paz"
+      ],
+      "published_date": "2026-Dec-09",
+      "indexed_date": "2026-12-09",
+      "journal": "Neuroinformatics",
+      "doi": "10.1007/s12021-026-09839-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158759/",
+      "categories": [],
+      "keywords": [
+        "In silico hypothesis generation",
+        "Autism Spectrum Disorder",
+        "EEG aperiodic exponent",
+        "Putative excitation/inhibition axis",
+        "Receptor neuromodulation"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 86,
+        "ai": {
+          "score": 45,
+          "topic": "Open-source neural-mass modeling platform with 1/f readouts",
+          "reason": "Open-source Python dynamical modeling and aperiodic/1-f readouts are mildly relevant, but the receptor-modulation autism application is peripheral.",
+          "summary": "Introduces Neuron ASD, an open-source Python platform coupling a Jansen-Rit-type neural-mass model of cortical excitation/inhibition with eight receptor targets and three neuromodulators to generate per-subject in silico hypotheses from resting-state EEG relative to a typically-developing reference. In demonstrations, 89% of 28 autistic adult recordings showed an effective single modulation and 71% an effective combination, with pediatric replication yielding 77% and 64%, respectively.",
+          "keywords": [
+            "neural-mass model",
+            "excitation/inhibition balance",
+            "aperiodic 1/f EEG",
+            "autism spectrum disorder",
+            "in silico hypothesis generation"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43155373",
+      "title": "Discrimination of seizure topographical images utilizing transfer learning approaches.",
+      "abstract": "Epilepsy is one of the most common neonatal neurological disorders, causing significant nervous system dysfunction. Early detection of seizures is critical for timely clinical intervention and reducing long-term neurological consequences. This study proposes an automated framework utilizing deep transfer learning architectures to classify neonatal seizures using topographic brainpower maps extracted from EEG signals. We utilized a publicly accessible dataset comprising recordings from 79 newborns, analyzed across three temporal window scenarios (1, 5, and 8 s). Three deep transfer learning models, GoogLeNet, ResNet-18, and ShuffleNet, were rigorously evaluated. While initial results approached the optimal accuracy across all temporal windows, a more rigorous subject-wise protocol was implemented to ensure clinical generalizability, where the models were tested on entirely unseen patients. Under this strict validation, ResNet-18 emerged as the superior architecture, achieving a remarkable peak subject-wise accuracy of 97.1% in the 8-second window scenario. Our findings confirm that the proposed framework is highly robust against inter-patient variability, representing a reliable and methodologically sound strategy for automated neonatal intensive care monitoring.",
+      "authors": [
+        "Athar Al-Azzawi",
+        "Saif Al-Jumaili",
+        "Adil Deniz Duru",
+        "Osman Nuri Uçan",
+        "Ivan Miguel Pires"
+      ],
+      "published_date": "2026-Sep-18",
+      "indexed_date": "2026-12-08",
+      "journal": "Brain informatics",
+      "doi": "10.1186/s40708-026-00330-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43155373/",
+      "categories": [],
+      "keywords": [
+        "Deep transfer learning",
+        "EEG topographic maps",
+        "Electroencephalography (EEG)",
+        "Neonatal Seizure Dection",
+        "ResNet-18",
+        "Subject-independent validation"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 45,
+        "ai": {
+          "score": 44,
+          "topic": "Transfer-learning seizure detection from EEG topomaps",
+          "reason": "Subject-wise transfer learning for EEG classification with generalization emphasis, but GPU deep transfer learning architecture and neonatal seizure focus lower fit.",
+          "summary": "Classifies neonatal seizures from EEG-derived topographic brainpower maps using three deep transfer learning architectures (GoogLeNet, ResNet-18, ShuffleNet) on recordings from 79 newborns across 1-, 5-, and 8-second windows. Under strict subject-wise validation on unseen patients, ResNet-18 achieved a peak accuracy of 97.1% in the 8-second window, supporting robustness to inter-patient variability.",
+          "keywords": [
+            "neonatal seizure detection",
+            "EEG topographic maps",
+            "deep transfer learning",
+            "ResNet-18",
+            "subject-independent validation"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153702",
+      "title": "Age-related EEG modulation by visual and haptic feedback during interactive hand rehabilitation: A comparison of younger and older adults.",
+      "abstract": "Visual and haptic feedback play essential roles in hand motor control, but age-related electroencephalography (EEG) responses to these feedback modalities remain unclear. This study aimed to characterize age-related EEG modulation by visual and haptic feedback during an interactive hand rehabilitation task. Forty healthy participants, including 20 younger and 20 older adults, performed a grasp-and-place task under four conditions: no feedback, visual feedback, haptic feedback, and visuo-haptic feedback, while EEG was recorded. EEG data were transformed using current source density (CSD) and analyzed in the alpha and beta bands. Regional log-power was used to assess oscillatory activity in prefrontal, sensorimotor, and parieto-occipital cortices, and generalized partial directed coherence (gPDC) was used to estimate effective connectivity among these regions. Sensory feedback modulated regional CSD log-power and effective connectivity in both age groups. Younger adults mainly showed alpha-band power reductions across several regions, together with frequency- and condition-specific connectivity changes in bilateral sensorimotor and parieto-occipital-to-sensorimotor pathways. Older adults showed a more selective pattern involving specific interhemispheric pathways, with higher prefrontal and sensorimotor beta-band power than younger adults under visual and haptic feedback. Visual × haptic interaction effects in selected regions and pathways also differed between age groups, indicating distinct responses to feedback combinations. These findings show that visual and haptic feedback modulate EEG activity across frequency bands, cortical regions, and directed pathways, with response patterns that differ between younger and older adults during the task. This provides neurophysiological evidence for age-related differences in sensory feedback processing and may inform feedback optimization in hand rehabilitation.",
+      "authors": [
+        "Wanting Wang",
+        "Baoguo Xu",
+        "Yueshan Hu",
+        "Wenbin Zhang",
+        "Xixi Wu",
+        "Xiao Lu",
+        "Ying Shen",
+        "Bosheng He",
+        "Huijun Li",
+        "Aiguo Song"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Journal of neural engineering",
+      "doi": "10.1088/1741-2552/aecba9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153702/",
+      "categories": [],
+      "keywords": [
+        "EEG",
+        "age-related differences",
+        "effective connectivity",
+        "hand rehabilitation",
+        "visual and haptic feedback"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 66,
+        "ai": {
+          "score": 42,
+          "topic": "Age-related EEG modulation by rehabilitation feedback",
+          "reason": "Uses CSD and gPDC connectivity analysis in a rehabilitation task; methodologically adjacent but clinically focused and not transferable to sleep methods.",
+          "summary": "Recorded EEG in 20 younger and 20 older adults during an interactive grasp-and-place task under no, visual, haptic, and visuo-haptic feedback, analyzing alpha/beta CSD log-power and gPDC effective connectivity. Feedback modulated regional power and directed connectivity in both groups, but older adults showed selective interhemispheric patterns and higher prefrontal and sensorimotor beta power than younger adults under visual and haptic feedback.",
+          "keywords": [
+            "visual and haptic feedback",
+            "EEG effective connectivity",
+            "alpha and beta oscillations",
+            "current source density",
+            "hand rehabilitation"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43156769",
+      "title": "Pain phenotypes in sickle cell disease are associated with altered salience-sensorimotor dynamics and convergent frontal cortical activity acquired with simultaneous electroencephalography-functional magnetic resonance imaging.",
+      "abstract": "Adults with sickle cell disease (SCD) experience recurrent pain and altered pain processing, but the brain dynamics associated with differences in pain presentation remain incompletely understood. In this study, we examined quantitative sensory testing (QST), electroencephalography (EEG) microstate dynamics, cortical source patterns, and functional magnetic resonance imaging (fMRI) findings in pain-free controls and adults with SCD with and without reported pain. Fourteen adults were included in three groups: pain-free controls (n = 6), SCD without reported pain (n = 3), and SCD with reported pain (n = 5). Participants completed simultaneous EEG-fMRI acquisition during eyes-open resting state and thermal QST (cold and heat stimulation). We analyzed five microstate classes (A-E) for duration, occurrence, coverage, and transition probability. Standardized low-resolution brain electromagnetic tomography (sLORETA) was used to estimate cortical sources associated with microstates, and these were qualitatively compared with fMRI findings to examine regional correspondence between the two methods. The SCD with reported pain group showed greater sensitivity to cold (p < 0.05, Hedges' g = -1.90, 95% CI [-3.25, 0.48]) and hot pain (p < 0.01, Hedges' g = 2.01, 95% CI [0.56, 3.39]) compared with controls. The change from rest in microstate C coverage differed between controls and the SCD without reported pain group during cold (p = 0.037, Hedges' g = 1.50, 95% CI [-0.09, 3.09]) and heat pain (p = 0.038, Hedges' g = 1.23, 95% CI [-0.30, 2.75]). E to D transition probability changes from rest differed between controls and the SCD with reported pain group during cold (p = 0.043, Hedges' g = -1.25, 95% CI [-2.58, -0.06]) and heat pain (p = 0.022, Hedges' g = -1.56, 95% CI [-2.95, -0.17]). Qualitative regional correspondence between sLORETA and fMRI findings was observed in the precentral and middle frontal gyri. These findings are hypothesis-generating, exploratory, and suggest differences in pain processing, EEG microstate dynamics, and cortical source patterns across pain-free controls and adults with SCD with and without reported pain. The qualitative regional correspondence with fMRI findings further suggests EEG microstate analysis and sLORETA as complementary and more accessible approaches for investigating pain-related brain changes in SCD.",
+      "authors": [
+        "Joel Dzidzorvi Kwame Disu",
+        "Chaoyi Lei",
+        "Lara Abdelmohsen",
+        "Sossena Wood"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Frontiers in pain research (Lausanne, Switzerland)",
+      "doi": "10.3389/fpain.2026.1988070",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156769/",
+      "categories": [],
+      "keywords": [
+        "chronic pain",
+        "microstates",
+        "quantitative sensory testing",
+        "sickle cell disease",
+        "simultaneous electroencephalography—functional magnetic resonance imaging",
+        "standardized low-resolution brain electromagnetic tomography"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 77,
+        "ai": {
+          "score": 40,
+          "topic": "EEG-fMRI microstates in sickle cell pain",
+          "reason": "Uses EEG microstates and connectivity but is a small clinical pain study with limited methodological or transferable signal-processing contribution.",
+          "summary": "Examined thermal quantitative sensory testing, EEG microstate dynamics, sLORETA cortical sources, and simultaneous fMRI in pain-free controls and adults with sickle cell disease with and without reported pain. SCD with reported pain showed greater cold and heat pain sensitivity, and microstate C coverage and E-to-D transition changes from rest differed across groups, with qualitative sLORETA-fMRI correspondence in precentral and middle frontal gyri.",
+          "keywords": [
+            "sickle cell disease",
+            "EEG microstates",
+            "quantitative sensory testing",
+            "sLORETA",
+            "simultaneous EEG-fMRI"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43151265",
+      "title": "Case Report: Dynamic quantitative EEG evolution of insulinoma-related hypoglycemic seizure-like episodes: a report of two cases and literature review.",
+      "abstract": "To report two cases of insulinoma-related hypoglycemia presenting with seizure-like episodes and to describe the dynamic quantitative electroencephalographic changes during hypoglycemic episodes. We retrospectively reviewed the clinical, video-EEG, and imaging data of two patients. Sliding-window qEEG analysis was performed to evaluate spectral changes during hypoglycemic episodes and before and after glucose administration. Both patients experienced recurrent early-morning episodes of altered consciousness and abnormal limb movements. Antiseizure medications were ineffective, whereas glucose administration improved both clinical symptoms and EEG abnormalities. In Patient 1, EEG recording demonstrated a transition from a stable background rhythm to diffuse EEG slowing. During episode-related stages, relative alpha and beta power decreased, whereas relative delta power and the theta-to-alpha ratio increased. In Patient 2, EEG slowing was already present when the recording began. During the later recording period, relative alpha power increased, and the delta-to-alpha ratio and slow-wave index decreased, whereas relative delta power did not show a consistent decline. Imaging showed hypervascular pancreatic nodules in both patients. Postoperative histopathology confirmed pancreatic neuroendocrine tumors in both patients. Insulinoma-related hypoglycemia can present as seizure-like episodes. Blood glucose measurement during an episode is essential. Dynamic qEEG may help characterize hypoglycemia-related EEG slowing and its changes after intervention.",
+      "authors": [
+        "Jiajia Jiang",
+        "Hu Liu",
+        "Jianhua Li",
+        "Kejia Zhang",
+        "Zhenzhen Qu",
+        "Lijing Jia"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-08",
+      "journal": "Frontiers in neuroscience",
+      "doi": "10.3389/fnins.2026.1957784",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43151265/",
+      "categories": [],
+      "keywords": [
+        "acute symptomatic seizures",
+        "diffuse slowing",
+        "hypoglycemia",
+        "insulinoma",
+        "quantitative electroencephalography"
+      ],
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 72,
+        "ai": {
+          "score": 40,
+          "topic": "qEEG in hypoglycemic episodes",
+          "reason": "Case-report-level sliding-window spectral qEEG during metabolic episodes; spectral-index detail is mildly interesting but evidence is weak and application narrow.",
+          "summary": "This case report describes two patients with insulinoma-related hypoglycemia presenting as seizure-like episodes, with sliding-window quantitative EEG showing diffuse slowing during episodes (decreased relative alpha/beta power, increased relative delta power and theta-to-alpha ratio) that improved with glucose administration; both had pancreatic neuroendocrine tumors confirmed postoperatively. The authors highlight blood glucose measurement during episodes and suggest dynamic qEEG may characterize hypoglycemia-related EEG slowing.",
+          "keywords": [
+            "insulinoma",
+            "hypoglycemia",
+            "quantitative electroencephalography",
+            "diffuse slowing",
+            "acute symptomatic seizures"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.1101/2025.06.24.661027",
+      "title": "Pre-question EEG connectivity distinguishes higher and lower novelty and feasibility performance within individuals during divergent thinking",
+      "abstract": "The brain's spontaneous activity before problem presentation is associated with the likelihood of an upcoming ''Aha'' experience, suggesting that the preceding brain state may be relevant to creative insight. However, not all solutions that trigger ''Aha'' are genuinely creative. A more reliable approach is to identify neural signatures that are directly linked to novelty and usefulness, the two core dimensions of creative performance. We recruited 49 participants to complete the Alternative Uses Test where unconventional uses for everyday items were generated. Responses were quantitatively scored for novelty and feasibility using automated GPT-based evaluation, and EEG prior to each AUT question was analyzed. We found that creative performance is associated with interactions between different brain areas rather than with the activation of individual regions. Specifically, the median-split comparisons predominantly identified higher theta-band degree centrality in right parietal and occipital regions for high- than low-novelty trials and in right middle and inferior frontal regions for high- than low-feasibility trials. These findings identify candidate pre-question connectivity patterns associated with generating ideas of higher novelty or feasibility, and the predictive and interventional relevance of these connectivity patterns remains to be evaluated.",
+      "authors": [
+        "Huang, Y. T.",
+        "Wu, C.-T.",
+        "Chao, Z. C."
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "biorxiv",
+      "doi": "10.1101/2025.06.24.661027",
+      "url": "https://doi.org/10.1101/2025.06.24.661027",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "2",
+        "published": "NA",
+        "prefilter_score": 60,
+        "ai": {
+          "score": 38,
+          "topic": "Pre-stimulus EEG connectivity and creativity",
+          "reason": "EEG connectivity/theta analysis but focused on creative performance rather than sleep, states, or transferable computational methods.",
+          "summary": "Analyzed pre-question EEG in 49 participants performing the Alternative Uses Test, with GPT-based scoring of response novelty and feasibility, and compared connectivity for high- versus low-scoring trials. Higher novelty was associated with greater pre-question theta-band degree centrality in right parietal and occipital regions, and higher feasibility with greater centrality in right middle and inferior frontal regions.",
+          "keywords": [
+            "divergent thinking",
+            "pre-stimulus EEG connectivity",
+            "theta-band degree centrality",
+            "novelty and feasibility",
+            "Alternative Uses Test"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.02.770430",
+      "title": "Glyph Discrimination and Keyword Ranking for Chinese Reading EEG under Controlled Linguistic Priors",
+      "abstract": "Electroencephalography (EEG) decoding during naturalistic Chinese reading is easily inflated by character frequency, word frequency, contextual and book-style priors, so apparent performance need not reflect the contribution of the current EEG-text correspondence. This study presents a dual-granularity evaluation framework for glyph discrimination and keyword ranking that separates random reference, linguistic-prior reference and genuine EEG increment through frequency matching, subject-by-book stratification, real-versus-mismatched EEG contrasts and cross-book testing. Experiments show that full-vocabulary glyph classification is driven mainly by high-frequency character priors; once character frequency is controlled, stable nonlinear glyph signals remain and generalize across subjects. For keyword ranking, binary cross-entropy with a pairwise margin loss raises ranking scores without producing consistent row-level EEG evidence, whereas a multi-positive InfoNCE objective with dynamic hard negatives improves ranking metrics and the real-EEG increment in the same direction. Under cross-book conditions, the proposed method remains above the random reference but below frequency and context baselines. Stratified analysis locates the disadvantage in high-frequency labels, while the fused score is significantly better than the frequency baseline in the low- and middle-frequency strata, which cover 67.4% of evaluable rows. Expanding the training-only keyword vocabulary from 485 to 1,477 words raises test coverage from 23.32% to 36.49% and preserves significant real-versus-mismatched contrasts across all three seeds, although the fused score remains below the frequency baseline. The contribution is therefore a framework for organizing evidence under prior control and a ranking objective that makes EEG evidence visible, rather than automatic transfer of glyph information to keyword tasks.",
+      "authors": [
+        "Zheng, X.",
+        "Li, C.",
+        "Zhang, T."
+      ],
+      "published_date": "2026-12-08",
+      "indexed_date": "2026-12-08",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.02.770430",
+      "url": "https://doi.org/10.64898/2026.12.02.770430",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 74,
+        "ai": {
+          "score": 38,
+          "topic": "Controlled-prior EEG decoding for Chinese reading",
+          "reason": "Concerns language-prior control in reading EEG; the leakage-control mindset is useful but the specific paradigm is distant from sleep and general neural-signal methods.",
+          "summary": "Proposed a dual-granularity framework controlling character frequency, context, and book priors to test glyph discrimination and keyword ranking during naturalistic Chinese reading EEG. After frequency matching, stable nonlinear glyph signals remained and generalized across subjects, while a multi-positive InfoNCE objective with dynamic hard negatives improved keyword-ranking metrics and real-EEG increments, though cross-book performance stayed below frequency and context baselines.",
+          "keywords": [
+            "Chinese reading EEG",
+            "glyph discrimination",
+            "keyword ranking",
+            "linguistic priors",
+            "InfoNCE hard negatives"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43156773",
+      "title": "Making multi-clinician emergency EEG reports machine-readable through local LLM-based semantic normalization.",
+      "abstract": "Emergency EEG reports contain multidimensional clinical information but are often recorded as heterogeneous free text. We developed a self-hosted open-weight LLM pipeline to normalize Italian emergency EEG narratives into eight closed-set descriptors. Gold labels were coded from the report text by experienced EEG operators; the task was narrative normalization rather than reinterpretation of the tracing. Calibration compared eight Qwen model-prompt configurations on 100 reports. The configuration served under the mutable Ollama tag qwen3.6:latest with five operator-curated examples ranked first on the original June present-only mean macro-F1 criterion (0.778) and was frozen for deployment on 280 additional high-confidence linked reports. Deployment exact-match accuracy was 83.7% (1,109/1,325; report-clustered bootstrap 95% CI 81.5%-86.0%) on answered pairs and 49.5% (1,109/2,240; 47.8%-51.3%) under strict all-pairs scoring, which counted every empty output as incorrect. Of 915 unanswered pairs, an unvalidated keyword proxy classified 844 as unmentioned. After default coding, accuracy was 83.2% (1,863/2,240), compared with 78.8% for the field-specific majority baseline and 58.1% for the keyword baseline. In September calibration repetitions of the same recorded Qwen3.6-35B-A3B Q4_K_M model artifact, five-shot mean macro-F1 was 0.642; retained server logs report Ollama 0.30.2 in June and 0.34.0 in September. Errors among answered pairs were associated with longer reports after clustered modeling. These findings support the feasibility of narrative normalization while highlighting the importance of coding conventions, evaluation denominators, and model artifact identification.",
+      "authors": [
+        "Piergiuseppe Liuzzi",
+        "Maenia Scarpino",
+        "Ester Marra",
+        "Benedetta Piccardi",
+        "Peiman Nazerian",
+        "Emma Giardi",
+        "Andrea Nencioni",
+        "Maria Chiara Carrozza",
+        "Antonello Grippo",
+        "Andrea Mannini"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Frontiers in artificial intelligence",
+      "doi": "10.3389/frai.2026.1971487",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156773/",
+      "categories": [],
+      "keywords": [
+        "Emergent EEG",
+        "clinical natural language processing",
+        "large language models",
+        "machine-readable clinical reports",
+        "multi-clinician reporting variability",
+        "semantic normalization"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 93,
+        "ai": {
+          "score": 35,
+          "topic": "LLM normalization of clinical EEG report text",
+          "reason": "Focuses on semantic normalization of free-text reports via a local LLM, adjacent to EEG workflow tooling but not neural time-series signal analysis.",
+          "summary": "Developed a self-hosted open-weight LLM pipeline to normalize Italian emergency EEG narratives into eight closed-set descriptors, calibrated on 100 reports and deployed on 280 additional reports. Deployment exact-match accuracy was 83.7% on answered pairs and 49.5% under strict all-pairs scoring, and September recalibration of the same model artifact yielded five-shot mean macro-F1 of 0.642 versus 0.778 in June.",
+          "keywords": [
+            "large language models",
+            "semantic normalization",
+            "emergency EEG reports",
+            "clinical natural language processing",
+            "machine-readable reports"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43158790",
+      "title": "Assessing the biometeorological sensitivity of paronychia in China: evidence from internet search dynamics and wavelet coherence analysis.",
+      "abstract": "Paronychia is a common inflammatory disorder of the nail folds potentially influenced by climatic conditions, particularly temperature and humidity. However, the temporal relationship between hygrothermal conditions and population-level paronychia-related health information-seeking behavior remains unclear. This study investigated this association using Baidu Index (BI) data and time-frequency analysis. Methods: BI data for \"paronychia\" in mainland China were collected to characterize spatial and temporal patterns. Meteorological data from Jinan and Wuhan were analyzed, including temperature and relative humidity. Seasonal decomposition and wavelet coherence analysis were applied to identify long-term trends and time-frequency coupling. High-temperature events were defined using the Heat Index (HI) 90th percentile threshold, and Heat-Triggered Response (HTR), Event-Related Spectral Perturbation (ERSP), and Inter-Trial Coherence (ITC) analyses were used to characterize event-related changes in search activity. Paronychia-related BI increased nationwide with higher search intensity in eastern coastal regions. Seasonal decomposition revealed a consistent annual pattern, with peak interest in September and the lowest level in February. Wavelet coherence showed significant annual-scale coupling between BI and meteorological factors in both cities. Following high-temperature events, BI demonstrated a rapid \"trigger-decay\" response, with increased spectral power in the 10-30 day periodic range and enhanced phase consistency across events. Hygrothermal conditions were associated with temporal variations in paronychia-related public attention in China. Although digital search data cannot replace clinical surveillance, they may provide additional insights into population-level responses to environmental changes.",
+      "authors": [
+        "Cai Chen",
+        "Ping Wang",
+        "Yang Yueying",
+        "Haitao Du",
+        "Tao Jing"
+      ],
+      "published_date": "2026-Dec-09",
+      "indexed_date": "2026-12-09",
+      "journal": "International journal of biometeorology",
+      "doi": "10.1007/s00484-026-03355-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158790/",
+      "categories": [],
+      "keywords": [
+        "Baidu Index",
+        "Health information-seeking behavior",
+        "Heat-Triggered Response",
+        "Hygrothermal conditions",
+        "Paronychia",
+        "Wavelet coherence"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 51,
+        "ai": {
+          "score": 32,
+          "topic": "Wavelet coherence of search dynamics and weather",
+          "reason": "Time-frequency coherence analysis on non-neural epidemiological data; method-adjacent but outside EEG/neural applicability.",
+          "summary": "Using Baidu Index search data for paronychia across mainland China plus meteorological records from Jinan and Wuhan, the study applied seasonal decomposition and wavelet coherence analysis and found annual-scale coupling between search interest and hygrothermal conditions. High-temperature events elicited a rapid \"trigger-decay\" rise in search activity with increased 10-30 day spectral power and enhanced phase consistency.",
+          "keywords": [
+            "paronychia",
+            "Baidu Index",
+            "wavelet coherence",
+            "heat-triggered response",
+            "hygrothermal conditions"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43157393",
+      "title": "Isolating local, background, and meteorological contributors to urban air pollution using wavelet decomposition of multi-pollutant sensor network data in Los Angeles, CA.",
+      "abstract": "A multi-pollutant sensor network measuring methane (CH4), carbon monoxide (CO), nitrogen dioxide (NO2), particulate matter (PM2.5), volatile organic compounds (VOCs), and benzene, toluene, ethylbenzene, and xylenes (BTEX) was deployed for nearly two years to investigate the sources and variability of urban air pollution in a Los Angeles community. To distinguish the processes driving pollution variability, we applied wavelet decomposition, a time-frequency analysis technique that separates high- and low-frequency components within air quality data. Overall pollution concentrations varied seasonally, with higher levels during colder months, but showed relatively small differences across monitoring locations within the network. Wavelet decomposition isolated contributions from high-frequency events, persistent background enhancements, and diurnal trends related to meteorology. The high-frequency component peaked during the morning rush hour and exhibited the greatest spatiotemporal heterogeneity across the network, indicating this component is largely influenced by local emissions. In contrast, the background component contributed substantially to overall pollution levels but showed much lower spatial variability. Meteorologically-driven pollution was highest at night, when low wind speeds and reduced boundary layer heights limited pollutant dispersion. This diurnal component was also associated with temperature-driven VOC and BTEX formation and reductions in NO2. These results demonstrate how wavelet decomposition can effectively distinguish drivers of urban air pollution pollution based on their varying temporal frequencies.",
+      "authors": [
+        "Caroline Frischmon",
+        "Venezia Ramirez",
+        "Brittney Lu-Jones",
+        "Richard Parks",
+        "Bhavna Shamasunder",
+        "Jill Johnston",
+        "Michael Hannigan"
+      ],
+      "published_date": "2026-Jul",
+      "indexed_date": "",
+      "journal": "Environmental research communications",
+      "doi": "10.1088/2515-7620/ae7f00",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43157393/",
+      "categories": [],
+      "keywords": [
+        "air quality sensors",
+        "source apportionment",
+        "urban air pollution",
+        "wavelet decomposition"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 51,
+        "ai": {
+          "score": 30,
+          "topic": "Wavelet decomposition of air-pollution sensor data",
+          "reason": "Time-frequency method (wavelet) applied to non-neural environmental data; keyword-adjacent only, not transferable enough to justify higher score.",
+          "summary": "A multi-pollutant sensor network (CH4, CO, NO2, PM2.5, VOCs, BTEX) operated for nearly two years in a Los Angeles community, and wavelet decomposition separated high-frequency local-emission peaks at morning rush hour, spatially uniform persistent background enhancements, and nocturnal meteorologically driven pollution under low wind speeds and reduced boundary layer height.",
+          "keywords": [
+            "air quality sensors",
+            "wavelet decomposition",
+            "source apportionment",
+            "urban air pollution",
+            "diurnal meteorology"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.04.771320",
+      "title": "Sex differences in subjective and EEG responses to LSD: associations with estradiol, progesterone, and hormonal contraception",
+      "abstract": "Lysergic acid diethylamide (LSD) and other serotonergic psychedelics are being investigated as psychiatric treatments, but individual responses vary. Whether biological sex is a source of this variation is unclear, and previous studies have not adequately accounted for hormonal state. It is possible that endogenous 17{beta}-estradiol (E2) and progesterone (P4), as well as hormonal contraception (HC), could impact responses to LSD. In this secondary analysis of a randomized, placebo-controlled crossover trial, we measured serum E2 and P4 before administering 100 g LSD to 43 healthy participants (20 men, 11 naturally cycling (NC) women, 12 women taking HC). Acute LSD effects were measured with questionnaires, hourly effect ratings, and resting EEG. Women reported stronger LSD effects on the 5-Dimensional Altered States of Consciousness Rating Scale (5D-ASC), Mystical Experience Questionnaire (MEQ), and hourly ratings of ego dissolution, as well as greater broadband oscillatory power suppression during EEG. Women taking HC drove most of the sex differences. Higher P4 levels were associated with stronger responses to LSD on the 5D-ASC and MEQ. The same was true for E2 among men and NC women. Hormones were largely unrelated to hourly ratings or power suppression. Plasma LSD levels eight hours after dosing did not differ between groups. Adjusting for plasma LSD and body weight attenuated some, but not all, observed sex differences. These preliminary findings suggest that female sex, HC, and higher E2 and P4 levels may be associated with stronger LSD effects, justifying larger controlled trials investigating sex-specific predictors of psychedelic drug responses.",
+      "authors": [
+        "Calder, A. E.",
+        "Yousefi, P.",
+        "Valenta, J.",
+        "Luethi, D.",
+        "Liechti, M. E.",
+        "Hasler, G."
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.04.771320",
+      "url": "https://doi.org/10.64898/2026.12.04.771320",
+      "categories": [
+        "pharmacology and toxicology"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 60,
+        "ai": {
+          "score": 30,
+          "topic": "Sex/hormone differences in LSD EEG responses",
+          "reason": "Clinical pharmacology study with resting EEG; largely unrelated to computational or methodological interests.",
+          "summary": "In a secondary analysis of a randomized placebo-controlled crossover trial giving 100 µg LSD to 43 participants, women reported stronger subjective effects on the 5D-ASC, MEQ, and ego dissolution ratings and greater broadband EEG power suppression, with hormonal-contraception users driving most sex differences; higher estradiol and progesterone were associated with stronger 5D-ASC and MEQ responses.",
+          "keywords": [
+            "LSD",
+            "sex differences",
+            "estradiol",
+            "progesterone",
+            "hormonal contraception"
+          ],
+          "paper_type": "Clinical Trial",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43157304",
+      "title": "Multimodal biomarkers in central nervous system autoimmune diseases: differential diagnosis, prognostic stratification, and disease monitoring.",
+      "abstract": "Differential diagnosis among multiple sclerosis, neuromyelitis optica spectrum disorder, myelin oligodendrocyte glycoprotein antibody-associated disease, and autoimmune encephalitis remains challenging, especially in early, antibody-negative, or mimic-prone presentations. This review summarizes cerebrospinal fluid and blood biomarkers, magnetic resonance imaging, optical coherence tomography, visual evoked potentials, electroencephalography, and multi-omics across these major central nervous system autoimmune diseases, with emphasis on differential diagnosis, prognostic stratification, and disease monitoring. Disease-defining antibodies remain the most reliable basis for classification in antibody-mediated disorders, whereas markers of intrathecal immunoglobulin synthesis are most informative when multiple sclerosis remains in the differential diagnosis. Neurofilament light chain and glial fibrillary acidic protein gain value when interpreted by disease phase, treatment exposure, and clinical context rather than as stand-alone tests. Imaging and electrophysiological measures support differential diagnosis when lesion topography and optic pathway structure-function relationships are assessed together. Multi-omics and composite panels may improve identification of higher-risk patients and outcome prediction, but most still require assay standardization, external validation, and clearer demonstration of clinical utility. Overall, the most practical strategy is to combine disease-defining antibodies with fluid markers interpreted according to disease phase and with targeted imaging or electrophysiology, rather than rely on any single test.",
+      "authors": [
+        "Qiuli Ming",
+        "Ze Li",
+        "Jiankun Cui",
+        "Yahui Zhou"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Frontiers in immunology",
+      "doi": "10.3389/fimmu.2026.1895593",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43157304/",
+      "categories": [],
+      "keywords": [
+        "CNS autoimmunity",
+        "MOGAD",
+        "NMOSD",
+        "autoimmune encephalitis",
+        "multimodal biomarkers",
+        "multiple sclerosis"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "extra": {
+        "prefilter_score": 43,
+        "ai": {
+          "score": 25,
+          "topic": "Multimodal biomarkers in CNS autoimmune disease",
+          "reason": "Broad clinical review mentioning EEG only peripherally; not methodologically useful.",
+          "summary": "This review synthesizes CSF and blood biomarkers, MRI, optical coherence tomography, visual evoked potentials, EEG, and multi-omics for differential diagnosis, prognosis, and monitoring of multiple sclerosis, NMOSD, MOGAD, and autoimmune encephalitis, concluding that disease-defining antibodies combined with phase-interpreted fluid markers and targeted imaging or electrophysiology outperform any single test.",
+          "keywords": [
+            "CNS autoimmunity",
+            "NMOSD",
+            "MOGAD",
+            "autoimmune encephalitis",
+            "multimodal biomarkers"
+          ],
+          "paper_type": "Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43153862",
+      "title": "Forced normalization in epilepsy: an updated systematic review with patient-level diagnostic reclassification.",
+      "abstract": "Forced normalization describes acute or subacute psychiatric or behavioral symptoms that arise when seizures remit or epileptiform activity decreases. Published reports use this label across markedly different electroclinical circumstances. We conducted a PRISMA 2020 systematic review with patient-level linkage and descriptive synthesis. The documented original search was dated 30 July 2026; 13 August was the corpus assembly cutoff. Three specialists independently assessed 84 episodes. Subsequent documentary recovery identified 22 additional index descriptions, assessed separately with AI assistance. Selection of published cases and incomplete, heterogeneous EEG documentation limit diagnostic confirmation and generalizability. Sixty-one reports were retained. Fifty-six contributed 102 reconstructed patients and 106 episodes; five contributed aggregate/contextual evidence only. Specialist consensus for 84 episodes was 9 definite, 34 probable, 32 possible and 9 alternative diagnoses. The documentary extension comprised 7 definite, 1 probable and 14 possible assignments. Combined exploratory counts were 16/106, 35/106, 46/106 and 9/106. Diagnostic Fleiss kappa for the original specialist assessments was 0.217 (95% study-cluster bootstrap CI 0.076-0.348). Source-level quantitative EEG evidence was documented in three episodes. Complete psychiatric resolution occurred in 55/100 classifiable episodes. Strict EEG confirmation was uncommon, but forced normalization and alternative psychosis remain clinically important. Improved seizure control can coexist with severe psychiatric deterioration, warranting psychiatric monitoring and support for patients and families.",
+      "authors": [
+        "João Victor Aguiar Moreira",
+        "Erico Marques Kohl",
+        "Claudio Vinicius Araujo Pinheiro",
+        "Guilherme Luiz Lopes Wazen",
+        "João Domingos Barreto Saraiva Barros",
+        "Rafaela Araújo Costa Pinto",
+        "Débora Regina de Aguiar",
+        "Gerardo Maria de Araújo Filho"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Epilepsy & behavior : E&B",
+      "doi": "10.1016/j.yebeh.2026.111403",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153862/",
+      "categories": [],
+      "keywords": [
+        "Alternative psychosis",
+        "Antiseizure medication",
+        "Electroencephalography",
+        "Epilepsy",
+        "Epilepsy surgery",
+        "Forced normalization",
+        "Psychosis",
+        "Vagus nerve stimulation"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "extra": {
+        "prefilter_score": 49,
+        "ai": {
+          "score": 22,
+          "topic": "Forced normalization in epilepsy systematic review",
+          "reason": "Clinical epilepsy diagnostic review with heterogeneous EEG documentation; no computational method relevance.",
+          "summary": "A PRISMA 2020 systematic review with patient-level linkage reconstructed 102 patients and 106 forced-normalization episodes, finding specialist diagnostic reclassification of only 9 of 84 episodes as definite (Fleiss kappa 0.217) and complete psychiatric resolution in 55 of 100 classifiable episodes, with strict EEG confirmation uncommon.",
+          "keywords": [
+            "forced normalization",
+            "epilepsy",
+            "psychosis",
+            "alternative psychosis",
+            "EEG"
+          ],
+          "paper_type": "Systematic Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43155282",
+      "title": "Safety of High-Dose Cenobamate Administration for the Management of Super-Refractory Status Epilepticus: A Case Series.",
+      "abstract": "Status epilepticus is a common neurological emergency associated with high morbidity and mortality. Cenobamate is a novel antiseizure medication approved for the management of focal seizures. Both clinical trial and real-world evidence suggest superior efficacy compared with other agents, and therefore it may be a potent tool for treating super-refractory status epilepticus (SRSE). However, approved use requires slow up-titration due to the risk of drug reaction with eosinophilia and systemic symptoms (DRESS). In this 13-patient case series, we describe our experience initiating high-dose cenobamate therapy with an enteral load (100-400 mg) followed by maintenance therapy (100-400 mg) for the management of SRSE. We also present pharmacokinetic data from this unique patient population. Administration of cenobamate was feasible and well tolerated, with no observed cases of DRESS or confirmed serious adverse events. Seven out of ten patients with electroencephalogram (EEG) data saw at least a temporary reduction in seizure frequency after cenobamate initiation. No patient experienced increased seizure burden. Median plasma cenobamate level within 24 h after a 400 mg load was 4.2 µg/mL (range 2.2-5.6 µg/mL, n = 4), well below our expected level of 10 µg/mL. A short course of high-dose cenobamate appears to be safe for the management of SRSE, without a high rate of DRESS (most often seen 2-6 weeks from drug exposure) or other major safety events, though higher doses than predicted by prior pharmacokinetic studies may be required.",
+      "authors": [
+        "Benjamin E Zusman",
+        "Daniel Harrison",
+        "Hiba Haider",
+        "Daniel A Graf",
+        "Bradley J Molyneaux",
+        "Sherrie J Divito",
+        "Jong Woo Lee"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Neurocritical care",
+      "doi": "10.1007/s12028-026-02748-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43155282/",
+      "categories": [],
+      "keywords": [
+        "Anticonvulsants",
+        "Cenobamate",
+        "Drug hypersensitivity syndrome",
+        "Drug resistant epilepsy",
+        "Status epilepticus"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 47,
+        "ai": {
+          "score": 18,
+          "topic": "High-dose cenobamate in status epilepticus",
+          "reason": "Pharmacological case series with incidental EEG outcome data; outside scope.",
+          "summary": "In a 13-patient case series, high-dose cenobamate (enteral load 100–400 mg followed by maintenance 100–400 mg) was feasible and well tolerated for super-refractory status epilepticus, with no DRESS or confirmed serious adverse events; 7/10 patients with EEG data showed at least temporary seizure reduction, and median plasma level after 400 mg load was 4.2 µg/mL, below expected.",
+          "keywords": [
+            "cenobamate",
+            "super-refractory status epilepticus",
+            "DRESS",
+            "antiseizure medication",
+            "pharmacokinetics"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43150812",
+      "title": "State-of-the-Art Review: Artificial Intelligence for Electrocardiography in Arrhythmia Care, Electrophysiology, and General Cardiology: Current Status and Perspectives.",
+      "abstract": "Artificial intelligence (AI) is increasing the role of electrocardiogram (ECG) from conventional rhythm interpretation toward disease detection, risk prediction, and clinical decision support. Modern dep-learning approaches can identify complex electrocardiographic patterns that may not be visible to the human eye and nor being evaluated in prospective studies and incorporated into the clinic. This review focuses on AI based ECG analysis across three different areas in cardiology: arrhythmia detection and atrial fibrillation (AF) screening, electrophysiology (EP), and broader cardiovascular medicine. In arrhythmia detection, AI models have shown cardiologist level rhythm classification. AI analysis of sinus rhythm ECGs can also identify individuals at increased risk of future AF, where prospective study has demonstrated that AI can be used to guide AF screening. In EP, AI is currently being investigated to predict AF recurrence, identify ablation targets, ventricular tachycardia substrate categorization, sudden cardiac death risk stratification and digital twins. However, in EP, the use of AI is less mature and have limited prospective validation. In general cardiology, AI based ECG models has been used to detect reduced ventricular function, cardiomyopathies and predict future cardiovascular events. This suggests that the ECG could function as a broader cardiovascular biomarker. Future development will involve multimodal AI integrating ECG with imaging, wearable data, biomarkers, genetics and electronic health records. Although AI ECG has considerable potential, widespread clinical adoption will require external and prospective validation, transparent reporting and evidence that AI guided strategies also improve meaningful clinical outcomes.",
+      "authors": [
+        "Mashroor Khan",
+        "David Duncker",
+        "Emma Svennberg"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "Europace : European pacing, arrhythmias, and cardiac electrophysiology : journal of the working groups on cardiac pacing, arrhythmias, and cardiac cellular electrophysiology of the European Society of Cardiology",
+      "doi": "10.1093/europace/euag349",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150812/",
+      "categories": [],
+      "keywords": [
+        "Artificial Intelligence",
+        "Atrial fibrillation",
+        "Electrocardiography",
+        "Electrophysiology"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 44,
+        "ai": {
+          "score": 15,
+          "topic": "AI for ECG in cardiology (review)",
+          "reason": "ECG-focused cardiology review; the term 'electrophysiology' here means cardiac, so relevance is minimal.",
+          "summary": "This review summarized artificial intelligence applications for electrocardiography in arrhythmia detection and atrial fibrillation screening, electrophysiology, and broader cardiology, noting that AI models can achieve cardiologist-level rhythm classification and identify sinus-rhythm ECGs at risk for future AF. It emphasized that electrophysiology applications remain less mature and that clinical adoption requires external and prospective validation plus evidence of improved outcomes.",
+          "keywords": [
+            "artificial intelligence",
+            "electrocardiography",
+            "atrial fibrillation",
+            "electrophysiology",
+            "deep learning"
+          ],
+          "paper_type": "Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43157166",
+      "title": "Probable Gelastic Seizures in an Adult With Nonspecific White Matter Hyperintensities: A Case Report.",
+      "abstract": "Gelastic seizures are rare epileptic events characterized by sudden, inappropriate laughter without associated feelings of amusement. They are most commonly reported in children with hypothalamic hamartomas, whereas adult-onset cases are unusual. We present a man in his mid-20s with a 1.5-year history of recurrent, abrupt episodes of brief laughter, followed by brief periods of momentary unresponsiveness. His electroencephalogram (EEG) was normal, and magnetic resonance imaging (MRI) showed a few small, nonspecific periventricular and deep white matter hyperintensities (WMHs). Because video-electroencephalography (video-EEG) monitoring and autoimmune antibody testing were not available at our center, the diagnosis could not be confirmed and is presented here as probable gelastic seizures, based on the clinical history and examination. The patient has had no reported episodes during 15 months of follow-up on sodium valproate monotherapy, although this response does not confirm the diagnosis. The WMHs may be incidental, and we do not propose a causal association. This case illustrates the evaluation of probable gelastic seizures in an adult without a hypothalamic hamartoma in a setting without video-EEG, and the need to interpret nonspecific imaging findings and short-term treatment response cautiously. Longer follow-up is needed to know whether this remission will last.",
+      "authors": [
+        "Aditi Pajiyar",
+        "Priya Shrestha",
+        "Robinjung Bhandari",
+        "Devavrat Joshi"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-09",
+      "journal": "Case reports in psychiatry",
+      "doi": "10.1155/crps/5283435",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43157166/",
+      "categories": [],
+      "keywords": [
+        "EEG",
+        "MRI",
+        "adult onset",
+        "case report",
+        "gelastic seizures",
+        "laughter",
+        "valproate",
+        "white matter hyperintensities"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 49,
+        "ai": {
+          "score": 15,
+          "topic": "Gelastic seizure case report",
+          "reason": "Single clinical case report; no methodological or analytical relevance.",
+          "summary": "A case report of a man in his mid-20s with recurrent brief laughter and unresponsiveness, normal EEG, and nonspecific white matter hyperintensities, diagnosed as probable gelastic seizures; he remained episode-free on sodium valproate monotherapy for 15 months, though diagnosis was unconfirmed without video-EEG.",
+          "keywords": [
+            "gelastic seizures",
+            "adult onset",
+            "white matter hyperintensities",
+            "valproate",
+            "video-EEG"
+          ],
+          "paper_type": "Case Report",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43158659",
+      "title": "Incidence, Management and Outcomes of Pericardial Effusion Complicating Electrophysiology Procedures: A Multicenter Experience.",
+      "abstract": "Contemporary data on pericardial effusion complicating electrophysiology procedures, including catheter ablation and cardiac implantable electronic device (CIED) implantation, are limited. This study aimed to define the incidence, clinical presentation, management and outcomes of electrophysiology procedure-related pericardial effusion and to identify factors associated with adverse outcomes. We identified patients who developed pericardial effusion within 90 days of catheter ablation or CIED implantation procedures at the 2 Mayo Clinic sites (Jacksonville, Florida, and Phoenix, Arizona) between January 2017 and December 2025. The composite outcome included neurologic injury (stroke, transient ischemic attack, or anoxic brain injury); acute kidney injury requiring renal replacement therapy; cardiopulmonary resuscitation; cardiac surgery; 30-day mortality; or repeat pericardiocentesis. Among 10,033 patients undergoing 13,220 procedures, 91 (0.69%) developed postprocedural pericardial effusion. Pericardiocentesis was performed in 89 patients (97.8%), and cardiac tamponade was present in 68 (74.7%). Ablation-related effusions presented predominantly during the index procedure (72.6%), whereas device-related effusions more often presented beyond 24 hours (51.7% vs 4.8%; P < 0.001). Eleven patients (12.1%) required cardiac surgery, and the composite outcome occurred in 23 patients (25.3%). In multivariable analysis, left ventricular ejection fraction ≤40% was associated with a higher risk of the composite outcome (adjusted RR: 3.25; 95% CI: 1.67-6.31; P = 0.001), and each 100-mL increase in initial drainage volume was associated with an 8% higher adjusted risk (adjusted RR: 1.08; 95% CI: 1.05-1.11; P < 0.001). Pericardial effusions following ablation and CIED procedures demonstrate distinct temporal presentations. Greater initial drainage volume and left ventricular ejection fraction ≤40% were independently associated with adverse outcomes.",
+      "authors": [
+        "Ufuk Vardar",
+        "Juan F Rodriguez Riascos",
+        "Michael Acevedo Monsanto",
+        "James F Howick V",
+        "Bridget Lee",
+        "Mayank Sardana",
+        "Dan Sorajja",
+        "Michael I Gurin",
+        "Christoffel J van Niekerk",
+        "Komandoor Srivathsan",
+        "Win-Kuang Shen",
+        "Hicham Z El Masry",
+        "Anca Chiriac",
+        "Fred Kusumoto",
+        "Michael Gharacholou",
+        "Eric H Yang",
+        "Christopher J McLeod",
+        "Arturo M Valverde",
+        "Luis R Scott",
+        "Danesh K Kella"
+      ],
+      "published_date": "2026-Dec-07",
+      "indexed_date": "",
+      "journal": "JACC. Clinical electrophysiology",
+      "doi": "10.1016/j.jacep.2026.10.036",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158659/",
+      "categories": [],
+      "keywords": [
+        "cardiac implantable electronic device",
+        "catheter ablation",
+        "complications",
+        "electrophysiology",
+        "pericardial effusion",
+        "pericardiocentesis",
+        "tamponade"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 44,
+        "ai": {
+          "score": 12,
+          "topic": "Pericardial effusion in cardiac electrophysiology",
+          "reason": "Cardiac procedure complications; keyword collision on 'electrophysiology', not neural.",
+          "summary": "In a multicenter cohort of 13,220 electrophysiology procedures, pericardial effusion occurred in 0.69% (91 patients), with tamponade in 74.7%; ablation-related effusions presented mostly during the index procedure whereas device-related effusions often presented beyond 24 hours, and LVEF ≤40% and larger initial drainage volume were independently associated with adverse composite outcomes.",
+          "keywords": [
+            "pericardial effusion",
+            "catheter ablation",
+            "cardiac implantable electronic device",
+            "cardiac tamponade",
+            "pericardiocentesis"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43152188",
+      "title": "Integrated assessment of electrophysiology and contractility in human engineered heart tissues.",
+      "abstract": "Simultaneous measurement of electrophysiological and contractile parameters is essential for cardiotoxicity assessment but challenging as current assays evaluate hERG channel inhibition and contractility separately, limiting comprehensive identification of pro-arrhythmic liabilities. We developed a platform for simultaneous voltage and force recording in human induced pluripotent stem cell-derived engineered heart tissues (hiPSC-EHTs) under sterile, rate-controlled conditions. Membrane voltage was monitored via ArcLight fluorescence intensity (FI), validated against microelectrode recordings. Motion artefact contribution was assessed with mavacamten. Platform sensitivity was tested with E-4031 and cromakalim; atrial (aEHTs) versus ventricular (vEHTs) EHTs were compared, including carbachol response. Eighteen CiPA-classified compounds were evaluated across four concentrations (3-3333 × Cmax) to assess risk category-specific profiles. ArcLight FI achieved high signal-to-noise ratio (29 ± 8) without perturbing native action potentials; signals preceded force. Mavacamten (3 μM) confirmed minimal motion artefact contribution to the FI signal. E-4031 (100 nM) prolonged decay time (DT80%) by 237%, cromakalim (10 μM) shortened it by 57%. The platform distinguished aEHTs from vEHTs in force and TTP-80%,F. Carbachol (10 μM) induced atrial-specific 20% DT80% reduction, confirmed by microelectrode recordings (more negative MDP, slower rate, shortened APD). DT80% discriminated repolarisation-associated TdP risk with 100% sensitivity/specificity (AUC 1.0), outperforming RT80% (sensitivity 42.9%, AUC 0.714). Low-, medium- and high-risk compounds showed minimal, moderate (DT80% + 17%-60%) and marked (+31%-82%) DT80% prolongation, respectively. This platform enables simultaneous voltage and force assessment, identifying DT80% as a superior parameter for detecting drug-induced TdP-risk-associated repolarisation prolongation.",
+      "authors": [
+        "Umber Saleem",
+        "Marina Reinsch",
+        "Assia Boukhobza",
+        "Elisa Hasani",
+        "Ingke Braren",
+        "Margaret Nandudu",
+        "Junsoo Im",
+        "Birgit Klampe",
+        "Thomas Schulze",
+        "Anna Steenpaß",
+        "Torsten Christ",
+        "Thomas Eschenhagen",
+        "Arne Hansen"
+      ],
+      "published_date": "2026-Dec-08",
+      "indexed_date": "",
+      "journal": "British journal of pharmacology",
+      "doi": "10.1111/bph.70758",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152188/",
+      "categories": [],
+      "keywords": [
+        "CiPA",
+        "cardiomyocyte electrophysiology",
+        "cardiotoxicity",
+        "contractility",
+        "hERG channel inhibition",
+        "human engineered heart tissues"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 47,
+        "ai": {
+          "score": 8,
+          "topic": "Cardiac tissue electrophysiology",
+          "reason": "hiPSC heart-tissue platform; unrelated to neural time-series analysis despite 'electrophysiology' keyword.",
+          "summary": "This study developed a platform for simultaneous voltage and force recording in human engineered heart tissues under sterile, rate-controlled conditions, validating ArcLight fluorescence against microelectrode recordings and testing 18 CiPA-classified compounds. DT80% discriminated repolarisation-associated TdP risk with 100% sensitivity and specificity (AUC 1.0), outperforming RT80%, and distinguished atrial from ventricular EHTs.",
+          "keywords": [
+            "human engineered heart tissues",
+            "electrophysiology",
+            "contractility",
+            "hERG channel inhibition",
+            "cardiotoxicity"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    }
+  ]
+}
