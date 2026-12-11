@@ -1,12 +1,258 @@
 {
   "source": "arxiv",
-  "fetched_at": "2026-12-10T03:27:43.405448+00:00",
+  "fetched_at": "2026-12-11T06:07:51.131873+00:00",
   "window": {
-    "start": "2026-12-08",
-    "end": "2026-12-10"
+    "start": "2026-12-09",
+    "end": "2026-12-11"
   },
-  "count": 7,
+  "count": 11,
   "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.16910v1",
+      "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
+      "abstract": "Pretraining is what makes an EEG foundation model, yet nothing measures what it learns. Pretext losses say how well a model fills in masked signal. Benchmarks score the encoder together with fine-tuning, heads and datasets, and disagree. We define $η$, an ABX discriminability index computed on the frozen pretrained encoder with real EEG. Two independent windows of one patient in one state are compared with a third in which one clinical meaning is changed by a known amount in natural units: the background state, an interictal epileptiform discharge at its natural signal-to-noise ratio, or the discharge's location. We prove that $η$ is zero for maps blind to the change, unbiased, invariant to similarity transforms and driven to zero by noise. A random-initialisation twin of each model isolates what pretraining added. Under a frozen specification we scored 15 open foundation models and tested pre-registered predictions in held-out patients and three external datasets. $η$ was reliable across disjoint patients ($ρ=0.95$) and predicted how each embedding organises unedited EEG in held-out patients, across models and within architecture (six of six tests). Six of eight external predictions held after Holm correction, including eyes-open/closed geometry at a new centre (202 subjects, $ρ=0.84$), the effect of pretraining there ($ρ=0.90$), and seizure geometry in 48 patients from a third centre ($ρ=0.72$). Cross-subject nearest-neighbour accuracy was not predicted. Pretraining raised $η$ in 11 of 14 working models, almost entirely through background state. No model organised discharges beyond band-power level, and every standard embedding was blind to discharge location, mostly because it averages over channels. $η$ measures what pretraining has put into an EEG representation, without labels and in physiological units, and can be checked on every checkpoint.",
+      "authors": [
+        "Jeet Bandhu Lahiri",
+        "Siddharth Panwar"
+      ],
+      "published_date": "2026-12-10",
+      "indexed_date": "2026-12-10",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.16910v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.16689v1",
+      "title": "Development and internal validation of an XGBoost model for predicting depressive symptom severity using wearable data in RADAR-MDD",
+      "abstract": "Wearable devices may support monitoring of depression, but their incremental predictive value beyond clinical information is unclear. We aimed to predict fortnightly depressive symptom severity and assess whether Fitbit-derived features improve prediction beyond baseline characteristics and recent symptom scores. Data from 465 participants with recurrent major depressive disorder in RADAR-MDD contributed 7362 eligible fortnightly windows. Depressive symptoms were measured using the 8-item Patient Health Questionnaire (PHQ-8). Fitbit activity, heart rate, step and sleep features were aggregated over 14 days. XGBoost models using different combinations of wearable, baseline and recent PHQ-8 features were evaluated using grouped nested cross-validation. Models that included the latest available PHQ-8 score consistently showed better predictive performance and calibration than models using wearable-derived features alone (e.g., using all passive Fitbit features, RMSE = 7.60, R2 = 0.089 without recent PHQ-8; RMSE = 4.69 and R2 = 0.48 with recent PHQ-8). Models using passive Fitbit features alone showed poor calibration on flexible calibration curves (intercept = 7.03; slope = 0.28), whereas curves indicated closer agreement between predicted and observed PHQ-8 scores in models including recent PHQ-8 (intercept = 2.59 ; slope = 0.73). Recent depressive symptom scores were more informative than Fitbit-derived features for predicting subsequent PHQ-8 scores. Wearable data offered limited incremental value over a fortnightly horizon. Future research should assess personalised models, alternative time windows and clinically meaningful deterioration outcomes.",
+      "authors": [
+        "Niamh Errington",
+        "Faith Matcham",
+        "Sara Siddi",
+        "Femke Lamers",
+        "Carolin Oetzmann",
+        "Daniel Leightley",
+        "Yuezhou Zhang",
+        "Amos A. Folarin",
+        "Josep Maria Haro",
+        "Brenda W. J. H. Penninx",
+        "Til Wykes",
+        "Richard J. B. Dobson",
+        "Vaibhav A. Narayan",
+        "Matthew Hotopf",
+        "Srinivasan Vairavan",
+        "Nicholas Cummins",
+        "Ewan Carr",
+        "The RADAR-CNS Consortium"
+      ],
+      "published_date": "2026-12-10",
+      "indexed_date": "2026-12-10",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.16689v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.16291v1",
+      "title": "Covariance Weighting and the Low Cross-Run Linkability of Motor EEG Decoder Scores, with Cross-Day Tests",
+      "abstract": "A receiver that sees only the continuous outputs of a motor EEG decoder can still try to tell whether two scored trials came from the same person. We asked why such scores are much harder to link than the band-power features they are computed from, and whether this holds across recording days. In the EEG Motor Movement/Imagery Dataset (109 participants; same-person pairs from different runs), participant-macro pairing AUC was 0.906 for band power and 0.563 for a regularized Fisher score. Under an analysis protocol fixed in advance, discriminants refitted to labels shuffled within each person gave 0.558-0.591 (central 95% of 100 refits), Gaussian directions weighted by the inverse covariance gave 0.557-0.589, and unweighted ones 0.642-0.765 (1,000 each). Four-class scores behaved the same way. Task information thus had no detectable effect of its own, and we attribute the low linkability to the covariance weighting built into the discriminant estimator. The between-person share of variance along each direction, measured in training participants, tracked held-out AUC (per-fold Spearman rho 0.81-0.86). In a post hoc analysis, removing the weighting raised AUC from 0.561 to 0.774 and, once most of it was gone, lowered balanced accuracy from 54.7% to 50.3%. A tangent-space decoder with higher four-class accuracy (36.4% versus 31.5%) also released outputs far less linkable than its inputs (AUC 0.594 versus 0.996). Across two recording days, the AUC difference between band power and the score replicated in 42 OpenBMI participants (0.181; 0.128-0.234) and was attenuated in 92 M3CV participants (0.039; 0.025-0.053). In M3CV, band power linked days weakly (AUC 0.541) but trials within a session strongly (0.808; post hoc). The scalar score kept a small four-candidate selection advantage across days in OpenBMI (28.0%; chance 25%) but not in M3CV (25.4%).",
+      "authors": [
+        "Hao Xu",
+        "Anmin Gong"
+      ],
+      "published_date": "2026-12-10",
+      "indexed_date": "2026-12-10",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.16291v1",
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.16205v1",
+      "title": "EEG-Based Four-Level Fear Classification: Protocol-Dependent Performance and Variability in Few-Trial Personalization",
+      "abstract": "Although electroencephalography (EEG)-based emotion recognition can achieve high classification performance, generalization to previously unseen trials and subjects remains challenging. The effectiveness and stability of personalization based on only a few trials also remain insufficiently understood. This study evaluated five deep learning models with distinct architectures using window-wise, trial-wise, and leave-one-subject-out (LOSO) cross-validation (CV) on 144 EEG trials from 28 participants. Fear levels were defined using valence, arousal, and dominance ratings from the Database for Emotion Analysis Using Physiological Signals (DEAP). We also conducted few-trial personalization for 16 target subjects by fine-tuning LOSO models with 1-3 calibration trials, measured calibration gains on matched test sets, and examined factors associated with calibration gain across subjects and calibration/test partitions. Macro-F1 scores ranged from 0.8989 to 0.9971 under window-wise CV but declined sharply to 0.2446-0.3667 across all models under trial-wise CV. LOSO CV also yielded low subject-averaged present-class Macro-F1 scores, ranging from 0.2857 to 0.3502. For few-trial personalization, the 1D-CNN and GIN-LSTM models showed positive mean calibration gains for all three calibration sizes. However, MLP showed negative mean calibration gains for all three calibration sizes. Calibration gains also varied substantially across target subjects and calibration/test partitions. The examined EEG feature-based distances showed no consistent association with calibration gain. In contrast, calibration gain was associated with calibration-set label composition for some models. These findings underscore the importance of verifying generalization using appropriate evaluation protocols and assessing the effectiveness and stability of few-trial personalization in EEG-based emotion recognition.",
+      "authors": [
+        "Masato Sugata",
+        "Ikuko Eguchi Yairi"
+      ],
+      "published_date": "2026-12-10",
+      "indexed_date": "2026-12-10",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.16205v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.16002v1",
+      "title": "Physiological Parameter Recovery from Few-Qubit Quantum Encodings of Biosignals",
+      "abstract": "Quantum machine learning models for biosignals encode signal descriptors into a few qubits, but it is unclear how accurately physiological parameters can be recovered after this step. We compared five quantum encoders across voice, electrocardiography (ECG), photoplethysmography (PPG) and electroencephalography (EEG). Synthetic signals with 33 known generating parameters enabled recovery assessment. Separate analyses evaluated prediction changes on four clinical datasets. At 12 qubits, half-range product encoding kept 85\\% of raw-descriptor recovery for voice and at least 95\\% for ECG, PPG and EEG. Classical principal component analysis (PCA) matched to the product-state dimension bound lost at most 6\\%. Angle encoding after PCA kept 33--80\\%. Halving the rotation range raised mean recovery in all four signals. Moving qubits towards the vocal-tract register increased F1 and F3 recovery by 8\\% and 19\\% but reduced speed-quotient and return-phase recovery by 18\\% and 28\\% relative to equal allocation. These directions recurred on a separately generated 1,500-item test set. In angle-PCA with fixed inputs, adding controlled-Z (CZ) gates lowered mean recovery by 5--43\\% relative to no CZ under the standard readout. Adjusting the observables restored no-CZ scores. Half-range product encoding changed clinical breathiness and PPG age $R^2$ by $-0.049$ (95\\% paired interval $[-0.080,-0.018]$) and $-0.064$ ($[-0.127,-0.007]$), approximately 11\\% below raw scores. Angle-PCA lowered these scores by 79\\% and 85\\%. Encoder studies should report rotation range, qubit allocation and measured observables.",
+      "authors": [
+        "Deepak Bolleddu",
+        "Yan Li",
+        "Prabal Datta Barua",
+        "Edward J. Ciaccio",
+        "U Rajendra Acharya"
+      ],
+      "published_date": "2026-12-10",
+      "indexed_date": "2026-12-10",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.16002v1",
+      "categories": [
+        "cs.LG",
+        "quant-ph"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.15871v1",
+      "title": "Sleep Stage Monitoring: Sensing Modalities, Systems, and Trade-offs",
+      "abstract": "Sleep stage monitoring supports the assessment of sleep quality and sleep disorders, but clinical polysomnography (PSG) is costly and intrusive for routine, long-term use. Alternative systems estimate sleep stages using physiological signals collected by wearable and contactless sensors. This survey examines the relationship between these signals and sleep stages, and reviews sensing modalities including EEG headbands, ECG chestbands, wrist-worn devices, smart rings, bed-based vibration sensors, microphones, and radio-frequency systems. We compare their signal acquisition methods, processing and learning pipelines, validation practices, and deployment trade-offs. The surveyed studies illustrate a central tension between physiological specificity and monitoring convenience: direct neural measurements support fine-grained staging, whereas less intrusive systems rely on indirect cardiovascular, respiratory, and movement cues. Reported performance also varies with the number of stage classes, reference labels, participant populations, and evaluation settings, limiting direct comparisons across systems. We highlight the need for independent, standardized validation and robust evaluation under real-world conditions. Rather than identifying a universally superior modality, this survey provides a framework for selecting sleep monitoring systems according to the required staging detail, acceptable sensing burden, and intended deployment context.",
+      "authors": [
+        "Alec Zettel",
+        "Matthew Greenbaum",
+        "Yihang Yin",
+        "Jiale Zhang",
+        "Pei Zhang"
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.15871v1",
+      "categories": [
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.15354v1",
+      "title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
+      "abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
+      "authors": [
+        "Roman Kessler",
+        "Michael A Skeide"
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.15354v1",
+      "categories": [
+        "q-bio.NC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.15061v1",
+      "title": "The Bonn EEG dataset was never designed for epilepsy diagnosis",
+      "abstract": "Artificial intelligence (AI) systems are often reported to diagnose epilepsy from EEG with near-perfect accuracy, mostly on one public dataset from Bonn University. In this dataset, healthy volunteers were recorded from the scalp and people with epilepsy intracranially, five per group. We asked whether accuracy on this dataset predicts diagnostic performance in new patients. Ten open-source models (four feature-based classifiers and six deep neural networks, including a seizure-pattern network and a transformer) were trained to separate healthy (sets A and B) from interictal (sets C and D) Bonn EEG, evaluated by customary 10-fold cross-validation, and tested on routine scalp EEG from ten participants (five with epilepsy, five controls) of an independent clinical cohort. The models were also trained on 20 other participants and tested on new segments from these participants (subject leakage, as on Bonn) and on the ten held-out participants. On Bonn, every model reached an area under the ROC curve (AUC) of 0.99-1.00, and nine reached 90.5-99.0% accuracy. On clinical EEG, accuracy was 36.0-43.5% and AUC was 0.30-0.38 for all models. Models trained on clinical EEG reached up to 97.0% accuracy when the test segments came from training participants, but 42.7-49.0% (AUC 0.38-0.49) for new participants. Neither model family, size nor epilepsy-specific design altered this pattern. Near-perfect accuracy on the Bonn dataset is reached by every type of model and does not predict diagnostic performance in new patients. It reflects the design of the dataset: diagnosis coincides with recording modality (intracranial versus scalp), each class contains five individuals who cannot be identified, and segments are single channels. The dataset should not be used to support claims of epilepsy diagnosis, seizure detection or seizure prediction. We propose six questions for appraising such claims.",
+      "authors": [
+        "Jeet Bandhu Lahiri",
+        "Puneet Aggarwal",
+        "Suman Kushwaha",
+        "Mridula Singh",
+        "Siddharth Panwar"
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.15061v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.15030v1",
+      "title": "SDI-3D Continuous Three-Dimensional Body--Brain Sleep Trajectories as Digital Biomarkers Derived from Single-Lead ECG",
+      "abstract": "Polysomnography (PSG) is the clinical standard for sleep assessment, but its acquisition burden limits longitudinal monitoring. Existing sleep depth index (SDI) and single-lead electrocardiography-based SDI (ECG-SDI) frameworks compress sleep into a one-dimensional index ordered by non-rapid eye movement (NREM) depth, leaving rapid eye movement (REM) sleep without a natural position: fixed placement may obscure its distinct autonomic dynamics, whereas exclusion discards relevant information. We developed SDI-3D, which retains the Body sleep-depth coordinate based on NREM ordering and adds a Brain sleep-depth coordinate learned through REM/non-REM discrimination; together with time, they form a three-dimensional overnight trajectory. CFS, MESA, and MrOS were used for development, SHHS for external validation, and the paired BZ-CPAP cohort for treatment-response assessment. In SHHS, the Body coordinate preserved NREM ordering (Spearman r = 0.7689), the Brain coordinate discriminated REM from non-REM sleep (area under the receiver operating characteristic curve, 0.8882), and 97.39% of participants required both coordinates to retain at least 80% of sleep-period variation. Compared with the conventional six-feature SDI representation, fused SDI-3D biomarkers improved 9 of 14 cohort-outcome comparisons, including six false-discovery-rate-significant gains. A fragmented trajectory phenotype was associated with poorer subjective sleep across cohorts and higher adjusted mortality risk in SHHS; paired analysis also detected CPAP-related biomarker changes. SDI-3D thus addresses the REM-positioning limitation of one-dimensional ECG-SDI and enables longitudinal sleep characterization from single-lead ECG, while remaining a supervised proxy rather than a direct measure of sleep physiology.",
+      "authors": [
+        "Qingshuo Zhao",
+        "Donglin Xie",
+        "Deyun Zhang",
+        "Songchi Zhou",
+        "Jingyu Wang",
+        "Xu Cheng",
+        "Shengyong Chen",
+        "Yuxi Zhou",
+        "Thomas Penzel",
+        "Shenda Hong"
+      ],
+      "published_date": "2026-12-09",
+      "indexed_date": "2026-12-09",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.15030v1",
+      "categories": [
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
     {
       "source": "arxiv",
       "source_id": "2612.14667v1",
@@ -56,132 +302,6 @@
       "url": "https://arxiv.org/abs/2612.14511v1",
       "categories": [
         "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.13076v1",
-      "title": "Impact of the shape parameter on the maximum likelihood estimator of the covariance matrix for the $t$- distributions",
-      "abstract": "This paper investigates the maximum likelihood estimation (MLE) of the covariance matrix for the matrix-variate centered $t$- distribution over $\\mathbb{R}^{p\\times n}$, an elliptical model with a shape parameter controlling the heaviness of its tails. The central contribution deals with the scenario where the shape parameter is unknown. Instead of performing joint estimation of the covariance matrix and the shape parameter, we propose a plug-in strategy. To justify this strategy, we study the behavior of the covariance MLE as a function of an arbitrary input shape parameter. The asymptotic estimation error incurred by using a misspecified shape parameter is explicitly characterized using the Fisher Information Metric distance, and an upper bound is derived. As a second contribution, we design three efficient methods to estimate the shape parameter, including two iterative algorithms, for which we provide theoretical guarantees of convergence and strong consistency. Numerical experiments on both simulated data and real electroencephalographic (EEG) recordings illustrate the theoretical findings and the benefits of accounting for the shape parameter in a brain-computer interface (BCI) classification task.",
-      "authors": [
-        "Imen Ayadi",
-        "Florent Bouchard",
-        "Fréderic Pascal"
-      ],
-      "published_date": "2026-12-08",
-      "indexed_date": "2026-12-08",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.13076v1",
-      "categories": [
-        "stat.ML",
-        "cs.LG",
-        "math.ST"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.12584v1",
-      "title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces",
-      "abstract": "When electrodes fail after a brain-computer interface (BCI) has been calibrated, the missing electroencephalography (EEG) channels are usually reconstructed so that the decoder can continue to operate, and the reconstruction method is typically chosen by signal error. Whether this choice preserves the decoder's predictions is unclear. We compared spherical-spline interpolation, three models trained for this study (two generative models and the self-attention model SAITS) and the pretrained ZUNA 1.1 model in nine BCI Competition IV Dataset 2a participants and 30 PhysioNet participants, at two channel-loss levels per dataset, with participant-specific Riemannian tangent-space classifiers held fixed. The ranking of methods depended on the criterion. SAITS achieved the lowest missing-channel mean absolute error (MAE) and spherical splines the lowest Frobenius covariance error, whereas all three study-trained models had lower log-Euclidean and affine-invariant Riemannian errors than splines in the BCI dataset. In participants excluded from model fitting and method selection, choosing the method by MAE rather than by prediction-change rate (the disagreement between predictions for reconstructed and fully observed signals) increased prediction changes by 7.9 and 7.0 percentage points with three and six missing BCI channels and by 7.4 points with eight missing PhysioNet channels, but decreased them by 6.9 points with 16. No criterion therefore transferred consistently to held-out participants. Reconstruction methods for covariance-based BCIs should be validated in held-out participants at the intended downstream endpoint, with prediction preservation reported separately from decoding accuracy.",
-      "authors": [
-        "Jiwoon Lee",
-        "Youngshin Kang",
-        "Junghwan Lee",
-        "Syed Bahauddin Alam",
-        "Cheolsoo Park"
-      ],
-      "published_date": "2026-12-08",
-      "indexed_date": "2026-12-08",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.12584v1",
-      "categories": [
-        "eess.SP",
-        "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.12572v1",
-      "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
-      "abstract": "Electroencephalography (EEG) foundation models have shown promising transferability across downstream decoding tasks, yet most studies focus on cross-subject generalization or static within-subject evaluation. In practice, EEG systems are often used repeatedly by the same individual, requiring sustained adaptation to temporally evolving subject-specific signals. In this work, we study multi-block within-subject EEG adaptation from a continual learning perspective. We show that preserving chronological structure is essential, as temporal disruption changes the causal evaluation structure and can overestimate practical adaptation performance. To this end, we introduce a rolling-origin benchmark for continual within-subject EEG adaptation, which preserves temporal structure and enables reproducible evaluation of fixed-label EEG decoding under within-subject temporal drift. We further propose Rolling-Origin Subject-specific Adaptation (ROSA), a continual adaptation framework for pretrained EEG encoders. ROSA combines context-specific low-rank adapters for plastic updates, a lightweight router for task-free context selection, and raw-EEG-free head consolidation for stability across blocks. Experiments on three datasets show that ROSA consistently outperforms representative CL baselines, achieving relative gains of at least 4.88%, 2.67%, and 1.68% on BCI2a, ISRUC, and HMC, respectively. These results highlight the potential of continual within-subject adaptation for long-term personalized EEG foundation models.",
-      "authors": [
-        "Baijia Yu",
-        "Kanglei Zhou",
-        "Dongyang Li",
-        "Liyuan Wang"
-      ],
-      "published_date": "2026-12-08",
-      "indexed_date": "2026-12-08",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.12572v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.12559v1",
-      "title": "Quantifying Neurophysiological Interpretations of Decoding Models for EEG-Based Brain-Computer Interfaces",
-      "abstract": "Attribution maps are widely used to verify whether deep-learning EEG decoders rely on expected brain regions, but this verification remains visual. Visual comparison cannot distinguish whether a decoder uses the intended physiological mechanism, an adjacent signal, or structure in the data and architecture. This study makes the verification quantitative and falsifiable. We propose the Neurophysiological Interpretability Framework for EEG-Decoders (NIFE), which quantifies whether an EEG decoder relies on a neurophysiological prior, a brain region with a frequency band or time window stated in advance. NIFE checks that recordings carry class information in that brain region, scores the decoder's attribution there against the raw input, an untrained network and a signal-matched reference, and tests whether the decoder's accuracy depends on the brain region. We evaluate NIFE on deep learning architectures (EEGNet, ATCNet, and EEG-Conformer) across three BCI paradigms: SSVEP, P300, and motor imagery (MI). The SSVEP prior held on every test. A P300 prior whose brain region is known to be misspecified failed both the attribution and dependence tests for every decoder. An MI prior misspecified in sign was flagged before training. On SSVEP, the decoder whose attribution was most concentrated on the expected brain region depended on that region least specifically. Neurophysiological grounding cannot be established from accuracy or attribution alone. Validating or comparing decoders requires attribution and dependence tests together, against references from the data and the architecture. NIFE quantifies physiological grounding, which can inform the transparency expected of EEG-based medical devices.",
-      "authors": [
-        "Param Rajpura",
-        "Yogesh Kumar Meena"
-      ],
-      "published_date": "2026-12-08",
-      "indexed_date": "2026-12-08",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.12559v1",
-      "categories": [
-        "cs.LG",
-        "cs.ET",
-        "cs.HC"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.12405v1",
-      "title": "Flash timing shapes decoder transfer across stimulus codes in c-VEP brain-computer interfaces",
-      "abstract": "Objective. Brain-computer interfaces based on code-modulated visual evoked potentials (c-VEPs) require calibration for new users and stimulus codes, limiting their flexibility. This study investigated which parts of a reconvolution decoder benefit from individual calibration and how flash timing affects temporal response transfer across codes. Approach. The decoder was evaluated in terms of a spatial filter, which forms a weighted sum of electroencephalography (EEG) channels, and a temporal response, which predicts the waveform evoked by a flash sequence. In three public datasets, each part was estimated from the target user or other users at matched training sizes. The effect of flash timing on decoding was tested in simulations and recorded EEG. Main results. Without target-user calibration, mean accuracy on 31.5 s Gold-code trials was 91.0% for new users and 92.4% for codes held out of training (chance 5%). On 2.2 s trials from new users, accuracy was 84.4% from m-sequence to burst codes and 72.2% in reverse (chance 25%). At the largest matched training sizes, individual spatial filters improved accuracy by 2.3 to 11.6 percentage points. Individual temporal responses improved accuracy by 2.3 to 11.3 percentage points within a code book but not detectably across the two code families. In the tested burst codes, every flash had the same duration, so onset and offset responses could not be estimated separately. This reproduced much of the transfer loss from burst to m-sequence codes in simulation, with partial support from recorded EEG. Significance. Training code timing can determine which response components a decoder learns for reuse with new codes. The planned code book and trial window can be assessed before EEG collection to determine whether onset and offset responses can be estimated separately.",
-      "authors": [
-        "Soroush Zare",
-        "Ye Sun"
-      ],
-      "published_date": "2026-12-08",
-      "indexed_date": "2026-12-08",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.12405v1",
-      "categories": [
-        "eess.SP"
       ],
       "keywords": [],
       "publication_types": [
