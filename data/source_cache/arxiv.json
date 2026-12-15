@@ -1,10 +1,188 @@
 {
   "source": "arxiv",
-  "fetched_at": "2026-12-14T03:55:17.726818+00:00",
+  "fetched_at": "2026-12-15T10:19:24.376978+00:00",
   "window": {
-    "start": "2026-12-12",
-    "end": "2026-12-14"
+    "start": "2026-12-13",
+    "end": "2026-12-15"
   },
-  "count": 0,
-  "papers": []
+  "count": 7,
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.22359v1",
+      "title": "Resting-State NMF Suppression for Unsupervised Eigenvector-based MI Onset Detection in EEG",
+      "abstract": "Asynchronous brain-controlled prostheses require continuous detection of motor-intention onset rather than retrospective trial-wise classification. Invariant-subspace principal angle (PA) tracking detects such EEG transitions but is masked by persistent resting-state activity. A subject-specific Non-Negative Matrix Factorization (NMF) basis learned from resting EEG estimates this background. Subtracting it from event-related epochs before PA analysis highlights subtle task-relevant patterns. Across nine subjects and 144 trials per subject, NMF rank produced a non-monotonic response, with K = 2 giving the strongest enhancement in both mu and beta bands. Mu-band PA signal-to-noise ratio (PA-SNR) reached 9.23 times baseline (19.3 dB), a 49% gain; beta-band PA-SNR increased by 63%. Temporal alignment between PA peaks and mu-band ERD improved from 53.0% to 64.9%. Mu-band local prominence and Hoyer sparsity increased by 151% and 39%, respectively, indicating sharper peak isolation and reduced background clutter. Gains held across all nine subjects (Wilcoxon p = 0.002), suggesting that background suppression improves transition saliency while retaining physiological grounding. The enhancement-optimal rank agreed with resting-state spectral dimensionality in 7 of 9 subjects (effective rank in mu; variance rule in beta), suggesting that rank may be estimated from resting data when labelled calibration is impractical. The label-free, lightweight and interpretable framework is a promising candidate for BCI and prosthetic onset detection, pending online validation. This NMF principle may also benefit other EEG applications where background suppression can accentuate task-relevant neural dynamics.",
+      "authors": [
+        "Aadhar Gupta",
+        "Jyoti Maheshwari",
+        "Tapan K. Gandhi"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.22359v1",
+      "categories": [
+        "cs.LG",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.22246v1",
+      "title": "Causal Prediction of Time to Sleep Onset from a Four-Channel Consumer EEG Headband",
+      "abstract": "Track 3 of the EEG/EMG Foundation Challenge 2026 is about predicting when a person falls asleep. A four-channel consumer EEG headband streams the recording in 5-s windows; after each one, using only the past, a prediction is due of the time left until the first N2 epoch. The score, a binned, weighted mean absolute error (W-bMAE), puts 53% of its weight on the last 40 s before onset. This entry pools 24 small causal networks (GRUs and causal transformers over hand-crafted features and learned window encoders) and reports the time that minimises the expected metric under the pooled posterior. It placed second on the sealed test set with 31.59 s, level with the winner; the organisers' audit confirmed both. Midway through the challenge the sealed recordings lost their opening minutes, so a seeded ablation runs on cross-validation streams cut the same way. Training on streams that start at random points is worth 13.9 s to one network, more than any architecture change; models trained on uncut streams fell to the score of a constant on cut ones. The decision rule is worth 20 s over the posterior median, and plain MAE regression scores worse than a constant. Several training changes that improved every network made the pool worse by making the networks alike. Perturbation tests show that the networks rely on the ear electrodes and read the balance between frequency bands.",
+      "authors": [
+        "Volodymyr Sokhatskyi"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.22246v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.22095v1",
+      "title": "Self-Supervised Hierarchical Representation Learning for Neurological Outcome Prediction from Single-Timepoint EEG After Cardiac Arrest",
+      "abstract": "Electroencephalography (EEG) is central to multimodal neuroprognostication after cardiac arrest, yet clinical deep learning deployment is constrained by heterogeneous montages, variable recording durations, missing clinical metadata, and the absence of continuous multi-day recordings. We present a three-level hierarchical self-supervised framework to predict poor neurological outcome from single-timepoint post-ROSC EEG recordings combined with routine clinical variables. At Level 1, a ConvNeXt-1D and Transformer window encoder is pretrained without outcome labels on 8 s EEG windows via dual masked patch reconstruction and patient-level supervised contrastive learning. At Level 2, a sequence Transformer with learnable attention pooling aggregates up to $N \\le 64$ chronological windows into a patient-level EEG embedding. At Level 3, bidirectional cross-attention fuses the EEG embedding with five clinical variables and explicit missingness indicators. In patient-stratified 5-fold cross-validation across $n=518$ quality-controlled patients from five hospitals in the I-CARE v2.1 cohort, the full multimodal model achieves a pooled out-of-fold ROC AUC of 0.7569 (95% CI [0.7132, 0.7995]), PR AUC of 0.8202, and Brier score of 0.1997. Paired patient-level bootstrap comparisons show that clinical-only logistic regression achieves a ROC AUC of 0.7419 ([0.6988, 0.7841]) and EEG-only modeling achieves 0.7402 ([0.6961, 0.7829]), with paired differences ($Δ\\text{AUC}=+0.0149$, $p=0.58$ vs. clinical-only; $Δ\\text{AUC}=+0.0166$, $p=0.36$ vs. EEG-only) spanning zero. Cross-fold analysis reveals substantial inter-fold variance (AUC 0.6629--0.8180) weakly correlated with site outcome mix ($r=0.110$). We highlight key methodological considerations for single-timepoint EEG prognostication, including leakage control, missingness-aware fusion, and paired statistical benchmarking.",
+      "authors": [
+        "Nabil Hezil",
+        "Ahmed Bouridane",
+        "Ahcene Bounceur",
+        "Rifat Hamoudi"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.22095v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.21495v1",
+      "title": "Training Health Agents for Proactive User Understanding",
+      "abstract": "Interactive AI agents that support human well-being must accurately and efficiently build an understanding of each user's health context, including their goals, needs, and concerns. While current agents excel at being perceived as empathetic, they often fail to proactively gather information to understand users' health contexts. This paper introduces ProPHA, a reinforcement learning method for training health agents to proactively understand users during multi-turn dialogue interactions, with rewards that balance information gathering about users with adherence to best practices for clinical communication. We ground our experiments in the domain of sleep health, with a health agent attempting to understand users' sleep concerns. Small open-source models trained with ProPHA can exhibit improvements in information gathering ability by up to 16.6 percentage points, while maintaining strong conversational abilities. We use ProPHA to contribute insights for training health agents to support human well-being.",
+      "authors": [
+        "Leena Mathur",
+        "Konstantina Christakopoulou",
+        "Taedong Yun",
+        "David Barrett",
+        "Isaac Galatzer-Levy",
+        "John Canny",
+        "Arthur Gretton",
+        "Maja J Mataric"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.21495v1",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.21455v1",
+      "title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
+      "abstract": "Wearable sleep staging offers a practical alternative to polysomnography (PSG), yet reliable sleep assessment remains challenging. Physiological foundation models (FMs) offer a promising solution, but their diverse pretraining objectives and signal modalities leave their transferability to wearable sleep staging unclear. In this study, we systematically evaluated FMs across four taxonomies (PSG, EEG, PPG, and time-series) to assess their ability to decode clinically defined sleep stages from wearable signals. Our results showed that PSG and time-series FMs consistently achieved macro-F1 scores exceeding 45\\%. Notably, PSG FMs demonstrated benefits beyond training from scratch, suggesting that large-scale pretraining captures sleep-relevant representations that are difficult to learn from limited wearable data alone, even without exact modality alignment. These findings highlight the potential of physiological FMs for advancing reliable and accessible wearable sleep assessment.",
+      "authors": [
+        "Kanami Fukuoka",
+        "Shuntaro Suzuki",
+        "Komei Sugiura"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.21455v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.21279v1",
+      "title": "Umzeit II: The REM Attention Reset",
+      "abstract": "It is postulated that phasic rapid eye movement (REM) sleep recalibrates the timing of a closed visual sensorimotor loop, and that this nightly recalibration restores the precision of attention and also produces dream content. The Reset circuit runs from the superior colliculus through pontine relays, including the nucleus reticularis tegmenti pontis, to cerebellar granule cells and Purkinje cells in oculomotor territories, and from the deep cerebellar nuclei back to the superior colliculus. Output of the loop, together with ponto-geniculo-occipital (PGO) activity, also drives a Dream circuit that passes through the thalamus to cortex and produces visual dreaming. During phasic REM, collicular and PGO activity is proposed to supply a coherent mossy-fiber reference signal while climbing-fiber teaching signals fall silent. Coherent drive without error-driven perturbation allows the granule-cell population to resynchronize, in the manner of coupled oscillators, without overwriting learned timing relationships. Synchronous Purkinje output then drives time-locked deep-nuclear spiking. The hypothesis answers a question left open by the predictive brain state framework: whether sleep restores accurate cerebellar timing. Sleep deprivation increases visual tracking variability, and timing variability and REM sleep follow inverse trajectories across the lifespan. Cortical alpha activity and cortical visual activation are treated as downstream readouts of the recalibrated loop rather than as its mechanism. The hypothesis is distinguished from memory-consolidation and defensive-activation theories of REM sleep, and testable questions are set out at the molecular, circuit, behavioral, developmental, comparative and clinical levels.",
+      "authors": [
+        "Jamshid Ghajar"
+      ],
+      "published_date": "2026-12-14",
+      "indexed_date": "2026-12-14",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.21279v1",
+      "categories": [
+        "q-bio.NC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.20929v1",
+      "title": "SenZea: Decoding wearable physiological signatures of health deterioration in the elderly",
+      "abstract": "Health deterioration in the elderly is often accompanied by subtle changes in physiological and behavioural patterns that vary across individuals. Here we present SenZea, an AI-driven wearable monitoring platform that identifies such changes relative to individual physiological baselines. Across two monitoring campaigns involving 31 nursing-home residents with a median age of 84 years, approximately 140,000 physiological measurements were collected. Analysis revealed coordinated changes in heart rate, wrist temperature and physical activity associated with reported health deterioration. By combining personalized physiological modelling with temporal evidence accumulation, SenZea distinguishes sustained deviations, achieving an F1 score of 0.836 for healthy-state classification across four evaluated participants and 0.673 for sick classifications, respectively. SenZea integrates this approach into an operational wearable monitoring platform, enabling personalized health surveillance based on everyday physiological observations rather than population-defined thresholds or disease-specific indicators.",
+      "authors": [
+        "Petar Šolić",
+        "Nevenka Dimitrova",
+        "Lira Nikolovska",
+        "Toni Perković",
+        "Anamarija Jurčev Savičević",
+        "Željka Karin"
+      ],
+      "published_date": "2026-12-13",
+      "indexed_date": "2026-12-13",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.20929v1",
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    }
+  ]
 }
