@@ -1,28 +1,52 @@
 {
   "source": "arxiv",
-  "fetched_at": "2026-12-23T01:34:12.019209+00:00",
+  "fetched_at": "2026-12-23T19:13:34.746942+00:00",
   "window": {
-    "start": "2026-12-21",
-    "end": "2026-12-23"
+    "start": "2026-12-22",
+    "end": "2026-12-24"
   },
-  "count": 6,
+  "count": 3,
   "papers": [
     {
       "source": "arxiv",
-      "source_id": "2612.35404v1",
-      "title": "When the Population Prior Is the Ceiling: On the Recoverability of Individual Affective Differences in EEG-fNIRS Continuous Emotion Regression under Small-Cohort Data",
-      "abstract": "We study continuous valence-arousal regression from synchronized EEG and fNIRS, under an evaluation protocol that pairs a fixed set of stimulus videos with new subjects. This shared-stimulus setting makes a population stimulus prior - the per-video, per-second average reaction of the training cohort - an admissible and, we find, near-optimal predictor. We adopt a simple decomposition of the per-second label into a stimulus-shared component, a subject-specific component, and within-subject noise, and validate it empirically: a variance decomposition attributes 71%/46% of valence/arousal label variance to the shared stimulus (inter-subject correlation 0.84/0.67), while the systematic individual part is only 7-9%. We then ask whether the neural signal can recover that individual part. Framed as a ladder of increasingly expressive hypotheses - per-second residual, per-subject offset, per-subject affine calibration, and a deep multimodal graph-temporal model - none recovers it under leave-one-subject-out (LOSO) evaluation, and for arousal neural prediction is anti-predictive; against an oracle upper bound the recovered fraction is essentially zero. A learning curve over cohort size (N = 8 to 23) shows the failure does not diminish as subjects are added. Under this protocol and cohort size we observe evidence consistent with an apparent information limit - the calibration does not appear in the cross-subject-generalizable features we extract - rather than a mere shortage of data or model capacity, and we discuss the implications for evaluation and model design.",
+      "source_id": "2612.37439v1",
+      "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+      "abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
       "authors": [
-        "Jiaxi Yuan",
-        "Mingyu Li",
-        "Wenjin Qin",
-        "Licong Liu"
+        "Antoine Honoré",
+        "Mohamed Rahmouni",
+        "Samuel Graepler",
+        "Ruggero G. Bettinardi",
+        "Ulysse Gimenez"
       ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
+      "published_date": "2026-12-22",
+      "indexed_date": "2026-12-22",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.35404v1",
+      "url": "https://arxiv.org/abs/2612.37439v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.37154v1",
+      "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
+      "abstract": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while dense covariance heads need 1-87 GB RAM. We resolve these for frozen embeddings and small budgets without backpropagation. First, under isotropic zero-mean NIW priors, full d-dim Bayesian LDA (kappa_0 tuning, Student-t scoring, incremental updates, Bartlett sampling) reduces losslessly via reduced QR to O(rd) memory (r<=n). Parity holds to <=1.08e-12 up to d=2,048; d=107,008 fits in 181.6 ms and 49.04 MB vs 87.36 GB dense. Capped-rank streaming (r_max=64) approximates this, cutting basis memory 6.7x (37.12->5.50 MB) while lowering ECE. Second, temporal averaging (patch_mean) lifts 40-shot MI on 34/34 subjects (+6.90-7.49 pp), beats flattened QR-LDA_cv and PCA, and outperforms untuned 10-epoch BaLoRA plus tuned LoRA/full fine-tuning with linear heads on BNCI2014-001 (n=9); a QR-LDA_cv head recovers +7.6-9.8 pp. Across 34 MI subjects, NimbusLDA beats CV+temp-scaled LogReg on NeuroRVQ (+1.90 pp, p=0.00030, 8.8x faster) and matches its calibration on CBraMod. Third, across 53 subjects and 6 FM backbones (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 checkpoints), 8-30 Hz TS/CSP still lead narrowband MI while FMs win Sleep-EDF. Posterior-level fusion beats both: triple scaled PoE (TS+NeuroRVQ+CBraMod) improves over TS on 4/4 corpora (0.7462->0.7727, +2.65 pp, p=0.00095). We add risk-controlled abstention (RCPS-UCB, not safety certification), OODGuard perturbation detection, and physical bad-channel removal (+4.71-6.25 pp).",
+      "authors": [
+        "Sergey Musienko"
+      ],
+      "published_date": "2026-12-22",
+      "indexed_date": "2026-12-22",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.37154v1",
       "categories": [
         "cs.LG",
         "cs.HC"
@@ -35,162 +59,25 @@
     },
     {
       "source": "arxiv",
-      "source_id": "2612.35103v1",
-      "title": "Robust Cross Subject EEG Decoding via Distributional Variance Modeling",
-      "abstract": "Latest progresses in brain computer interfaces (BCI) highlights the potential of deep learning for accurate interpretation of brain signals. The current challenges for further improvement of decoding performance involve: 1) substantial variability in signal patterns across different subjects which significantly impacts the model's performance on signals from unseen subjects; 2) unidentified sources of noise and corruptions pose challenge towards the robustness and generalization ability of the model; 3) the scale of brain signal datasets is usually limited owing to data gathering and labeling expenses, making it necessary to mitigate overfitting during the training process. Earlier studies employed data augmentation methods to address these challenges, which involves hand-crafted design of the augmentation operations based on human expertise, yielding sub-optimal performance. In this work, we perform parametric modeling of the variance lying in data distributions, and propose to lessen the sensitivity of the decoding model towards such data variance. To this end, we perform parametric modeling of the distributional neighborhood for the training data, and utilize the natural-gradient descent (NGD) for effective parametric estimation of the worst-case data distribution lying in the neighborhood of training data, given the advantages of NGD in tackling high-dimensional optimization problems. The EEG decoding model optimized with this parametrically evolved data distribution improves its robustness and generalization towards unseen noise and data corruptions under real world decoding scenarios. We performed extensive evaluation of the proposed approach on datasets covering both motor imagery and emotion recognition tasks, with different types of robustness settings. The model significantly outperforms competitive state-of-the-art comparison methods on these challenging decoding benchmarks.",
+      "source_id": "2612.36856v1",
+      "title": "Information-Condensed EEG Representations for Open-World Auditory Attention Decoding",
+      "abstract": "Auditory attention decoding (AAD) from electroencephalography (EEG) remains challenging in open-world scenarios. The inherently low signal-to-noise ratio (SNR) of EEG signals, together with unpredictable distribution shifts induced by variations in acoustic conditions and subjects, severely degrades decoding performance in cross-trial and cross-subject settings. To address this challenge, we propose BottleFlow, a robust AAD framework built upon information condensation, designed to learn generalizable EEG representations by refining representation and enabling distribution-adaptive transformations. First, BottleFlow introduces a spatiotemporal bottleneck to suppress noise and obtain compact task-relevant representations. Second, BottleFlow further incorporates a feature-driven dynamic routing mechanism, which adaptively selects transformation paths according to the latent distributional characteristics of the input features, thereby improving the model's robustness to unknown distribution shifts. Experiments on a self-collected dataset (N = 31) and the public KUL dataset (N = 16) showed that BottleFlow achieved the highest accuracy across both datasets and evaluation settings, with particularly notable gains in the more challenging cross-subject setting, outperforming the previous state-of-the-art method by up to 5.69%. It also maintained superior performance on higher-noise EEG, demonstrating robustness to signal noise and non-stationary distribution shifts. These results highlight the robustness and generalizability of BottleFlow for EEG-based AAD under non-stationary signal variability, benefiting the development of practical neuro-steered hearing systems.",
       "authors": [
-        "Tiehang Duan",
-        "Al Zadid Sultan Bin Habib",
-        "Donald A. Adjeroh",
-        "Cui Tao",
-        "Dongxiao Zhu"
+        "Xue Yuan",
+        "Haoran Duan",
+        "Haijie Shang",
+        "Haotian Liu",
+        "Ning Jiang",
+        "Jiayuan He"
       ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
+      "published_date": "2026-12-22",
+      "indexed_date": "2026-12-22",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.35103v1",
+      "url": "https://arxiv.org/abs/2612.36856v1",
       "categories": [
-        "eess.SP",
-        "cs.AI",
+        "cs.HC",
         "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.34411v1",
-      "title": "Universal Brain Model: scaling a single architecture across recording devices",
-      "abstract": "Human brain activity can be recorded with a variety of devices to resolve, down to the millisecond and the sub-millimeter scales, the unfolding of neural processes. This technical diversity has led clinical and cognitive neuroscience to a scattered set of practices, datasets and models. Here, we introduce Universal Brain Model, the first foundation model to unify five major modalities of human brain recording: electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). We trained a single architecture on more than 100,000 hours of recordings from over 35,000 individuals, using both self-supervised and supervised learning. We compare it with 60 foundation and task-specific models on NeuralBench, a benchmark we here extend to all five devices with 74 cognitive, physiological and clinical tasks. Universal Brain Model obtains the highest overall score on every device and is in the top-3 on 73% of task-device pairs. It outperforms highly specialized architectures on competitive tasks such as epileptic seizure detection or text decoding. Performance improves steadily with model size and pretraining compute on all five devices, demonstrating the scalability of this approach. We release the training code, the weights of Universal Brain Model and NeuralBench publicly to accelerate progress in cognitive and clinical neuroscience.",
-      "authors": [
-        "Hubert Banville",
-        "Stéphane d'Ascoli",
-        "Simon Dahan",
-        "Julien Gadonneix",
-        "Bruno Aristimunha",
-        "Yohann Benchetrit",
-        "Pierre Guetschel",
-        "Jérémy Rapin",
-        "Marlène Careil",
-        "Jarod Lévy",
-        "Saarang Panchavati",
-        "Antoine Ratouchniak",
-        "Linnea Evanson",
-        "Lucy Zhang",
-        "Elisa Cascardi",
-        "Katelyn Begany",
-        "Teon Brooks",
-        "Josephine Raugel",
-        "Sophia Houhamdi",
-        "Corentin Bel",
-        "Andrea Santos Revilla",
-        "Cédric Rommel",
-        "Bhargav Kowshik",
-        "Juan Cobos Álvarez",
-        "Cuong Trinh Manh",
-        "Quoc Duc Nguyen",
-        "Julie Bonnaire",
-        "Pierre Bourdillon",
-        "Christophe Pallier",
-        "Thomas Moreau",
-        "Arnaud Delorme",
-        "Jean-Rémi King"
-      ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.34411v1",
-      "categories": [
-        "cs.LG",
-        "q-bio.NC"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.34320v1",
-      "title": "A generalisable foundation model of human electrophysiology with a shared cortical representation",
-      "abstract": "Electroencephalography (EEG), magnetoencephalography (MEG) and intracranial electroencephalography (iEEG) provide different projections of the same underlying cortical activity. Limited data and scarce annotations constrain modelling within any single recording system, while aligning recordings across systems traditionally requires biophysical source models built from costly individual anatomy. These obstacles hinder generalisable representation learning across diverse subjects, devices and modalities. Here we introduce BrainOmni2, a self-supervised foundation model pretrained on over 35,000 hours of EEG, MEG and iEEG recordings from 33,611 participants. Without anatomy or forward models, BrainOmni2 learns a shared latent representation consistent with known cortical organisation, supporting generalisation and task knowledge transfer across subjects, devices and modalities. Across diverse decoding tasks, BrainOmni2 matches or outperforms existing specialist and foundation models, retaining its advantage with limited training data or sensor channels. BrainOmni2 could be integrated into existing electrophysiology workflows as a general-purpose foundation for neuroscientific, clinical and brain-computer interface applications.",
-      "authors": [
-        "Qinfan Xiao",
-        "Zheqi Yuan",
-        "Jimin Zhuang",
-        "Zhonghao Zhai",
-        "Chao Zhang",
-        "Wen Wu",
-        "Yifu Cao",
-        "Ming Ding",
-        "Xing Xie",
-        "Bowen Zhou",
-        "Yuanning Li",
-        "Andrew Thwaites",
-        "Chao Zhang"
-      ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.34320v1",
-      "categories": [
-        "q-bio.NC",
-        "eess.SP"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.34242v1",
-      "title": "From Which to When: Multiple Instance Learning for Temporal Localization in Time Series",
-      "abstract": "Multiple instance learning (MIL) enables time series classification from annotations that list the classes in a sequence without their temporal locations. We extend MIL for time series from sequence classification to temporal localization, which requires locating each class at the timesteps where it occurs. Knowing which classes occur does not determine when they occur, and we therefore identify two design principles for recovering the latter. Specifically, evidence should be selected sparsely and separately for each class, and instances outside the selected evidence should receive supervision constrained by the bag label. We propose StepMIL, which combines class-wise sparse temporal pooling with Local Soft-Target Propagation (LSTP). The pooling bases each class prediction on a few timesteps selected for that class. LSTP propagates bag-constrained soft targets between neighboring timesteps, weighted by source reliability and edge affinity, and is used only during training. We evaluate StepMIL on six datasets from human activity recognition, sleep staging and electrocardiography, with bags of up to 90,000 instances, against five MIL methods for bag classification. StepMIL improves temporal localization and sequence classification together, attaining the highest instance macro-F1 and Cohen's $κ$ on every dataset and the highest bag mAP on five of the six datasets. Code is available at https://github.com/ssdkswogns/StepMIL",
-      "authors": [
-        "Jaehoon Ahn",
-        "Giyong Moon",
-        "Soonmin Hwang"
-      ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.34242v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.33768v1",
-      "title": "Session Identity Dominates Retrieval Neighbourhoods in Retrieval-Augmented Personalisation for Cross-Session EEG Workload Detection",
-      "abstract": "Passive brain-computer interfaces that monitor mental workload often lose accuracy when a classifier calibrated in one session is reused days later. Retrieval-augmented personalisation keeps the model frozen and uses labels from a user's most similar past electroencephalographic epochs to adjust each prediction. This requires retrieved neighbours to share the query's workload level and stored labels to be reliable. We evaluated this approach on the single-session STEW dataset (47 participants) and the three-session COG-BCI dataset (27 unique participants, each recorded in three sessions one week apart), using three representations, namely frozen LaBraM and REVE foundation-model embeddings and log band power. Within a session, stores with true labels improved accuracy by 7-22 percentage points, whereas self-labelled stores gained at most about two points. Across sessions, a registered test on seven previously unseen participants was inconclusive. In the full sample of 27 participants, 20 of whom informed development, a true-labelled store from earlier sessions changed three-level N-back task-demand classification accuracy by -0.4 to +2.4 percentage points. In this partly confirmatory sample, the one-sided upper bounds were below the post hoc five-point margin, narrowly for band power. Earlier-session neighbours matched the query's task-demand level only slightly above chance (0.35-0.39 versus 0.33). When the query's own session was also in the store, it supplied 19% of entries but 33-84% of retrieved neighbours. Session alignment reduced this bias, but positive oracle-retrieval gains after alignment appeared only for spectral and covariance features. For the representations examined, cross-session retrieval requires a similarity space in which workload, rather than recording session, determines neighbourhood structure.",
-      "authors": [
-        "Chandan Das",
-        "Johnny Kwok-Wai Wong",
-        "Sai Ho Ling"
-      ],
-      "published_date": "2026-12-21",
-      "indexed_date": "2026-12-21",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.33768v1",
-      "categories": [
-        "eess.SP"
       ],
       "keywords": [],
       "publication_types": [
