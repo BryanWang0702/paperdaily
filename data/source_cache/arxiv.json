@@ -1,32 +1,38 @@
 {
   "source": "arxiv",
-  "fetched_at": "2026-12-24T01:40:20.139364+00:00",
+  "fetched_at": "2026-12-24T19:05:26.936034+00:00",
   "window": {
-    "start": "2026-12-22",
-    "end": "2026-12-24"
+    "start": "2026-12-23",
+    "end": "2026-12-25"
   },
-  "count": 3,
+  "count": 7,
   "papers": [
     {
       "source": "arxiv",
-      "source_id": "2612.37439v1",
-      "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
-      "abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
+      "source_id": "2612.39699v1",
+      "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
+      "abstract": "Intracranial EEG (iEEG) provides high-resolution measurements of human brain activity, but building models that transfer across subjects and tasks is complicated by irregular electrode placement and by downstream tasks that rely on within-channel temporal dynamics and cross-channel population activity to different degrees. Existing iEEG foundation models typically preserve channel-level structure during pretraining while leaving cross-channel aggregation to downstream adaptation, where labeled data are limited. We introduce a factorized spatiotemporal masked autoencoder for iEEG foundation modeling that preserves channel-level tokens while learning two complementary summary representations: temporal summary tokens that aggregate information within each channel and spatial summary tokens that aggregate information across channels. During pretraining, an information bottleneck enforces reconstruction through these summary tokens, explicitly encouraging them to capture temporal and population-level structure. For downstream decoding, we use the learned summary representations across a range of iEEG tasks. Our results show that explicitly training the summary representations during pretraining improves downstream transfer across tasks with different spatial requirements. Also, we show that these representations capture task-relevant information and selectively aggregate signals from channels and time patches that contribute to downstream decoding. Finally, across diverse iEEG datasets spanning a wide range of decoding tasks, our model outperforms prior iEEG foundation models.",
       "authors": [
-        "Antoine Honoré",
-        "Mohamed Rahmouni",
-        "Samuel Graepler",
-        "Ruggero G. Bettinardi",
-        "Ulysse Gimenez"
+        "Mohammad Hosseini",
+        "Enes Burak Bilgin",
+        "Eray Erturk",
+        "Alireza Habibzadeh",
+        "Alper Ozdemir",
+        "Saba Hashemi",
+        "Parastoo Azizeddin",
+        "Didem Zeynep Unal",
+        "Lucine L. Oganesian",
+        "Maryam M. Shanechi"
       ],
-      "published_date": "2026-12-22",
-      "indexed_date": "2026-12-22",
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.37439v1",
+      "url": "https://arxiv.org/abs/2612.39699v1",
       "categories": [
         "cs.LG",
-        "cs.AI"
+        "cs.AI",
+        "q-bio.NC"
       ],
       "keywords": [],
       "publication_types": [
@@ -36,48 +42,152 @@
     },
     {
       "source": "arxiv",
-      "source_id": "2612.37154v1",
-      "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
-      "abstract": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while dense covariance heads need 1-87 GB RAM. We resolve these for frozen embeddings and small budgets without backpropagation. First, under isotropic zero-mean NIW priors, full d-dim Bayesian LDA (kappa_0 tuning, Student-t scoring, incremental updates, Bartlett sampling) reduces losslessly via reduced QR to O(rd) memory (r<=n). Parity holds to <=1.08e-12 up to d=2,048; d=107,008 fits in 181.6 ms and 49.04 MB vs 87.36 GB dense. Capped-rank streaming (r_max=64) approximates this, cutting basis memory 6.7x (37.12->5.50 MB) while lowering ECE. Second, temporal averaging (patch_mean) lifts 40-shot MI on 34/34 subjects (+6.90-7.49 pp), beats flattened QR-LDA_cv and PCA, and outperforms untuned 10-epoch BaLoRA plus tuned LoRA/full fine-tuning with linear heads on BNCI2014-001 (n=9); a QR-LDA_cv head recovers +7.6-9.8 pp. Across 34 MI subjects, NimbusLDA beats CV+temp-scaled LogReg on NeuroRVQ (+1.90 pp, p=0.00030, 8.8x faster) and matches its calibration on CBraMod. Third, across 53 subjects and 6 FM backbones (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 checkpoints), 8-30 Hz TS/CSP still lead narrowband MI while FMs win Sleep-EDF. Posterior-level fusion beats both: triple scaled PoE (TS+NeuroRVQ+CBraMod) improves over TS on 4/4 corpora (0.7462->0.7727, +2.65 pp, p=0.00095). We add risk-controlled abstention (RCPS-UCB, not safety certification), OODGuard perturbation detection, and physical bad-channel removal (+4.71-6.25 pp).",
+      "source_id": "2612.39071v1",
+      "title": "When Combining Sources Improves Estimation but Hurts Retrieval",
+      "abstract": "Combining a few relevant examples with an independent source can improve our estimate of what to look for yet leave us with fewer relevant results. We study few-shot retrieval in a high-dimensional Gaussian model. In the large-pool limit, we show when competition from irrelevant records creates two thresholds in the fraction returned. Below the first, the examples alone maximize precision, while the weight best for estimation helps only above the second. In between, that weight hurts retrieval, yet a smaller one beats both inputs. The precision-optimal source weight never decreases as the list grows. We observe estimation gains carrying over to image retrieval and trace precision losses to competition in text and EEG retrieval. In EEG-based image retrieval, adding a detector trained on two categories to 16 examples from one improves estimation. All 28 held-out participants show the predicted reversal relative to the examples alone. Mean precision falls 6.8 percentage points in the top five and rises 5.0 in the top fifty. Removing the competing category turns the loss into a gain. Removing as many background images does not.",
       "authors": [
-        "Sergey Musienko"
+        "Anuar Aimoldin",
+        "Ayana Mussabayeva",
+        "Yankai Chen",
+        "Nurdaulet Akhanov",
+        "Xue Liu"
       ],
-      "published_date": "2026-12-22",
-      "indexed_date": "2026-12-22",
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.37154v1",
+      "url": "https://arxiv.org/abs/2612.39071v1",
+      "categories": [
+        "cs.LG",
+        "cs.IR",
+        "stat.ML"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.38601v1",
+      "title": "What Does Comparing Supervision Targets Identify? Separating Supervised Vectors from Candidate Weighting",
+      "abstract": "In symmetric contrastive training, target vectors specify what to match and influence the weight of each candidate in the update. Can a target that performs poorly under ordinary training still help if we change only how those weights are computed? We trained separate electroencephalography (EEG) models for 20 participants. For each participant, we combined scores across three seeds and ranked 166 concepts using model-specific neural templates. These concepts had been used in model development. Rescaling the coordinates of a reference target worsened the mean rank of the correct concept by 1.09 positions. Keeping the rescaled vectors but computing the weights from the reference instead improved mean rank by 0.40 positions relative to the same baseline. Matching the lengths of the AdamW updates alone did not recover this gain. The reversal occurred for a constructed target. For two targets derived from unblurred or cropped images, the evidence did not establish a loss under ordinary training. This counterexample shows why attributing a target's disadvantage to its vectors requires testing the weighting rule as well.",
+      "authors": [
+        "Qunjie Huang",
+        "Weina Zhu"
+      ],
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.38601v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.38591v1",
+      "title": "Repair Inference after Representation-Alignment Failure",
+      "abstract": "When an alignment map reduces retrieval accuracy, which component should we replace, and can rescaling its output restore the original accuracy? We compare radius and direction swaps between ridge and Procrustes maps for electroencephalography (EEG) to image retrieval. On THINGS-EEG2, direction explains more of the change in the accuracy gap between maps across participants included in versus excluded from encoder training. Replacing the radius helps both groups, so its gains largely cancel in this contrast. For excluded participants, radius replacement recovers 3.46 percentage points more than direction replacement in the initial TSconv experiment and 3.04 points on average across three additional training seeds. The ordering does not recur in a second cohort. We then compute exact accuracy bounds using evaluation labels to choose positive scales for fixed, centered outputs before restoring the mean. For a second EEG encoder, a shared scale per map and panel falls 0.76 points short of the centered reference, even at its optimum. A separate scale for each query can exceed the reference by 7.96 points. On OfficeHome, even this querywise optimum remains 9.43 points below the unmodified image-text reference. The bounds distinguish cases where scale selection alone cannot suffice from those where a label-free selection rule remains an open question.",
+      "authors": [
+        "Qunjie Huang",
+        "Weina Zhu"
+      ],
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.38591v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.38557v1",
+      "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+      "abstract": "Electroencephalography (EEG) is central to diagnosing epilepsy and other neurological diseases, yet laborious to read and only moderately reproducible between experts. Foundation models could ease this burden by learning one representation reusable across many clinical tasks. Existing models, however, are limited in pretraining scale, rely on EEG-specific architectures and are often evaluated on data seen in pretraining. We pretrained a generic hierarchical vision transformer (EPI-250K), without EEG-specific tokenizers, by joint-embedding prediction on about 250,000 hours of clinical EEG from 8,352 patients at one epilepsy center, to our knowledge the largest single-site EEG pretraining corpus. Montages were reduced to six regional averages, each encoded separately and located by scalp coordinates. EPI-300K added 50,000 hours of generated paroxysmal EEG. Both models were evaluated frozen against five open foundation models on 21 public tasks unseen in pretraining. Both models exceeded the strongest comparator REVE in mean balanced accuracy (0.531 and 0.533 vs 0.528), and together had the highest AUROC on 5/9 clinical tasks, most clearly for Parkinson disease (0.802 vs 0.772). EPI-250K retained 93% of full-montage accuracy with one electrode (REVE 90%), and both models encoded less patient identity (0.59 and 0.62 vs 0.92). Generated data improved seizure discrimination (AUROC +0.053, P=0.001) as much as oversampling the real events from which they were generated. A generic transformer pretrained at single-site scale is competitive with specialized multi-site EEG models and generalizes across institutions. Raising the share of rare paroxysmal events in pretraining strengthens their encoding. The representation is a plausible basis for epilepsy diagnosis, seizure annotation and prognosis in neurodegenerative disease. We release the weights, evaluation framework and preprocessing tools.",
+      "authors": [
+        "Maximilian Kalcher",
+        "Mario Tachikawa",
+        "Murezi Capaul",
+        "Kristina Koenig",
+        "Debora Ledergerber",
+        "Mehmet Fatih Yanik",
+        "Lukas Imbach",
+        "Tena Dubcek"
+      ],
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.38557v1",
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.38317v1",
+      "title": "Analytical Spectral Mapping for the EEG Forward Problem in Geometrically Perturbed Multilayer Spherical Head Models",
+      "abstract": "Understanding how neural electrical activity gives rise to scalp potentials in anatomically realistic head models is fundamental to the interpretation of electroencephalography (EEG). Although analytical studies of EEG forward propagation have provided valuable insights into this process, they often rely on idealized spherical head models that do not capture the geometric complexity of human head tissues. To investigate how deviations from spherical geometry affect EEG forward propagation, we develop an analytical framework for multilayer spherical head models with geometrically perturbed tissue interfaces. Each tissue layer is assumed to have a homogeneous and isotropic conductivity, while its interfaces are allowed to undergo independent geometric perturbations. By expanding the neural current distribution and scalp potential distribution in their respective basis functions, we represent the linear relationship between their spectral coefficients by a matrix, which we term the spectral mapping matrix. Using first-order perturbation theory, we derive explicit analytical expressions for the entries of this matrix in terms of the layer radii, tissue conductivities, and geometric perturbations of the interfaces. These expressions provide a direct means of analyzing how variations in tissue geometry and conductivity influence the spatial distribution of scalp potentials generated by neural current sources.",
+      "authors": [
+        "Zhihao Liu",
+        "Xiran Guo",
+        "Guanghua Liu"
+      ],
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.38317v1",
+      "categories": [
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.38277v1",
+      "title": "LCRNet: Localized Covariance Representation Learning for EEG Decoding",
+      "abstract": "Electroencephalography (EEG) decoding remains challenging due to temporal variability and heterogeneous spatial dependencies. Covariance-based methods model EEG signals as symmetric positive definite(SPD) matrices, enabling the exploitation of second-order statistical information. However, existing SPD-based methods often fail to fully exploit localized covariance information, limiting the modeling of fine-grained temporal variations and complex intra-class distributions. To address this issue, we propose LCRNet, a localized covariance representation learning framework for EEG decoding. LCRNet partitions temporal features into overlapping segments and constructs localized SPD representations using trace-normalized learnable shrinkage covariance estimation. The local representations are then mapped into the Log-Euclidean space, where class-wise prototype learning and reliability-aware aggregation jointly perform geometry-aware classification. Experiments on two public motor imagery (MI) datasets show that LCRNet consistently outperforms representative state-of-the-art methods. The same framework also achieves competitive performance on a steady-state visual evoked potential (SSVEP) dataset, demonstrating its applicability across different EEG decoding paradigms.",
+      "authors": [
+        "Dan Yuan",
+        "Haozhe Zhu",
+        "Yinjie Xie",
+        "Yue Wen",
+        "Shin'ichi Konomi"
+      ],
+      "published_date": "2026-12-23",
+      "indexed_date": "2026-12-23",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.38277v1",
       "categories": [
         "cs.LG",
         "cs.HC"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.36856v1",
-      "title": "Information-Condensed EEG Representations for Open-World Auditory Attention Decoding",
-      "abstract": "Auditory attention decoding (AAD) from electroencephalography (EEG) remains challenging in open-world scenarios. The inherently low signal-to-noise ratio (SNR) of EEG signals, together with unpredictable distribution shifts induced by variations in acoustic conditions and subjects, severely degrades decoding performance in cross-trial and cross-subject settings. To address this challenge, we propose BottleFlow, a robust AAD framework built upon information condensation, designed to learn generalizable EEG representations by refining representation and enabling distribution-adaptive transformations. First, BottleFlow introduces a spatiotemporal bottleneck to suppress noise and obtain compact task-relevant representations. Second, BottleFlow further incorporates a feature-driven dynamic routing mechanism, which adaptively selects transformation paths according to the latent distributional characteristics of the input features, thereby improving the model's robustness to unknown distribution shifts. Experiments on a self-collected dataset (N = 31) and the public KUL dataset (N = 16) showed that BottleFlow achieved the highest accuracy across both datasets and evaluation settings, with particularly notable gains in the more challenging cross-subject setting, outperforming the previous state-of-the-art method by up to 5.69%. It also maintained superior performance on higher-noise EEG, demonstrating robustness to signal noise and non-stationary distribution shifts. These results highlight the robustness and generalizability of BottleFlow for EEG-based AAD under non-stationary signal variability, benefiting the development of practical neuro-steered hearing systems.",
-      "authors": [
-        "Xue Yuan",
-        "Haoran Duan",
-        "Haijie Shang",
-        "Haotian Liu",
-        "Ning Jiang",
-        "Jiayuan He"
-      ],
-      "published_date": "2026-12-22",
-      "indexed_date": "2026-12-22",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.36856v1",
-      "categories": [
-        "cs.HC",
-        "cs.LG"
       ],
       "keywords": [],
       "publication_types": [
