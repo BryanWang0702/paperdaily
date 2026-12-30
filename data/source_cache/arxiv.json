@@ -1,25 +1,142 @@
 {
   "source": "arxiv",
-  "fetched_at": "2026-12-30T02:08:10.331166+00:00",
+  "fetched_at": "2026-12-30T19:49:36.098713+00:00",
   "window": {
-    "start": "2026-12-28",
-    "end": "2026-12-30"
+    "start": "2026-12-29",
+    "end": "2026-12-31"
   },
-  "count": 3,
+  "count": 6,
   "papers": [
     {
       "source": "arxiv",
-      "source_id": "2612.45562v1",
-      "title": "CoopFFT: Bounded-Work Scheduling for FFT-Based Spectral Analysis in Real-Time Audio",
-      "abstract": "Real-time spectral analysis requires balancing computational efficiency, processing latency, and the distribution of computational work over time. Conventional implementations of the fast Fourier transform (FFT) concentrate computation at frame boundaries, potentially producing substantial processing bursts despite low average computational cost. We present CoopFFT, a cooperative scheduling approach to spectral analysis that distributes computation across successive input samples. The method combines a resumable radix-2 FFT with incremental windowing, spectrum reconstruction, and smoothing. We derive an integer scheduling rule that bounds the deviation from proportional work allocation to less than one computational credit over any contiguous block of samples. We evaluate the approach against conventional and hybrid FFT implementations in two real-time audio spectrum visualizers. Our results demonstrate that cooperative scheduling can substantially reduce processing bursts at the expense of additional computational overhead and publication latency. We examine this trade-off and identify the conditions under which cooperative scheduling offers a practical advantage over conventional batch processing.",
+      "source_id": "2612.46860v1",
+      "title": "How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models",
+      "abstract": "Overnight polysomnography (PSG) captures physiological dynamics from micro-events of seconds to sleep architecture spanning hours, yet how much temporal context deep-learning predictions require, and how this varies across different tasks, remains unclear, with consequences for performance and computational cost. We study this systematically across seven clinical and demographic tasks in ~16,000 subjects from four National Sleep Research Resource cohorts, using a pretrained SleepFM encoder with three sequence heads (bidirectional LSTM, Transformer, mean pooling) at six context lengths (30 s to 240 min). Our results distinguish context-sensitive tasks, which demand longer temporal context, from those whose performance can be recovered using short contexts and inference-time aggregation, without extended modeling. Performance follows power-law scaling, letting expensive long-context accuracy be predicted from inexpensive short-context models with high fidelity, and clarifying when longer context justifies its cost.",
       "authors": [
-        "Christian Kauten"
+        "Boshra Khajehpiri",
+        "Fiona C. Baker",
+        "Massimiliano de Zambotti",
+        "Eric Granger",
+        "Mohamad Forouzanfar"
       ],
-      "published_date": "2026-12-28",
-      "indexed_date": "2026-12-28",
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.45562v1",
+      "url": "https://arxiv.org/abs/2612.46860v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46528v1",
+      "title": "Bootstrap-driven graph learning for multivariate self-similarity analysis",
+      "abstract": "In many contemporary applications, large numbers of sensors produce collections of scale-free time series that together encode the dynamical properties of a shared latent system. Multivariate selfsimilarity analysis offers a coherent framework for studying such systems by producing a set of selfsimilarity parameter estimates whose number matches that of the observed time series. This work aims to quantify the multivariate structure carried by the collection of self-similarity parameters. Rather than interpreting these estimates individually, we aim to characterise how they relate to one another within the multivariate system. To this end, we learn a weighted graph driven by the behaviour of the estimator, encoding similarities between the resulting self-similarity parameters. The weights are derived from pairwise equality-test p-values obtained through a multivariate time-scale blockbootstrap procedure combined with an eigen-wavelet estimator. The resulting graph captures the multivariate organisation of scaling behaviour. Numerical experiments demonstrate its advantages over conventional similarity measures for cluster recovery and its potential to improve parameter estimation through graph-based pooling. An application to multichannel EEG further illustrates the complementary discriminative information carried by the learned graph.",
+      "authors": [
+        "Charles-Gérard Lucas",
+        "Patrice Abry",
+        "Herwig Wendt",
+        "Gustavo Didier"
+      ],
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.46528v1",
+      "categories": [
+        "stat.ML",
+        "eess.SP"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46309v1",
+      "title": "Task-Oriented Cross-Layer Adaptive Residual Enhancement for EEG Foundation Models",
+      "abstract": "Downstream adaptation of electroencephalography (EEG) foundation models typically relies on final-layer representations, whereas directly fusing hierarchical features may introduce redundant or task-irrelevant information. To address this limitation, this study proposes cross-layer adaptive residual enhancement (CLARE), which extracts candidate complementary information through cross-layer prediction and selectively integrates the predictive residuals through dynamic gating. Its task-oriented extension, TO-CLARE, adds auxiliary classification supervision to construct layer-specific task spaces, aligning residual extraction with the downstream classification objective. Both are evaluated on four EEG foundation models and three EEG decoding tasks under within-subject and cross-subject protocols. With EEG-JEPA frozen as the encoder, TO-CLARE achieves mean balanced accuracy (BA) of 57.33% and macro-averaged F1 score (Macro-F1) of 56.47% across the three datasets and two protocols, improving BA over Final-layer only, Concatenation, Sum, and Attention-based fusion by 3.73, 5.21, 1.70, and 5.09 percentage points, respectively, and exceeding CLARE by 1.79 and 1.61 percentage points in BA and Macro-F1. This comes at the cost of 446,773 additional parameters, about 9.1% of the frozen encoder. Ablations show that predictive residuals outperform full auxiliary-layer features in most settings and that additional auxiliary layers help within-subject performance. On the other three foundation models (CBraMod, LaBraM-Base, and REVE-Base), TO-CLARE improves over the final-layer baseline in 17 of 18 dataset-protocol settings, whereas simple concatenation remains stronger on FACED with CBraMod. These findings indicate that task-oriented cross-layer predictive residual learning is a promising way to improve the downstream use of hierarchical representations in EEG foundation models.",
+      "authors": [
+        "Chenchao Yu",
+        "Yanbo Meng",
+        "Zhouyang Xu",
+        "Yulong Liu",
+        "Yonghao Song",
+        "Ge Rong",
+        "Xuan Wen",
+        "Haojie Xiao",
+        "Sirui Han",
+        "Yike Guo",
+        "Xiaorong Gao"
+      ],
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.46309v1",
+      "categories": [
+        "cs.LG",
+        "cs.HC"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46307v1",
+      "title": "ST-BiT: Spatio-Temporal Bipartite Transformer Network for Interaction-Preserving EEG-Based Dementia Subtyping",
+      "abstract": "EEG-based dementia classification often degrades under clinically realistic subject-wise evaluation due to non-stationarity and large inter-subject variability. A key modeling limitation is relation compression: many EEG-GNN pipelines encode functional connectivity as scalar edge weights and blur interaction structure during message passing, while models may also exploit subject-specific cues. We propose ST-BiT, a Spatio-Temporal Bipartite Transformer that represents electrodes as node tokens and functional interactions as explicit, learnable edge tokens. Edge tokens preserve pairwise coupling patterns and are updated only from their endpoint electrodes via incidence-masked cross-attention, while electrode tokens aggregate information only from incident edges. Window-wise sparse graphs are constructed from time-sample correlations of band-limited signals to sparsify and initialize edge tokens. ST-BiT combines this interaction-preserving backbone with temporal self-attention, lightweight band attention, and domain-adversarial alignment to reduce subject bias. On OpenNeuro ds006036 (eyes-open with photic stimulation), using leakage-free subject-wise stratified 5-fold cross-validation with nested model selection, ST-BiT achieves 93.0% accuracy for CN vs. (AD+FTD) and 76.1% for CN/AD/FTD, outperforming classical ML and GNN baselines under identical folds. To assess robustness across recording states and align with prior work on this cohort, we also evaluate on the ds004504 (eyes-closed) dataset.",
+      "authors": [
+        "Siddhant Ujjain",
+        "Vaibhav Kagathara",
+        "Pooja Singh",
+        "Tapan Gandhi",
+        "Sandeep Kumar"
+      ],
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.46307v1",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {}
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46200v1",
+      "title": "Preserving Clinical Features: A Critical Review of Biomedical Signal Denoising",
+      "abstract": "Denoising is a routine preprocessing step for electrocardiogram (ECG) and electroencephalogram (EEG) signals, but higher SNR does not guarantee a diagnostic signal: diagnostic features and noise overlap in time and frequency, and denoising can distort ST segments, QRS morphology, and epileptiform spikes. This critical review examines classical filtering, source separation, wavelet, deep learning, and hybrid denoising methods through their clinical consequences. We organize the evidence around eight trade-offs (T1-T8) and four clinical scenarios (S1-S4): ambulatory ECG, ICU EEG monitoring, sleep studies, and offline diagnostic analysis. A method is credited with feature preservation only where studies report feature-level evidence, and an evidence-graded decision matrix links methods to scenarios. No single method wins across scenarios. Hybrid wavelet-deep learning frameworks are the most actively explored direction, but their advantage has rarely been tested under matched conditions, and real-time deployment, standardized benchmarking, and task-level evaluation remain unresolved. We distill seven critical insights (I1-I7) and pose seven open research questions (D1-D7) to guide researchers, clinicians, and engineers working on biomedical signal processing and wearable monitoring.",
+      "authors": [
+        "Khalid Ibrahim",
+        "Aysha Almeree",
+        "Abdalla Elganbihy",
+        "Mohammed Alkrunz",
+        "Rizwan Qureshi"
+      ],
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.46200v1",
       "categories": [
         "eess.SP"
       ],
@@ -31,42 +148,22 @@
     },
     {
       "source": "arxiv",
-      "source_id": "2612.45322v1",
-      "title": "CoDiet: What went wrong? A methodological retrospective",
-      "abstract": "CoDiet undertook to develop causal models from its initial study and use them to guide personalised nutrition. A search through 28 December 2026 found no paper identifying the effect of a specified dietary change on a biological or disease endpoint from the observational pilot. The project's own reports explain the failure. The investigators fitted graphical models to 16 sleep, activity and food-recall variables in 30 five-day records from fewer than 30 people. They interpreted an arrow from sleep efficiency to sleep duration as causal, although duration enters the definition of efficiency. The team developing recommendations deferred reinforcement learning and used an external cohort for prediction. I reconstruct these decisions and ask which ones a competent research design would have ruled out in advance. Dense graph experiments, elementary rank arguments and observationally equivalent response models show why exact optimisation could not settle the scientific question. I develop a narrower programme of dietary contrasts, calibrated exposure histories, Bayesian model averaging and targeted experimentation. Horizon Europe should require a worked identification argument for each major causal claim and record explicitly when a project changes its scientific objective.",
+      "source_id": "2612.46144v1",
+      "title": "One-Step Latent-free EEG Generation with Mean-Field Flow",
+      "abstract": "EEG datasets remain limited in size and diversity, leaving substantial waveform variation across subjects, sessions, and recording conditions underrepresented in training. Generative modeling offers a way to address this limitation, but the standard approaches for image or language generation may not transfer directly to EEG. Latent compression may discard amplitude structure, phase relationships, and transient events. Standard self-attention provides no explicit prior for shared cortical sources underlying cross-electrode correlations. Multi-step samplers require repeated inference, increasing the generation cost. In this work, we propose Mean-Field Flow (MFF), a one-step, latent-free method for raw EEG generation. MFF operates directly on raw EEG and uses mean-field token coupling to model channel and temporal interactions through separate shared low-dimensional fields. We train MFF with an average-velocity objective via $\\ell_1$ regression, reducing sampling to a single forward pass. Across 14 public EEG benchmark datasets, MFF achieves the lowest average TS-FID, reducing it by 27.8% relative to the strongest baseline. It also improves downstream brain-computer interface (BCI) classification accuracy by 2.80 percentage points on average, and its generated samples more closely match real EEG in Hjorth parameters, skewness, and scalp topographies. We hope that this study will motivate broader exploration of generative modeling for electrophysiological signals. Code is available at https://github.com/Y-Research-SBU/Mean-Field-Flow .",
       "authors": [
-        "Vyacheslav Kungurtsev"
+        "Yifan Wang",
+        "Yijia Ma",
+        "Yiwei Xu",
+        "Zhice Tang",
+        "Wen Li",
+        "Chenyu You"
       ],
-      "published_date": "2026-12-28",
-      "indexed_date": "2026-12-28",
+      "published_date": "2026-12-29",
+      "indexed_date": "2026-12-29",
       "journal": "arXiv",
       "doi": "",
-      "url": "https://arxiv.org/abs/2612.45322v1",
-      "categories": [
-        "stat.ML",
-        "cs.LG"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {}
-    },
-    {
-      "source": "arxiv",
-      "source_id": "2612.45194v1",
-      "title": "Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG",
-      "abstract": "Generative forecasters for rare events are often given extra structure, such as a topological description of the event, on the assumption that structure helps where data are scarce. We describe Tailrace, a probabilistic forecaster that omits this structure. It draws the severity of the coming extreme from a regression with a generalised Pareto tail, rescales the signal by that severity, and generates the path by conditional flow matching from Student-t noise. It is the topology-aware forecaster PHINN-2 with its persistent-homology skeleton removed, and it entered a pre-registered study of sleep electroencephalography (EEG) as an ablation. On 38,314 one-second forecasts from 131 participants in six datasets not used for tuning, the registered hypothesis that the skeleton lowers the tail score was not supported: the full model scored 1.4% worse than Tailrace (95% interval 1.0% to 1.8%), with the same sign in all six datasets. In exploratory comparisons, Tailrace had a lower-tail score 5.5% below that of zero-shot TimesFM 3.0 (interval 3.6% to 7.7%) and 4.0% below that of a per-context autoregressive model (3.0% to 5.2%). The gains are small, TimesFM 3.0 was not trained on our EEG, and Tailrace still gives too little probability to the tail. We explain why a latent skeleton cannot improve an ideal forecast and can harm an estimated one, and review evidence from four domains in which the value of the skeleton varies. We recommend the severity-only model as the default against which topological conditioning should have to prove itself.",
-      "authors": [
-        "Jayabrata Bhaduri",
-        "Emre Yusuf",
-        "Soham Santra"
-      ],
-      "published_date": "2026-12-28",
-      "indexed_date": "2026-12-28",
-      "journal": "arXiv",
-      "doi": "",
-      "url": "https://arxiv.org/abs/2612.45194v1",
+      "url": "https://arxiv.org/abs/2612.46144v1",
       "categories": [
         "cs.LG"
       ],
