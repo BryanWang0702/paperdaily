@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T19:50:20.472666+00:00",
+  "generated_at": "2026-12-31T01:51:05.419460+00:00",
   "window": {
     "start": "2026-12-29",
     "end": "2026-12-31"
@@ -10,17 +10,17 @@
     "label": "Sleep Homeostasis",
     "description": "Sleep pressure, recovery, circadian interactions, and longitudinal regulation of NREM/REM sleep."
   },
-  "raw_count": 191,
+  "raw_count": 204,
   "retrieved_source_counts": {
-    "pubmed": 172,
-    "biorxiv": 24,
-    "medrxiv": 10,
+    "pubmed": 181,
+    "biorxiv": 28,
+    "medrxiv": 11,
     "arxiv": 6
   },
   "raw_source_counts": {
-    "pubmed": 157,
-    "biorxiv": 19,
-    "medrxiv": 9,
+    "pubmed": 165,
+    "biorxiv": 23,
+    "medrxiv": 10,
     "arxiv": 6
   },
   "prefiltered_count": 40,
@@ -29,10 +29,10 @@
   "count": 40,
   "featured_count": 25,
   "source_counts": {
-    "pubmed": 32,
-    "biorxiv": 6,
+    "pubmed": 30,
+    "biorxiv": 7,
     "arxiv": 1,
-    "medrxiv": 1
+    "medrxiv": 2
   },
   "errors": {},
   "ai": {
@@ -42,8 +42,8 @@
     "model": "deepseek-v4-flash",
     "api_key_env": "DEEPSEEK_API_KEY",
     "ranked_count": 40,
-    "newly_ranked": 28,
-    "newly_summarized": 28,
+    "newly_ranked": 7,
+    "newly_summarized": 7,
     "digest_count": 40,
     "digest_min": 40,
     "digest_max": 40,
@@ -54,12 +54,12 @@
     "status": "active",
     "profile_hash": "f39a738f6024ce84c617",
     "usage": {
-      "requests": 8,
-      "prompt_tokens": 25672,
-      "prompt_cache_hit_tokens": 2048,
-      "prompt_cache_miss_tokens": 23624,
-      "completion_tokens": 4952,
-      "total_tokens": 30624
+      "requests": 3,
+      "prompt_tokens": 7430,
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 5894,
+      "completion_tokens": 1437,
+      "total_tokens": 8867
     },
     "pricing_cny_per_million": {
       "currency": "CNY",
@@ -68,27 +68,27 @@
       "input_cache_miss": 1.0,
       "output": 2.0
     },
-    "run_cost_cny": 0.033569,
+    "run_cost_cny": 0.008799,
     "billing": {
       "currency": "CNY",
       "run_usage": {
-        "requests": 8,
-        "prompt_tokens": 25672,
-        "prompt_cache_hit_tokens": 2048,
-        "prompt_cache_miss_tokens": 23624,
-        "completion_tokens": 4952,
-        "total_tokens": 30624
+        "requests": 3,
+        "prompt_tokens": 7430,
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 5894,
+        "completion_tokens": 1437,
+        "total_tokens": 8867
       },
-      "run_cost_cny": 0.033569,
+      "run_cost_cny": 0.008799,
       "daily_usage": {
-        "requests": 8,
-        "prompt_tokens": 25672,
-        "prompt_cache_hit_tokens": 2048,
-        "prompt_cache_miss_tokens": 23624,
-        "completion_tokens": 4952,
-        "total_tokens": 30624
+        "requests": 11,
+        "prompt_tokens": 33102,
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 29518,
+        "completion_tokens": 6389,
+        "total_tokens": 39491
       },
-      "daily_cost_cny": 0.033569,
+      "daily_cost_cny": 0.042368,
       "pricing_cny_per_million": {
         "currency": "CNY",
         "unit_tokens": 1000000,
@@ -237,6 +237,48 @@
             "pediatric EEG"
           ],
           "paper_type": "Systematic Review",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.26.776872",
+      "title": "EEG-FilterCheck: Sub-Hertz and Phase-Response Shortcuts Hijack Modern EEG Foundation Models",
+      "abstract": "Large-scale electroencephalography foundation models (EEG-FMs) promise cross-dataset transfer across heterogeneous clinical and wearable recordings--settings where preprocessing pipelines routinely differ by fractions of a hertz in high-pass filter (HPF) cutoff (0.1, 0.5, vs. 1.0 Hz) or filter phase response (online causal firmware vs. offline zero-phase archives). We introduce EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG-FMs (spanning up to 800,000 pretraining hours: Meta UBM, MIND-EEG, CBraMod, LaBraM, LUNA, BrainOmni, BIOT, and EEGPT), a from-scratch supervised CNN (EEGNet), and two classical baselines (log-bandpower+LR, Riemannian Tangent Space) across five public cross-session/cross-night datasets (n=73 analyzed subjects across 2-64 channels and three paradigms: motor imagery, ErrP, and sleep staging). We uncover four findings. First, pretraining scale does not confer invariance: even inside Meta's official 0.1-75 Hz + notch processor, Meta UBM (113k h) jumps from 0.512 to 0.921 on EEGMMIDB (n=30) and 0.644 to 0.964 on BCI IV 2a, while MIND-EEG (800k h) inverts reversed-skew AUROC down to 0.016 completely frozen. Second, identical-passband causal vs. zero-phase filtering (0.5-40 Hz sosfilt vs. sosfiltfilt) hijacks all eight EEG-FMs (delta = +0.14 to +0.45) and EEGNet (0.995 to 0.013). Third, shortcut vulnerability is SNR-gated and tokenizer-specific: on high-SNR Sleep-EDF (Wake vs. N2/N3, AUROC 0.95-0.99), models barely shift (delta <= 0.03), creating a false sense of security; at realistic partial confounding (p=0.70-0.80) on moderate-SNR motor imagery, major FMs flip 1.8x-2.5x faster than from-scratch EEGNet. Sharp spectral cuts (20 Hz notch, 40/35 Hz LPF) selectively disrupt STFT-tokenized BIOT (+0.30 / +0.41) while gain shifts (1.08x) hit Meta UBM (+0.15) and leave z-scored models untouched (0.00). Fourth, randomized HPF augmentation works--provided cutoffs stay >= max(f_train): 0.3-1.5 Hz cuts the fine-tuned flip gap 4.6x-6.8x on CBraMod and LaBraM while raising clean AUROC +5-8 pts, whereas LUNA requires 1.0-2.5 Hz (5.0x reduction; fixed 1.5 Hz hits 0.000).",
+      "authors": [
+        "Shah, F.",
+        "Karnani, D."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.26.776872",
+      "url": "https://doi.org/10.64898/2026.12.26.776872",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 53,
+        "ai": {
+          "score": 55,
+          "topic": "EEG foundation model preprocessing fragility",
+          "reason": "Relevant methodological warning that sub-hertz filter settings and phase response can distort EEG analyses, transferable to spectral sleep work, though not directly about sleep regulation.",
+          "summary": "The paper introduces EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG foundation models and baselines across five datasets, and finds that preprocessing differences in high-pass filter cutoff and phase response severely degrade or invert model performance. Pretraining scale does not confer invariance, with some models flipping performance by >0.4 AUROC and randomized high-pass filter augmentation reducing vulnerability when cutoffs are properly chosen.",
+          "keywords": [
+            "EEG foundation models",
+            "filter phase response",
+            "high-pass filter cutoff",
+            "shortcut learning",
+            "preprocessing invariance"
+          ],
+          "paper_type": "Methods/Resource",
           "digest_pick": true
         }
       }
@@ -447,54 +489,55 @@
       }
     },
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.22.775245",
-      "title": "Sex Differences in Sugar Seeking Depend on Satiety and Circadian Phase",
-      "abstract": "BackgroundSex differences in reward-seeking behavior are reported in some studies but are inconsistent or absent in others, suggesting that they may appear under certain physiological or environmental conditions. Circadian phase and caloric manipulation are two variables that affect reward approach and consumption independently, yet their interaction between the sexes is unclear. MethodsFood-restricted and non-food-restricted adult male and female Sprague Dawley rats were trained on an operant sugar pellet self-administration task under a fixed-ratio 1 (FR1) schedule during their active (dark cycle) and inactive (light cycle) circadian phases. Vaginal lavages were collected daily in females, and the cytology was examined to estimate estrous-phase-associated estradiol levels. ResultsSex differences in sugar self-administration emerged exclusively when animals were food restricted, regardless of the light/dark cycle. During the dark cycle, food-restricted males pressed the active lever more than females specifically when the reward was not available due to a 45s timeout period that was indicated by a cue light. During the light cycle, however, food-restricted males pressed the active lever more than females across all measures. Furthermore, estrous-associated estradiol levels did not correlate with lever pressing in female rats. ConclusionsThese results suggest that environmental and metabolic manipulation can have different effects on reward seeking between the sexes and may explain some discrepancies in the preclinical reward-seeking literature. HighlightsO_LISex differences in operant sugar seeking emerged only under food restriction, with males responding more than females during both light and dark phases. C_LIO_LIDuring the dark phase, greater responding in food-restricted males was driven by presses during the timeout period, when sugar was unavailable. C_LIO_LIDuring the light phase, food-restricted males exhibited greater rewarded and unrewarded active-lever responding than females. C_LIO_LINo significant sex differences were detected under unrestricted feeding during either circadian phase. C_LIO_LIThese findings identify feeding status and testing phase as important experimental conditions shaping the expression of sex differences in reward seeking. C_LI Plain English SummaryIn scientific research, male and female animals show different behaviors when it comes to seeking food or drugs, but these differences are not always consistent across studies. Methodological variations across studies have been used to explain these conflicting findings. We hypothesized that environmental factors and the animals internal physiological state interact to influence sex differences. This study aimed to understand whether feeding status and time of day influence when and how sex differences in reward seeking emerge. We trained both male and female rats to press a lever that delivers a sugar reward during either their active night-time phase or their inactive day-time phase while testing them under a fully fed state and under food-restricted conditions. We measured total lever presses and noted the timing of their responses relative to reward availability. We found no differences in seeking behavior between males and females when rats were fully fed, regardless of the time of day. However, under food restriction, males pressed more than females for sugar reward, in both active and inactive phases. The time of day influenced a pattern of lever pressing in food-restricted males. We found that, during the active night-time phase, food-restricted males pressed for sugar more than females even when the reward was not available to them, whereas during their inactive day-time phase, food-restricted males timed their presses to receive more reward than the females. These results show that physiological (metabolic) state interacts with environmental factors (circadian phase) to modulate sex differences in reward seeking.",
+      "source": "pubmed",
+      "source_id": "43258026",
+      "title": "A hypothalamus-to-midbrain circuit drives postoperative hyperalgesia after preoperative sleep disturbance in mice.",
+      "abstract": "Preoperative sleep disturbance increases the risk of postoperative hyperalgesia, yet the underlying neural mechanisms remain elusive. Here, using activity-dependent neuronal labeling and microendoscopic calcium imaging, we found that ventrolateral periaqueductal gray GABAergic (vlPAGGABA) neurons were hyperactivated in a mouse model combining acute sleep deprivation with plantar incision. We further identified a key neural circuit from the medial preoptic area (mPOA) to the vlPAG that mediates sleep disturbance-induced postoperative hyperalgesia (SIH) in this model. Specifically, elevated norepinephrine (NE) signaling acting on α1A-adrenoceptors enhanced excitatory drive from mPOA glutamatergic (mPOAGlu) neurons onto vlPAGGABA neurons. This enhanced excitation coincided with attenuated activity of local mPOA GABAergic (mPOAGABA) neurons, contributing to the disinhibition of vlPAGGABA neurons through both local microcircuits and direct projections. Together, these changes synergistically induce an excitation-inhibition (E-I) imbalance within the mPOA→vlPAG circuit, which drives SIH. Furthermore, hyperactivation of this pathway contributed to reduced morphine analgesic efficacy through a circuit-level mechanism involving a prominent non-opioid component. These results identify the mPOA→vlPAG circuit as a critical neural substrate for SIH and associated decreased morphine sensitivity, and highlight a potential target for interventions aimed at improving perioperative analgesic outcomes.",
       "authors": [
-        "Zemp, J.",
-        "Callan, L.",
-        "Caroland-Williams, A.",
-        "Patel, U.",
-        "VanVorst, F.",
-        "Patel, A.",
-        "Hoang, F.",
-        "Patel, S.",
-        "Arant, C.",
-        "Belflower, C.",
-        "Gaines, J.",
-        "Rudd, R.",
-        "Datta, A.",
-        "Patel, D.",
-        "Gheidi, A."
+        "Jun Li",
+        "Peng Wang",
+        "Zhengyu Li",
+        "Ziqing He",
+        "Xudong Hu",
+        "Liang Yao",
+        "Beijia Gao",
+        "Wei Chen",
+        "Dijia Wang",
+        "Zhilai Yang",
+        "Jiqian Zhang",
+        "Gaolin Qiu",
+        "Xin Qing",
+        "Xuesheng Liu"
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.22.775245",
-      "url": "https://doi.org/10.64898/2026.12.22.775245",
-      "categories": [
-        "neuroscience"
+      "published_date": "2026-Dec-22",
+      "indexed_date": "",
+      "journal": "The Journal of clinical investigation",
+      "doi": "10.1172/jci205156",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43258026/",
+      "categories": [],
+      "keywords": [
+        "Behavior",
+        "Cell biology",
+        "Innervation",
+        "Neuroscience",
+        "Pain"
       ],
-      "keywords": [],
       "publication_types": [
-        "Preprint"
+        "Journal Article"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 20,
+        "prefilter_score": 50,
         "ai": {
           "score": 42,
-          "topic": "Circadian phase and reward seeking",
-          "reason": "Rodent study of dark/light-cycle and satiety effects on reward behavior; adjacent circadian-phase animal work but not sleep regulation or sleep homeostasis.",
-          "summary": "This preprint compared operant sugar self-administration in food-restricted and unrestricted male and female Sprague Dawley rats during the light and dark circadian phases, with vaginal cytology used to estimate estrous-associated estradiol. Sex differences emerged only under food restriction, with males responding more than females in both phases; estrous-associated estradiol did not correlate with lever pressing.",
+          "topic": "Sleep disturbance and postoperative pain circuit",
+          "reason": "Animal circuit study using acute sleep deprivation, but the focus is pain and analgesia rather than sleep homeostasis or EEG dynamics.",
+          "summary": "The study identifies a medial preoptic area to ventrolateral periaqueductal gray circuit mediating sleep disturbance-induced postoperative hyperalgesia in mice, driven by norepinephrine signaling and excitation-inhibition imbalance. Hyperactivation of this pathway also reduces morphine analgesic efficacy through a non-opioid circuit mechanism.",
           "keywords": [
-            "sugar self-administration",
-            "sex differences",
-            "food restriction",
-            "circadian phase",
-            "estrous cycle"
+            "postoperative hyperalgesia",
+            "sleep disturbance",
+            "mPOA-vlPAG circuit",
+            "GABAergic neurons",
+            "norepinephrine α1A-adrenoceptor"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -626,6 +669,69 @@
             "maximum mean discrepancy"
           ],
           "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.21.775938",
+      "title": "PER2 phosphorylation defines a molecular link between the circadian clock and mood regulation",
+      "abstract": "Mood disorders and circadian disruption are tightly intertwined, yet the molecular mechanisms that couple stress responses to the circadian clock remain poorly defined. Here we identify phosphorylation of the core clock protein PER2 as a mechanistic link between circadian timing and stress resilience. Chronic stress reduced inhibitory phosphorylation of GSK3{beta} in the brain, consistent with increased GSK3{beta} activity. Biochemical and cellular analyses identified Ser977 of PER2 as a functional GSK3{beta}-dependent phosphorylation site required for lithium-induced modulation of circadian rhythms. Mice carrying a phosphorylation-deficient PER2 S977A mutation showed a markedly shortened circadian period and advanced behavioral phase, resembling familial advanced sleep phase. Unexpectedly, these mice were resistant to learned helplessness and chronic social defeat stress. Transcriptomic profiling of the prefrontal cortex further showed that PER2 S977A mice share gene-expression signatures with previously defined stress-resilient mice. Human familial advanced sleep phase individuals carrying a PER2 variant within the corresponding phosphorylation motif support the relevance of this pathway to human sleep phenotypes. These findings establish PER2 phosphorylation as a molecular bridge between the circadian clock and stress resilience, and provide a framework for exploring clock-based mechanisms in mood disorders.",
+      "authors": [
+        "Takano-Hayata, A.",
+        "Yamawaki, Y.",
+        "Imamura, K.",
+        "Shirafuji, T.",
+        "Tamada, K.",
+        "Hatanaka, F.",
+        "Myung, J.",
+        "Okubo, H.",
+        "Nakanishi, M.",
+        "Furuya, A.",
+        "Torigata, K.",
+        "Tachibana, T.",
+        "Matsuzawa, S.",
+        "Kishi, Y.",
+        "Abe, M.",
+        "Sakimura, K.",
+        "Iwasaki, S.",
+        "Asano, Y.",
+        "Fukada, Y.",
+        "Ashbrook, L.",
+        "Fu, Y.-H.",
+        "Ptacek, L. J.",
+        "Takumi, T."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.21.775938",
+      "url": "https://doi.org/10.64898/2026.12.21.775938",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 40,
+        "ai": {
+          "score": 35,
+          "topic": "PER2 phosphorylation and circadian mood regulation",
+          "reason": "Molecular circadian clock mechanism with stress and mood outcomes; adjacent to circadian-homeostatic interactions but not sleep regulation or EEG.",
+          "summary": "The paper identifies GSK3β-dependent phosphorylation of PER2 at Ser977 as a molecular link between circadian timing and stress resilience. PER2 S977A mutant mice show a shortened circadian period, advanced behavioral phase, and resistance to learned helplessness and chronic social defeat stress, with transcriptomic signatures shared with stress-resilient mice and human relevance to familial advanced sleep phase.",
+          "keywords": [
+            "PER2 phosphorylation",
+            "GSK3β",
+            "circadian clock",
+            "stress resilience",
+            "familial advanced sleep phase"
+          ],
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -966,7 +1072,7 @@
       "source": "medrxiv",
       "source_id": "10.64898/2026.10.18.26365823",
       "title": "Heart rate at rest and during sleep after semaglutide initiation: a matched cohort study with a negative-control exposure",
-      "abstract": "Study Objectives.Glucagon-like peptide-1 (GLP-1) receptor agonists raise resting heart rate. We asked whether, after semaglutide initiation, the increase is larger during rapid eye movement (REM) sleep than during non-rapid eye movement (NREM) sleep. Methods.In the Human Phenotype Project, an Israeli cohort of generally healthy adults aged 40 to 70 years, 96 of 494 self-reported semaglutide initiators had a home sleep study (WatchPAT; sleep stages estimated from peripheral arterial tone and actigraphy) before and at least three months after starting. Each was propensity-matched 1:1 to a never-user of GLP-1 drugs measured at the same visits. We estimated the initiators change minus their controls change (difference-in-differences). The REM minus NREM contrast was designated primary after an exploratory analysis. Results.Relative to controls (90 to 94 pairs), heart rate rose during nocturnal wake (+3.89 beats per minute [bpm], 95% confidence interval 2.35 to 5.44), NREM sleep (+4.82 bpm, 3.12 to 6.52) and REM sleep (+6.25 bpm, 4.42 to 7.91); the REM increase exceeded the NREM increase by 1.42 bpm (0.98 to 1.89). The excess persisted across matching designs and on a relative scale; the proportion of REM sleep did not change. Never-users with similar weight loss showed no REM sleep heart-rate rise (+0.40 bpm, -0.63 to 1.50). Heart-rate variability decreases disappeared after adjustment for heart rate. Conclusions.Semaglutide initiation was associated with higher heart rate throughout sleep, most during REM sleep, unexplained by weight loss. Clinic measurements may understate this effect. Confirmation with polysomnographic staging is needed. Graphical Abstract O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=112 SRC=\"FIGDIR/small/26365823v1_ufig1.gif\" ALT=\"Figure 1\"> View larger version (35K): org.highwire.dtl.DTLVardef@1dd63b4org.highwire.dtl.DTLVardef@1bcfcedorg.highwire.dtl.DTLVardef@81472borg.highwire.dtl.DTLVardef@1675d70_HPS_FORMAT_FIGEXP M_FIG C_FIG Statement of SignificanceGlucagon-like peptide-1 receptor agonists lower body weight and cardiovascular risk but raise heart rate, an effect usually measured while patients sit awake in a clinic. Whether it differs between sleep stages has not been formally tested. After people started semaglutide, heart rate rose in every sleep stage estimated by a home sleep apnea test, most during rapid eye movement sleep; weight loss did not explain it. A higher sleeping heart rate on a wearable after starting the drug may therefore be an expected effect, not illness. Whether the rise matters for patients with heart disease, in whom rapid eye movement sleep can provoke ischemia and arrhythmia, requires prospective studies with dispensed exposure and electroencephalographic sleep staging.",
+      "abstract": "Study Objectives.Glucagon-like peptide-1 (GLP-1) receptor agonists raise resting heart rate. We asked whether, after semaglutide initiation, the increase is larger during rapid eye movement (REM) sleep than during non-rapid eye movement (NREM) sleep. Methods.In the Human Phenotype Project, an Israeli cohort of generally healthy adults aged 40 to 70 years, 96 of 494 self-reported semaglutide initiators had a home sleep study (WatchPAT; sleep stages estimated from peripheral arterial tone and actigraphy) before and at least three months after starting. Each was propensity-matched 1:1 to a never-user of GLP-1 drugs measured at the same visits. We estimated the initiators change minus their controls change (difference-in-differences). The REM minus NREM contrast was designated primary after an exploratory analysis. Results.Relative to controls (90 to 94 pairs), heart rate rose during nocturnal wake (+3.89 beats per minute [bpm], 95% confidence interval 2.35 to 5.44), NREM sleep (+4.82 bpm, 3.12 to 6.52) and REM sleep (+6.25 bpm, 4.42 to 7.91); the REM increase exceeded the NREM increase by 1.42 bpm (0.98 to 1.89). The excess persisted across matching designs and on a relative scale; the proportion of REM sleep did not change. Never-users with similar weight loss showed no REM sleep heart-rate rise (+0.40 bpm, -0.63 to 1.50). Heart-rate variability decreases disappeared after adjustment for heart rate. Conclusions.Semaglutide initiation was associated with higher heart rate throughout sleep, most during REM sleep, unexplained by weight loss. Clinic measurements may understate this effect. Confirmation with polysomnographic staging is needed. Graphical Abstract O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=112 SRC=\"FIGDIR/small/26365823v1_ufig1.gif\" ALT=\"Figure 1\"> View larger version (35K): org.highwire.dtl.DTLVardef@20902corg.highwire.dtl.DTLVardef@1d9578aorg.highwire.dtl.DTLVardef@26592org.highwire.dtl.DTLVardef@15a792d_HPS_FORMAT_FIGEXP M_FIG C_FIG Statement of SignificanceGlucagon-like peptide-1 receptor agonists lower body weight and cardiovascular risk but raise heart rate, an effect usually measured while patients sit awake in a clinic. Whether it differs between sleep stages has not been formally tested. After people started semaglutide, heart rate rose in every sleep stage estimated by a home sleep apnea test, most during rapid eye movement sleep; weight loss did not explain it. A higher sleeping heart rate on a wearable after starting the drug may therefore be an expected effect, not illness. Whether the rise matters for patients with heart disease, in whom rapid eye movement sleep can provoke ischemia and arrhythmia, requires prospective studies with dispensed exposure and electroencephalographic sleep staging.",
       "authors": [
         "Krongauz, D.",
         "Talmor-Barkan, Y.",
@@ -1061,6 +1167,47 @@
       }
     },
     {
+      "source": "pubmed",
+      "source_id": "43257892",
+      "title": "Shift in thermal sensation after 30 hours of sleep deprivation and exercise.",
+      "abstract": "Many people, like ultra-endurance athletes, rescuers, or outdoor shift workers, are exposed to sleep deprivation and changeable weather conditions. The study aimed to examine the influence of 30 h of sleep deprivation combined with prolonged exercise on objective temperature indices and subjective thermal sensation. Eleven experienced male endurance athletes were tested at 19 °C during a 30 min sedentary period followed by graded exercise to exhaustion twice, in well-slept and unfatigued conditions (Control), and immediately after 30 h of total sleep deprivation during simulated adventure race (SDE). There was no difference between SDE and Control trials in the core temperature and its pattern was similar. The mean skin temperature in SDE trial was significantly elevated (33.0 ± 1.0 °C in Control vs. 33.8 ± 0.5 °C in SDE, p = 0.026) and remained higher during the entire sitting period (p = 0.001) and graded exercise test (p = 0.009). At the maximal workload the mean skin temperature in Control and SDE trials was similar. The onset of sweating in SDE trial occurred at the lower workloads than in Control (142 ± 11 vs. 183 ± 11 W, respectively; p = 0.005) but at similar core temperature (37.46 ± 0.17 vs. 37.40 ± 0.15 °C, respectively; p = 0.17). The thermal sensation in the climate chamber was significantly \"cooler\" in SDE than in Control trial (-1.63 ± 0.13; 95% CI -1.90 - -1.35 vs. -0.98 ± 0.13; 95% CI -1.25 - -0.70, respectively, p < 0.001). The present study definitely revealed a different, \"cooler\" thermal sensation after SDE, which is not accompanied by adequate changes in objective temperature indices. It is hypothesized to originate from impaired function of higher-order processing induced by accumulated fatigue. Thermoregulation during exercise worked properly, since it is handled by the hypothalamus with simple reflexes. Disturbed thermal sensation in SDE situations may lead to inappropriate clothing selection, and thus, affected populations should be aware of the risk of overdressing.",
+      "authors": [
+        "Tomasz Mikulski",
+        "Monika Gorecka",
+        "Anna Bogdan",
+        "Magdalena Mlynarczyk",
+        "Andrzej Ziemba"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-30",
+      "journal": "PloS one",
+      "doi": "10.1371/journal.pone.0364320",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43257892/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 64,
+        "ai": {
+          "score": 18,
+          "topic": "Sleep deprivation and thermoregulation",
+          "reason": "Human thermoregulatory study of prolonged sleep deprivation; only tangential to sleep neurobiology and lacks EEG/homeostatic recovery measures.",
+          "summary": "The study examined the effects of 30 hours of sleep deprivation combined with prolonged exercise on thermal sensation and objective temperature indices in 11 male endurance athletes. Sleep deprivation and exercise elevated mean skin temperature and lowered the workload at sweating onset, while subjective thermal sensation was significantly cooler despite no difference in core temperature.",
+          "keywords": [
+            "sleep deprivation",
+            "thermal sensation",
+            "skin temperature",
+            "exercise",
+            "thermoregulation"
+          ],
+          "paper_type": "Clinical Study",
+          "digest_pick": true
+        }
+      }
+    },
+    {
       "source": "biorxiv",
       "source_id": "10.64898/2026.12.25.776750",
       "title": "Alertness Prediction from Interaction Behaviour During Prolonged Computer Use",
@@ -1098,6 +1245,53 @@
             "prolonged computer use",
             "fatigue detection",
             "keystroke and mouse dynamics"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43257799",
+      "title": "Anti-Insomnia Potential of Aegle marmelos Leaf Essential Oil and Its Nanoemulsion: An Integrated Network Pharmacology, Molecular Docking, and Experimental Study.",
+      "abstract": "Aegle marmelos leaf essential oil (AMEO) and its nanoemulsion (AMEO-NE) were evaluated for anti-insomnia potential using an integrated pharmacological approach. AMEO was extracted by hydrodistillation, characterized by GC-MS, and formulated into a nanoemulsion characterized using DLS, FTIR, and TEM. ADMET prediction, network pharmacology, and molecular docking explored potential mechanisms. Anti-insomnia activity was assessed in PCPA-induced insomnia mice using behavioral evaluation, pentobarbital-induced sleep tests, serum neurotransmitter estimation, and RT-PCR. GC-MS identified D-limonene and α-thujene as major constituents. The optimized nanoemulsion exhibited a particle size of 163.5 nm, a PDI of 0.148, and a zeta potential of -21.3 mV. Network pharmacology identified the serotonergic synapse pathway as a candidate pathway, while docking predicted potential interactions with MAO-B and CYP2C19. AMEO and AMEO-NE treatments were associated with reduced sleep latency, prolonged sleep duration, altered serum 5-HT, GABA, and dopamine concentrations, and increased 5-HT1A and GABAA receptor mRNA expression. These findings support the anti-insomnia potential of both formulations and suggest possible serotonergic involvement. However, computational predictions and biochemical and transcriptional changes do not establish causality; direct functional validation is required.",
+      "authors": [
+        "Neha Hazra",
+        "Monosiz Rahaman",
+        "Plabani Shil",
+        "Sourav Ghosh"
+      ],
+      "published_date": "2027-Jan",
+      "indexed_date": "2026-12-30",
+      "journal": "Chemistry & biodiversity",
+      "doi": "10.1002/cbdv.72066",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43257799/",
+      "categories": [],
+      "keywords": [
+        "Aegle marmelos",
+        "essential oil",
+        "insomnia",
+        "nanoemulsion",
+        "network pharmacology",
+        "serotonergic synapse"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 27,
+        "ai": {
+          "score": 15,
+          "topic": "Herbal anti-insomnia pharmacology",
+          "reason": "Pharmacological evaluation of an essential oil in a mouse insomnia model; not mechanistic sleep regulation or quantitative sleep neuroscience.",
+          "summary": "The study evaluated Aegle marmelos leaf essential oil and its nanoemulsion for anti-insomnia potential using network pharmacology, molecular docking, and PCPA-induced insomnia mice. Both formulations reduced sleep latency, prolonged sleep duration, altered serum 5-HT, GABA, and dopamine, and increased 5-HT1A and GABAA receptor mRNA expression, suggesting serotonergic involvement.",
+          "keywords": [
+            "Aegle marmelos",
+            "essential oil nanoemulsion",
+            "insomnia",
+            "network pharmacology",
+            "serotonergic synapse"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -1243,44 +1437,6 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43257234",
-      "title": "A Model of Primary Form Perception: An Exploratory EEG and Behavioral Study of Perceptual Organization and Sensorimotor Mapping.",
-      "abstract": "Visual form is perceived through the organization of contours, spatial relationships, and structural regularities, while bodily experience may contribute to how forms are interpreted and evaluated. This study proposes the Primary Morphological Perception Model (PMPM), which conceptualizes early form perception as a dynamic interaction between perceptual organization and embodied sensorimotor mapping. An exploratory study recorded 64-channel electroencephalography (EEG) and image-by-image behavioral responses from 33 healthy young adults. The retained dataset comprised 225 visual-form images spanning natural, built, and cultural content, presented within a single stimulus set without predefined experimental groups. Event-related potentials (ERPs) were examined in the first 300 ms after stimulus onset, with spectral, source-estimation, and functional-connectivity visualizations considered as complementary descriptions. Participants also gave a seven-point aesthetic rating and a binary approach-related response for each image. Across 7,425 image-level records, the mean aesthetic rating was 4.310/7. Images associated with response code 1 received higher ratings than those associated with code 2 (5.210 vs. 3.165; paired mean difference 2.045, 95% confidence interval (CI) 1.746&#8211;2.344; t (32) = 13.929, p &#60; 0.001). The PMPM provides a testable account of how perceptual organization and action-related representations may interact during early form perception and a basis for future neuro-informed design research.",
-      "authors": [
-        "Suihong Lan"
-      ],
-      "published_date": "2026-Dec-11",
-      "indexed_date": "",
-      "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/72308",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257234/",
-      "categories": [],
-      "keywords": [],
-      "publication_types": [
-        "Journal Article",
-        "Video-Audio Media"
-      ],
-      "extra": {
-        "prefilter_score": 29,
-        "ai": {
-          "score": 12,
-          "topic": "Visual form perception EEG model",
-          "reason": "Perceptual EEG/ERP study with no sleep or regulatory relevance.",
-          "summary": "This exploratory study proposed the Primary Morphological Perception Model and recorded 64-channel EEG and image-level behavioral responses from 33 healthy young adults viewing 225 visual-form images. Images associated with response code 1 received higher aesthetic ratings than those with code 2 (5.210 vs 3.165; paired difference 2.045, 95% CI 1.746–2.344).",
-          "keywords": [
-            "visual form perception",
-            "perceptual organization",
-            "sensorimotor mapping",
-            "event-related potentials",
-            "EEG"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
       "source_id": "43257363",
       "title": "Wearable Devices Elucidating the Relationship Between Gait and Circadian Rhythm in Older Adults.",
       "abstract": "Sleep loss has been reported to affect gait and postural control, and the prevention of falls is a primary clinical focus in the management of sleep disorders. Recent evidence has demonstrated that individuals with circadian rhythm (CR) disruption have an increased risk of falling. However, the relationship between increased gait abnormalities and the CR remains unclear. In the present study, the main goal is to investigate the relationship between gait features and CR using wearable sensors. A total of 30 aged adults were recruited for gait and CR data collection. Gait characteristics were sampled and analyzed using a device attached to the trunk during 25-stride walking, and CR was evaluated using 7-day actigraphic devices. There existed a significant correlation between gait and circadian variables in stability and variability. In summary, gait and CR seemed associated with each other. All these results suggested that improving CR was another potential way to enhance movement capacity and reduce the risk of falling.",
@@ -1363,6 +1519,90 @@
       }
     },
     {
+      "source": "medrxiv",
+      "source_id": "10.64898/2026.12.30.26371761",
+      "title": "Auditory ERP components and symptoms of Complex PTSD in Peruvian women: An exploratory EEG study",
+      "abstract": "Complex post-traumatic stress disorder (cPTSD) combines core PTSD symptoms with disturbances in self-organization (DSO), but its electrophysiological correlates remain understudied, especially in women from non-WEIRD populations. In this exploratory study, we examined how PTSD and DSO symptoms relate to auditory event-related potentials (N100 and P300) in unmedicated adult Peruvian women (n = 30) recruited from university and community settings. Participants completed the Spanish International Trauma Questionnaire (ITQ) and a two-tone neutral auditory oddball task while electroencephalography (EEG) was recorded with a portable 18-channel system. Mean target amplitudes were extracted over fronto-central (N100: Fz, F3, F4, Cz; 75-150 ms) and centro-parietal (P300: CP3, CP4, Cz, Pz; 300-600 ms) regions of interest. Higher DSO severity was significantly associated with attenuated (less negative) target N100 amplitudes (r = .380, p = .039), an effect confirmed in a linear mixed-effects model across electrodes. These preliminary findings suggest that DSO may contribute distinct variance to early automatic attentional processing and warrant larger confirmatory studies using higher-density recordings, affective paradigms, and clinical diagnostic controls. We encourage future research on female participants from non-WEIRD contexts to broaden our understanding of trauma related disorders.",
+      "authors": [
+        "Gibaja, S.",
+        "Falcon, D.",
+        "Gyr, E.",
+        "Dolly, A.",
+        "Morote, F.",
+        "Paredes, R."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "medrxiv",
+      "doi": "10.64898/2026.12.30.26371761",
+      "url": "https://doi.org/10.64898/2026.12.30.26371761",
+      "categories": [
+        "psychiatry and clinical psychology"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 29,
+        "ai": {
+          "score": 12,
+          "topic": "Auditory ERP and Complex PTSD",
+          "reason": "Human clinical PTSD electrophysiology using event-related potentials; outside the researcher's animal sleep regulation focus.",
+          "summary": "This exploratory EEG study examined associations between auditory ERP components (N100 and P300) and PTSD/DSO symptoms in 30 unmedicated Peruvian women using a neutral two-tone oddball task and the International Trauma Questionnaire. Higher DSO severity was associated with attenuated (less negative) target N100 amplitudes, suggesting DSO may contribute distinct variance to early automatic attentional processing.",
+          "keywords": [
+            "Complex PTSD",
+            "Disturbances in self-organization",
+            "Auditory event-related potentials",
+            "N100",
+            "P300"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43257234",
+      "title": "A Model of Primary Form Perception: An Exploratory EEG and Behavioral Study of Perceptual Organization and Sensorimotor Mapping.",
+      "abstract": "Visual form is perceived through the organization of contours, spatial relationships, and structural regularities, while bodily experience may contribute to how forms are interpreted and evaluated. This study proposes the Primary Morphological Perception Model (PMPM), which conceptualizes early form perception as a dynamic interaction between perceptual organization and embodied sensorimotor mapping. An exploratory study recorded 64-channel electroencephalography (EEG) and image-by-image behavioral responses from 33 healthy young adults. The retained dataset comprised 225 visual-form images spanning natural, built, and cultural content, presented within a single stimulus set without predefined experimental groups. Event-related potentials (ERPs) were examined in the first 300 ms after stimulus onset, with spectral, source-estimation, and functional-connectivity visualizations considered as complementary descriptions. Participants also gave a seven-point aesthetic rating and a binary approach-related response for each image. Across 7,425 image-level records, the mean aesthetic rating was 4.310/7. Images associated with response code 1 received higher ratings than those associated with code 2 (5.210 vs. 3.165; paired mean difference 2.045, 95% confidence interval (CI) 1.746&#8211;2.344; t (32) = 13.929, p &#60; 0.001). The PMPM provides a testable account of how perceptual organization and action-related representations may interact during early form perception and a basis for future neuro-informed design research.",
+      "authors": [
+        "Suihong Lan"
+      ],
+      "published_date": "2026-Dec-11",
+      "indexed_date": "2026-12-30",
+      "journal": "Journal of visualized experiments : JoVE",
+      "doi": "10.3791/72308",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43257234/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article",
+        "Video-Audio Media"
+      ],
+      "extra": {
+        "prefilter_score": 29,
+        "ai": {
+          "score": 12,
+          "topic": "Visual form perception EEG model",
+          "reason": "Perceptual EEG/ERP study with no sleep or regulatory relevance.",
+          "summary": "This exploratory study proposed the Primary Morphological Perception Model and recorded 64-channel EEG and image-level behavioral responses from 33 healthy young adults viewing 225 visual-form images. Images associated with response code 1 received higher aesthetic ratings than those with code 2 (5.210 vs 3.165; paired difference 2.045, 95% CI 1.746–2.344).",
+          "keywords": [
+            "visual form perception",
+            "perceptual organization",
+            "sensorimotor mapping",
+            "event-related potentials",
+            "EEG"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
       "source": "pubmed",
       "source_id": "43253717",
       "title": "A systematic review and meta-analysis on the effects of sleep and circadian rhythm interventions on suicidal ideation.",
@@ -1410,58 +1650,6 @@
             "meta-analysis"
           ],
           "paper_type": "Meta-analysis",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43252288",
-      "title": "Poor sleep quality is associated with altered cortisol levels in older adults with high anxiety levels: a moderation analysis of Midlife in United States study.",
-      "abstract": "While poor sleep predicts cortisol levels in older adults, the moderating influence of anxiety remains under-examined. This study evaluates whether anxiety alters the association between sleep quality and 12-hour creatinine-adjusted urinary cortisol in community-dwelling older adults. Utilizing biomarker data from the MIDUS 3 study (2017-2022; N = 747, mean age = 66), we performed multiple linear regression-based moderation analysis with bias-corrected bootstrapping and heteroskedasticity-robust standard errors. Anxiety was measured via the STAI scale and sleep quality via the PSQI scale. The adjusted model controlled for mean-centered covariates: BMI, age, LDL, depression (CESD scale), smoking history, sex, and HbA1c. In the simple moderation model, anxiety significantly moderated the sleep-cortisol relationship (Beta = -0.022, 95% CI: [-0.036, -0.007]). Specifically, poorer sleep (higher PSQI score) was associated with lower cortisol levels only among individuals with higher relative anxiety score (Mean +1 SD; Beta= -0.34; 95% CI: [-0.57, -0.104]). Neither sleep quality nor anxiety exhibited significant main effects. In the adjusted model, the moderation effect remained significant. Significant covariate associations included age (Beta = 0.118, 95% CI: [0.038, 0.203]), BMI (Beta = -0.222, 95% CI: [-0.313, -0.129]), and LDL (Beta = 0.028, 95% CI: [0.006, 0.048]). Anxiety significantly moderates the link between sleep quality and cortisol in community-dwelling older adults. These findings suggest that sleep-related endocrine responses may vary according to anxiety levels, highlighting the necessity of assessing anxiety when evaluating stress biomarkers in aging populations.",
-      "authors": [
-        "Laith Ashour",
-        "Kamal Abo Zenha",
-        "Zaid Alomari",
-        "Noura F Al-Nawaiseh",
-        "Mouna Hassan Alallan",
-        "Abeer Kalbounah",
-        "Bashar Quteishat",
-        "Arar Alhawwari",
-        "Abdelhadi Okasha",
-        "Rima Heramas",
-        "Abdelmajid A Alsarhan"
-      ],
-      "published_date": "2026-Dec",
-      "indexed_date": "",
-      "journal": "Sleep epidemiology",
-      "doi": "10.1016/j.sleepe.2026.100145",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43252288/",
-      "categories": [],
-      "keywords": [
-        "Anxiety",
-        "Elderly",
-        "Sleep quality",
-        "Urine cortisol"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 10,
-          "topic": "Human sleep quality and cortisol",
-          "reason": "Epidemiological human study linking PSQI sleep quality to urinary cortisol; does not address sleep homeostasis, EEG/EMG, or animal sleep regulation.",
-          "summary": "In 747 community-dwelling older adults from the MIDUS 3 study, anxiety significantly moderated the association between sleep quality and 12-hour creatinine-adjusted urinary cortisol (Beta = -0.022). Poorer sleep was associated with lower cortisol levels only among individuals with higher anxiety (Mean +1 SD; Beta = -0.34), with no significant main effects of sleep quality or anxiety.",
-          "keywords": [
-            "sleep quality",
-            "anxiety",
-            "urinary cortisol",
-            "older adults",
-            "moderation analysis"
-          ],
-          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1571,6 +1759,58 @@
             "hand rotation task"
           ],
           "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43258126",
+      "title": "Nurse-Led Self-Disclosure Facilitation and Virtual Reality Preoperative Visitation to Improve Sleep, Anxiety, and Cognition in Cardiac Surgery Intensive Care Unit Patients: Randomized Controlled Trial.",
+      "abstract": "Sleep disturbance, anxiety, and cognitive decline are common among patients recovering in the intensive care unit (ICU) after cardiac surgery. Technology-assisted, nonpharmacological nursing interventions may reduce uncertainty and support recovery, but evidence for combining nurse-facilitated patient self-disclosure (ie, articulation by patients of their illness experiences, emotional concerns, and expectations before surgery) with virtual reality (VR) preoperative visitation remains limited. This study aimed to evaluate the effects of nurse-facilitated patient self-disclosure combined with VR preoperative visitation on sleep quality, anxiety, and early postoperative cognitive function among cardiac surgery patients requiring postoperative ICU care. This single-center randomized controlled trial enrolled 194 adults scheduled for elective cardiac surgery at the First Affiliated Hospital of Wenzhou Medical University, China, between January and February 2026. Participants were randomized 1:1 to routine preoperative visitation or the combined intervention in addition to routine care. The intervention comprised nurse-facilitated patient self-disclosure and VR-based ICU orientation within 24 hours before ICU admission, with a reinforcement visit within 48 hours after transfer to the cardiac surgery ward. Outcomes were assessed before preoperative visitation and within 48 hours after ICU-to-ward transfer. The primary outcome was sleep quality, measured using the Richards-Campbell Sleep Questionnaire (RCSQ) composite score. Secondary outcomes were the Self-Rating Anxiety Scale (SAS) raw score and Chinese Mini-Mental State (CMMS) score. Between-group comparisons were adjusted for baseline outcome scores. Two intervention-group participants required postoperative extracorporeal membrane oxygenation and could not complete follow-up; 192 participants were included in the analysis (intervention: n=95; control: n=97). At follow-up, the intervention group had higher RCSQ composite scores (adjusted difference 7.56 points, 95% CI 2.93-12.20; P=.002), lower SAS raw scores (adjusted difference -2.02 points, 95% CI -3.66 to -0.38; P=.02), and higher CMMS scores (adjusted difference 1.56 points, 95% CI 0.36-2.76; P=.01). Findings were consistent across analysis of covariance, linear mixed-effects models, and generalized estimating equations. In this single-center randomized trial, nurse-facilitated patient self-disclosure combined with VR preoperative visitation was associated with better self-reported sleep quality during early ward recovery after cardiac surgery than routine preoperative visitation. Lower anxiety scores and higher cognitive screening scores were also observed at follow-up. These findings support further evaluation of this combined nursing approach, with multicenter trials and longer follow-up needed to establish the clinical importance and persistence of the observed differences. Chinese Clinical Trial Registry (ChiCTR2500115638); https://tinyurl.com/5n8n6nbm.",
+      "authors": [
+        "Yani Yan",
+        "Wenyu Li",
+        "Ruhui Cai",
+        "Mengmeng Chen",
+        "Mengyao Wu",
+        "Yingying Tu",
+        "Wenyi Tu"
+      ],
+      "published_date": "2026-Dec-30",
+      "indexed_date": "",
+      "journal": "Journal of medical Internet research",
+      "doi": "10.2196/104655",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43258126/",
+      "categories": [],
+      "keywords": [
+        "anxiety",
+        "cardiac surgery",
+        "cognition",
+        "intensive care nursing",
+        "nurse-facilitated self-disclosure",
+        "randomized controlled trial",
+        "sleep quality",
+        "virtual reality"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 20,
+        "ai": {
+          "score": 8,
+          "topic": "Preoperative nursing intervention and ICU sleep",
+          "reason": "Clinical trial of nurse-led and VR interventions on patient sleep quality; broad human clinical content with no relevance to sleep neurobiology.",
+          "summary": "This single-center randomized controlled trial evaluated nurse-facilitated patient self-disclosure combined with VR preoperative ICU visitation in 194 adults undergoing elective cardiac surgery. Compared with routine visitation, the combined intervention improved self-reported sleep quality (RCSQ adjusted difference 7.56 points), reduced anxiety (SAS adjusted difference -2.02), and improved cognitive screening scores (CMMS adjusted difference 1.56) at early follow-up.",
+          "keywords": [
+            "Nurse-facilitated self-disclosure",
+            "Virtual reality preoperative visitation",
+            "Cardiac surgery",
+            "Intensive care unit",
+            "Sleep quality"
+          ],
+          "paper_type": "Clinical Trial",
           "digest_pick": true
         }
       }
@@ -1745,103 +1985,6 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43257515",
-      "title": "[Efficacy and tolerability of dose-stratified therapy with prolonged-release ethylmethylhydroxypyridine succinate in patients with chronic cerebral ischemia. (Results of the PARMA open-label prospective observational study)].",
-      "abstract": "To prospectively analyze the efficacy and tolerability of dose-stratified therapy with prolonged-release ethylmethylhydroxypyridine succinate (pEMHP) administered at different dosages to patients with chronic cerebral ischemia (CCI) and to develop a prognostic model for determining the optimal drug dosage. This open-label, prospective, observational study included 60 patients with CCI receiving standard baseline therapy. Patients in Group 1 received pEMHP (Armadin Long) at a dose of 375 mg/day, while those in Group 2 received 750 mg/day; the treatment duration was 6 weeks. Patient status was assessed using the MoCA, IFT, FCSRT-IR, HADS, ASS, ISI, ARMS-7, and GROC scales, and adverse events (AEs) were recorded. By week 4, all parameters showed improvement, with the exception of FCSRT-IR; by week 6, all measures (including FCSRT-IR) had improved. Efficacy was higher in Group 2 (750 mg/day) than in Group 1 (375 mg/day) based on MoCA scores at Visit 2 and FCSRT-IR scores at Visit 3. The treatment effect was influenced by age, sleep quality, and the presence of diabetes mellitus (DM). In Group 2 patients aged<65 years without baseline sleep disturbances, a significantly greater improvement in MoCA scores was observed by week 4 (1.85 points; p=0.013); in subjects aged ≥65 years with DM, a more pronounced increase was seen in FCSRT-IR scores at week 6 (2.45 points; p=0.004). Improvement was rated as moderate to marked by 83.3% and 86.7% of patients in the 1st and 2nd groups, respectively, respectively. No adverse events were reported. PEMHP is effective and safe in patients with CCI; it improves cognitive function and sleep quality, while alleviating anxiety-depressive symptoms and asthenia. A dose of 750 mg/day is preferred in patients aged<65 years without sleep disorders and in patients aged ≥65 years with DM. A personalized approach to therapy with pEMHP is recommended, taking into account individual clinical characteristics such as age, sleep quality, and comorbid conditions.",
-      "authors": [
-        "I N Samartsev",
-        "S A Zhivolupov",
-        "V V Ponomarev",
-        "Yu S Butakova"
-      ],
-      "published_date": "2026",
-      "indexed_date": "2026-12-30",
-      "journal": "Zhurnal nevrologii i psikhiatrii imeni S.S. Korsakova",
-      "doi": "10.17116/jnevro2026126121140",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257515/",
-      "categories": [],
-      "keywords": [
-        "Armadin Long",
-        "chronic cerebral ischemia",
-        "cognitive impairment",
-        "dosage stratification",
-        "neuropsychological tests",
-        "prolonged-release ethylmethylhydroxypyridine succinate",
-        "treatment adherence"
-      ],
-      "publication_types": [
-        "Journal Article",
-        "Observational Study",
-        "English Abstract"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 6,
-          "topic": "Cerebral ischemia drug trial",
-          "reason": "Open-label human observational drug study in chronic cerebral ischemia with sleep quality as a secondary variable; not relevant to sleep neurobiology.",
-          "summary": "This open-label prospective observational study evaluated dose-stratified prolonged-release ethylmethylhydroxypyridine succinate (375 vs 750 mg/day for 6 weeks) in 60 patients with chronic cerebral ischemia. Cognitive function and sleep quality improved, with greater efficacy at 750 mg/day in younger patients without sleep disturbances and in older patients with diabetes; no adverse events were reported.",
-          "keywords": [
-            "chronic cerebral ischemia",
-            "ethylmethylhydroxypyridine succinate",
-            "cognitive impairment",
-            "dose stratification",
-            "prolonged-release formulation"
-          ],
-          "paper_type": "Clinical Study",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43256021",
-      "title": "Problematic smartphone use and depressive symptoms among Chinese university students: the moderating role of sleep timing.",
-      "abstract": "Problematic smartphone use (PSU) is a growing concern in university mental health, yet the conditions under which its association with depressive symptoms is amplified remain poorly understood. Using a large sample of Chinese university students (N = 2,130 after data-quality screening; 73.8% female; four institutions in Fujian Province), the present study examined whether sleep timing moderates the PSU-depression link and decomposed PSU into three components (social media use, gaming/gambling, and separation anxiety). Hierarchical regression showed that social media use was the strongest predictor of depressive symptoms (fully standardized β = 0.35, t = 14.09, p < 0.001), with the three components together explaining 29.1% of incremental variance (f2 = 0.419). Sleep timing significantly moderated the association between overall PSU and depression (b = 0.085, SE = 0.013, t = 6.44, p < 0.001, ΔR2 = 0.014): simple slopes increased from 0.236 (early sleepers, -1 SD; 95% CI [0.197, 0.276]) to 0.394 (late sleepers, +1 SD; 95% CI [0.362, 0.426]), and Johnson-Neyman analysis indicated that the association was significant across the entire range of sleep timing, strengthening overall as bedtime became later. The moderation was robust to the inclusion of covariates, to re-inclusion of careless responders (b = 0.061, t = 5.14, p < 0.001 in the full sample), and to treating bedtime as a categorical rather than equal-interval predictor (omnibus F(4, 2,120) = 5.80, p < 0.001). A relative importance analysis confirmed the dominance of the social media component. Common method bias tests (marker-variable correction with an objective behavioral indicator) supported the substantive interpretation. Findings indicate a statistically significant conditional association whose strength varies with sleep timing, and identify sleep-digital hygiene as a candidate target for future longitudinal and intervention research.",
-      "authors": [
-        "Dihua Chen",
-        "Jing Ye",
-        "Qiaoming Li",
-        "Dexuan Zhao"
-      ],
-      "published_date": "2026",
-      "indexed_date": "2026-12-30",
-      "journal": "Frontiers in psychology",
-      "doi": "10.3389/fpsyg.2026.1978738",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43256021/",
-      "categories": [],
-      "keywords": [
-        "depressive symptoms",
-        "moderation",
-        "problematic smartphone use",
-        "relative importance analysis",
-        "sleep timing",
-        "university students"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 6,
-          "topic": "Smartphone use, depression, sleep timing",
-          "reason": "Large human student survey on smartphone use and depression moderated by sleep timing; outside the researcher's animal and mechanistic scope.",
-          "summary": "In a cross-sectional study of 2,130 Chinese university students, the authors examined whether sleep timing moderates the association between problematic smartphone use and depressive symptoms. Social media use was the strongest PSU component predicting depressive symptoms, and the PSU–depression association strengthened as bedtime became later.",
-          "keywords": [
-            "problematic smartphone use",
-            "depressive symptoms",
-            "sleep timing",
-            "social media use",
-            "moderation analysis"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
       "source_id": "43254283",
       "title": "Adjust, Stratify, or Avoid? Screening as a Collider in Lifestyle-Colorectal Cancer Epidemiology.",
       "abstract": "To show how conditioning on colorectal cancer (CRC) screening as a potential collider influences estimates of lifestyle-CRC associations and to provide guidance for addressing screening in lifestyle-cancer studies. We used directed acyclic graphs (DAGs), Monte Carlo simulation 500 replications of 15,000 individuals) and an empirical illustration in the UK Biobank (37,786 participants; 513 incident CRC cases). Sleep duration and two dietary patterns were the exposures. We compared four analytical strategies: (1) full-cohort analysis without screening adjustment, (2) full-cohort analysis with screening adjustment, (3) restriction to unscreened individuals, and (4) restriction to screened individuals. In the simulation, the full-cohort analysis without screening adjustment approximately recovered the true lifestyle-CRC effects. In contrast, adjustment for screening or restriction to screening-defined subgroups distorted estimates, with the direction and magnitude of bias varying by exposure. Short sleep associations were attenuated after conditioning on screening, while dietary pattern associations were either exaggerated or inflated depending on whether the true association was protective or harmful. In the UK Biobank illustration, estimates also differed across screening-defined subgroups. The short sleep-CRC association was positive among unscreened individuals but reversed direction among screened individuals, although with wide confidence intervals. Dietary pattern estimates showed mainly quantitative differences across screening strata. Whether to condition on CRC screening is context specific: it depends on the target estimand and on the causal role screening plays for that estimand, and screening should not be adjusted for by default. Clear estimand definition, DAG-guided analysis and sensitivity analyses are needed to avoid collider-related misinterpretation. People who participate in bowel cancer screening differ systematically from those who do not. Screening participants are often more health-conscious and have healthier lifestyle behaviours, while some undergo screening because of a family history of bowel cancer or other factors that increase their underlying risk. In studies examining the relationship between lifestyle factors and bowel cancer, researchers commonly adjust for screening participation or restrict analyses to screened or unscreened groups. Using simulated datasets in which the true relationships were known, we found that analysing the entire population without adjusting for screening produced estimates that were closest to the true effects. In contrast, adjusting for screening or analysing screened and unscreened individuals separately introduced bias, resulting in weaker, stronger, or even reversed associations. Similar patterns were observed in analyses of UK Biobank data. These findings suggest that decisions about whether and how to account for screening should be guided by a clearly defined research question and an explicit causal framework, rather than by routine statistical adjustment.",
@@ -1881,142 +2024,6 @@
             "UK Biobank"
           ],
           "paper_type": "Methods/Resource",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43252240",
-      "title": "Multidomain Analysis of Chronic Pain Intensity in Labor-Intensive Occupations: Insights from Network and Regression Modeling.",
-      "abstract": "Construction workers face high exposure to physically demanding and repetitive tasks, making them vulnerable to chronic musculoskeletal pain. While prior studies often evaluate pain risk factors in isolation, this study uses an integrative framework, combining correlation analysis, network modeling, and ordinal regression, to identify key predictors of pain intensity among construction laborers. A validated survey was administered to 90 workers, capturing data on physical function, mental health, sleep disturbance, job characteristics, injury history, and demographics. Survey domains were validated using reliability testing and exploratory factor analysis. Spearman correlations showed strong associations between pain intensity and awkward postures (ρ = 0.60), sleep disturbance due to pain (ρ = 0.69), fatigue (ρ = 0.75), and injury frequency (ρ = 0.86). Network analysis revealed that pain interference, sleep disturbance, fatigue, and injury frequency were structurally central variables. Regression modeling identified sleep disturbance (p = 0.004), repetitive task difficulty (p = 0.003), injury frequency (p < 0.001), and age (p = 0.001) as significant predictors. The findings highlight the value of a multidimensional approach in understanding chronic pain risks in labor-intensive work. This framework supports targeted safety interventions and offers a foundation for proactive worker health monitoring in the construction industry.",
-      "authors": [
-        "Matin Jahani Jirsaraei",
-        "Seiyon Lee",
-        "Secili DeStefano",
-        "Lynn H Gerber",
-        "Wenying Ji",
-        "Siddhartha Sikdar"
-      ],
-      "published_date": "2026-Aug",
-      "indexed_date": "",
-      "journal": "Journal of construction engineering and management",
-      "doi": "10.1061/jcemd4.coeng-17810",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43252240/",
-      "categories": [],
-      "keywords": [
-        "Chronic pain",
-        "Construction workers",
-        "Injury prevention",
-        "Network analysis"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 5,
-          "topic": "Pain and sleep disturbance survey",
-          "reason": "Occupational survey of chronic pain with sleep disturbance as a covariate; broad human survey work outside the researcher's mechanistic focus.",
-          "summary": "This study combined correlation analysis, network modeling, and ordinal regression to identify predictors of chronic pain intensity among 90 construction laborers. Fatigue, injury frequency, sleep disturbance due to pain, and awkward postures were strongly associated with pain intensity, while regression identified sleep disturbance, repetitive task difficulty, injury frequency, and age as significant predictors.",
-          "keywords": [
-            "chronic musculoskeletal pain",
-            "construction workers",
-            "sleep disturbance",
-            "injury frequency",
-            "network analysis"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43257207",
-      "title": "Pittsburgh Sleep Quality Index-Based Grouping and Laboratory Characterization of Sleep Disturbance in Perimenopausal Women.",
-      "abstract": "Sleep disturbance is common during the menopausal transition, but its cross-sectional relationships with thyroid function and inflammatory markers remain incompletely characterized in routine clinical care. A single-center, retrospective, record-based, cross-sectional study was conducted among women evaluated between January 2023 and December 2025. The primary objective was to assess associations between continuous Pittsburgh Sleep Quality Index (PSQI) total score and laboratory markers. Secondary analyses used PSQI-defined sleep disturbance (PSQI &#8805;7), and PSQI &#62;5 was examined as a sensitivity threshold. Of 322 electronic records screened, 246 women met all eligibility criteria; 102 had PSQI &#8805;7, and 144 had PSQI &#60;7. Compared with the PSQI &#60;7 group, women with PSQI &#8805;7 had higher high-sensitivity C-reactive protein (hs-CRP; 2.45 &#177; 0.97 versus 1.92 &#177; 0.79 mg/L) and thyroid-stimulating hormone (TSH; median 3.40 versus 2.96 mIU/L), and lower total thyroxine (T4; 88.58 &#177; 13.87 versus 96.09 &#177; 13.91 nmol/L), free thyroxine (FT4; 13.82 &#177; 1.72 versus 15.24 &#177; 1.78 pmol/L), and free triiodothyronine (FT3; 4.09 &#177; 0.54 versus 4.42 &#177; 0.54 pmol/L; all P &#60; 0.001). In covariate-adjusted models, each 1-standard-deviation (SD) increase in hs-CRP and TSH was associated with a 0.80-point (95% confidence interval [CI], 0.44&#8211;1.16) and 0.67-point (95% CI, 0.23&#8211;1.11) higher PSQI score, respectively. Each 1-SD increase in T4, FT4, and FT3 was associated with a 0.83-point (95% CI, 0.40&#8211;1.26), 1.12-point (95% CI, 0.74&#8211;1.50), and 0.83-point (95% CI, 0.42&#8211;1.24) lower PSQI score, respectively. Parathyroid hormone was not associated with PSQI. The exploratory combined biomarker model had an apparent area under the receiver operating characteristic curve of 0.844 (95% CI, 0.795&#8211;0.892) and a bootstrap optimism-corrected value of 0.830 (bootstrap interval, 0.786&#8211;0.882). These cross-sectional findings identify associations but do not establish causality or clinical diagnostic utility.",
-      "authors": [
-        "Yue Pan",
-        "Chennuo Wu",
-        "Ng PakSing"
-      ],
-      "published_date": "2026-Dec-08",
-      "indexed_date": "2026-12-30",
-      "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/71954",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257207/",
-      "categories": [],
-      "keywords": [],
-      "publication_types": [
-        "Journal Article",
-        "Video-Audio Media"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 5,
-          "topic": "Perimenopausal sleep disturbance markers",
-          "reason": "Cross-sectional human clinical record study using PSQI and lab markers in perimenopausal women; not relevant to sleep neuroscience mechanisms.",
-          "summary": "In a retrospective cross-sectional study of 246 perimenopausal women, poorer sleep quality (PSQI ≥7) was associated with higher hs-CRP and TSH and lower thyroid hormones T4, FT4, and FT3. Adjusted models showed each 1-SD increase in hs-CRP and TSH was associated with higher PSQI scores, whereas higher T4, FT4, and FT3 were associated with lower PSQI scores.",
-          "keywords": [
-            "Pittsburgh Sleep Quality Index",
-            "perimenopausal women",
-            "hs-CRP",
-            "thyroid-stimulating hormone",
-            "thyroid hormones"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43255492",
-      "title": "Transcriptomic characterization of tonsillar tissues in SAPHO syndrome: immune activation and epithelial barrier alterations.",
-      "abstract": "SAPHO syndrome (synovitis, acne, pustulosis, hyperostosis, and osteitis) is a rare chronic autoinflammatory disorder of incompletely defined etiology. The tonsils are considered a key pathogenic factor for SAPHO syndrome; however, the molecular mechanisms underlying their pathogenic role remain poorly understood. Tonsillar tissue samples were prospectively collected from patients with SAPHO syndrome and obstructive sleep apnea (OSA) for RNA sequencing analysis. Differentially expressed genes (DEGs) were identified and functionally characterized using Gene Ontology, Kyoto Encyclopedia of Genes and Genomes pathway analyses, and Gene Set Enrichment Analysis. Protein-protein interaction networks were constructed, and hub genes were identified. Immune cell infiltration analysis was also conducted. Finally, correlation analysis was performed to tentatively examine associations between the identified genes and infiltrating immune cell subtypes. A total of 404 DEGs were identified (126 upregulated and 278 downregulated). The upregulated genes were primarily enriched in immune and inflammatory signaling pathways, while the downregulated genes were associated with epidermal development. IL1A, IL17A, IL7R, and CD40LG were identified as hub genes. This study explored the transcriptomic characteristics of tonsil tissue in SAPHO syndrome, providing a preliminary and exploratory reference for further research on the potential role of the tonsils in the initiation and progression of this disease.",
-      "authors": [
-        "Qiong Wu",
-        "Shi Ru Xie",
-        "Zhi Jiao Zhang",
-        "Bi Qing Cao",
-        "Cui Li Cao",
-        "Feng Luan",
-        "Zhan Chi Zhang"
-      ],
-      "published_date": "2026",
-      "indexed_date": "2026-12-30",
-      "journal": "Frontiers in medicine",
-      "doi": "10.3389/fmed.2026.1977285",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43255492/",
-      "categories": [],
-      "keywords": [
-        "RNA-seq",
-        "SAPHO syndrome",
-        "cytokines",
-        "immune regulation",
-        "tonsillectomy"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 20,
-        "ai": {
-          "score": 4,
-          "topic": "SAPHO syndrome tonsil transcriptomics",
-          "reason": "Autoinflammatory disease transcriptomics using OSA controls; sleep apnea appears only as a tissue source, a keyword collision.",
-          "summary": "This study performed RNA sequencing on tonsillar tissues from patients with SAPHO syndrome and obstructive sleep apnea controls to characterize differential gene expression and immune infiltration. It identified 404 differentially expressed genes, with upregulated genes enriched in immune and inflammatory signaling, downregulated genes linked to epidermal development, and IL1A, IL17A, IL7R, and CD40LG as hub genes.",
-          "keywords": [
-            "SAPHO syndrome",
-            "tonsillar tissue",
-            "RNA-seq",
-            "immune activation",
-            "epithelial barrier"
-          ],
-          "paper_type": "Research Article",
           "digest_pick": true
         }
       }

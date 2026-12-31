@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2026-12-30T19:49:59.091524+00:00",
+  "generated_at": "2026-12-31T01:50:58.832102+00:00",
   "window": {
     "start": "2026-12-29",
     "end": "2026-12-31"
@@ -10,17 +10,17 @@
     "label": "EEG & Signal Methods",
     "description": "EEG signal processing, sleep staging, neural time series, modeling, and practical analysis methods."
   },
-  "raw_count": 79,
+  "raw_count": 83,
   "retrieved_source_counts": {
-    "pubmed": 172,
-    "biorxiv": 24,
-    "medrxiv": 10,
+    "pubmed": 181,
+    "biorxiv": 28,
+    "medrxiv": 11,
     "arxiv": 6
   },
   "raw_source_counts": {
-    "pubmed": 51,
-    "biorxiv": 19,
-    "medrxiv": 4,
+    "pubmed": 52,
+    "biorxiv": 21,
+    "medrxiv": 5,
     "arxiv": 5
   },
   "prefiltered_count": 40,
@@ -30,9 +30,9 @@
   "featured_count": 25,
   "source_counts": {
     "biorxiv": 9,
-    "pubmed": 24,
+    "pubmed": 23,
     "arxiv": 4,
-    "medrxiv": 3
+    "medrxiv": 4
   },
   "errors": {},
   "ai": {
@@ -42,8 +42,8 @@
     "model": "deepseek-v4-flash",
     "api_key_env": "DEEPSEEK_API_KEY",
     "ranked_count": 40,
-    "newly_ranked": 28,
-    "newly_summarized": 28,
+    "newly_ranked": 3,
+    "newly_summarized": 3,
     "digest_count": 40,
     "digest_min": 40,
     "digest_max": 40,
@@ -54,12 +54,12 @@
     "status": "active",
     "profile_hash": "499752acfd365ca78e2d",
     "usage": {
-      "requests": 8,
-      "prompt_tokens": 24939,
-      "prompt_cache_hit_tokens": 2176,
-      "prompt_cache_miss_tokens": 22763,
-      "completion_tokens": 5874,
-      "total_tokens": 30813
+      "requests": 2,
+      "prompt_tokens": 3502,
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 2862,
+      "completion_tokens": 683,
+      "total_tokens": 4185
     },
     "pricing_cny_per_million": {
       "currency": "CNY",
@@ -68,27 +68,27 @@
       "input_cache_miss": 1.0,
       "output": 2.0
     },
-    "run_cost_cny": 0.034555,
+    "run_cost_cny": 0.004241,
     "billing": {
       "currency": "CNY",
       "run_usage": {
-        "requests": 8,
-        "prompt_tokens": 24939,
-        "prompt_cache_hit_tokens": 2176,
-        "prompt_cache_miss_tokens": 22763,
-        "completion_tokens": 5874,
-        "total_tokens": 30813
+        "requests": 2,
+        "prompt_tokens": 3502,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 2862,
+        "completion_tokens": 683,
+        "total_tokens": 4185
       },
-      "run_cost_cny": 0.034555,
+      "run_cost_cny": 0.004241,
       "daily_usage": {
-        "requests": 8,
-        "prompt_tokens": 24939,
-        "prompt_cache_hit_tokens": 2176,
-        "prompt_cache_miss_tokens": 22763,
-        "completion_tokens": 5874,
-        "total_tokens": 30813
+        "requests": 10,
+        "prompt_tokens": 28441,
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 25625,
+        "completion_tokens": 6557,
+        "total_tokens": 34998
       },
-      "daily_cost_cny": 0.034555,
+      "daily_cost_cny": 0.038796,
       "pricing_cny_per_million": {
         "currency": "CNY",
         "unit_tokens": 1000000,
@@ -101,6 +101,48 @@
     "analyzed_count": 40
   },
   "papers": [
+    {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.26.776872",
+      "title": "EEG-FilterCheck: Sub-Hertz and Phase-Response Shortcuts Hijack Modern EEG Foundation Models",
+      "abstract": "Large-scale electroencephalography foundation models (EEG-FMs) promise cross-dataset transfer across heterogeneous clinical and wearable recordings--settings where preprocessing pipelines routinely differ by fractions of a hertz in high-pass filter (HPF) cutoff (0.1, 0.5, vs. 1.0 Hz) or filter phase response (online causal firmware vs. offline zero-phase archives). We introduce EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG-FMs (spanning up to 800,000 pretraining hours: Meta UBM, MIND-EEG, CBraMod, LaBraM, LUNA, BrainOmni, BIOT, and EEGPT), a from-scratch supervised CNN (EEGNet), and two classical baselines (log-bandpower+LR, Riemannian Tangent Space) across five public cross-session/cross-night datasets (n=73 analyzed subjects across 2-64 channels and three paradigms: motor imagery, ErrP, and sleep staging). We uncover four findings. First, pretraining scale does not confer invariance: even inside Meta's official 0.1-75 Hz + notch processor, Meta UBM (113k h) jumps from 0.512 to 0.921 on EEGMMIDB (n=30) and 0.644 to 0.964 on BCI IV 2a, while MIND-EEG (800k h) inverts reversed-skew AUROC down to 0.016 completely frozen. Second, identical-passband causal vs. zero-phase filtering (0.5-40 Hz sosfilt vs. sosfiltfilt) hijacks all eight EEG-FMs (delta = +0.14 to +0.45) and EEGNet (0.995 to 0.013). Third, shortcut vulnerability is SNR-gated and tokenizer-specific: on high-SNR Sleep-EDF (Wake vs. N2/N3, AUROC 0.95-0.99), models barely shift (delta <= 0.03), creating a false sense of security; at realistic partial confounding (p=0.70-0.80) on moderate-SNR motor imagery, major FMs flip 1.8x-2.5x faster than from-scratch EEGNet. Sharp spectral cuts (20 Hz notch, 40/35 Hz LPF) selectively disrupt STFT-tokenized BIOT (+0.30 / +0.41) while gain shifts (1.08x) hit Meta UBM (+0.15) and leave z-scored models untouched (0.00). Fourth, randomized HPF augmentation works--provided cutoffs stay >= max(f_train): 0.3-1.5 Hz cuts the fine-tuned flip gap 4.6x-6.8x on CBraMod and LaBraM while raising clean AUROC +5-8 pts, whereas LUNA requires 1.0-2.5 Hz (5.0x reduction; fixed 1.5 Hz hits 0.000).",
+      "authors": [
+        "Shah, F.",
+        "Karnani, D."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.26.776872",
+      "url": "https://doi.org/10.64898/2026.12.26.776872",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 102,
+        "ai": {
+          "score": 95,
+          "topic": "EEG foundation-model filter/phase sensitivity",
+          "reason": "Directly relevant to signal-normalization and cross-dataset transfer: it quantifies how high-pass filter cutoffs and phase response break EEG foundation models, including nights/sleep staging, and offers a reproducible diagnostic suite useful for harmonizing animal and human recording pipelines.",
+          "summary": "Introduces EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG foundation models alongside EEGNet and classical baselines across five public datasets. It shows that high-pass filter cutoffs and causal versus zero-phase filtering heavily alter model AUROC (even dropping Meta UBM from 0.512 to 0.921 and EEGNet from 0.995 to 0.013), with vulnerability gated by SNR and tokenizer type, while randomized HPF augmentation can reduce flip gaps and improve clean AUROC.",
+          "keywords": [
+            "EEG foundation models",
+            "high-pass filtering",
+            "phase response",
+            "shortcut learning",
+            "inter-subject robustness"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
     {
       "source": "biorxiv",
       "source_id": "10.64898/2026.12.29.777264",
@@ -393,61 +435,6 @@
             "self-supervised learning",
             "early detection",
             "APP/PS1 mice"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.25.776810",
-      "title": "Spatial and temporal brain dynamics for stroke patient stratification",
-      "abstract": "Clinical assessments of stroke-related disability may overlook heterogeneity in the underlying neural dynamics. Here, we develop a dual-axis framework that captures spatial and temporal features of brain activity using a common electroencephalographic measure derived from recurrence quantification analysis. In 50 stroke survivors and 50 healthy controls, interhemispheric asymmetry differed markedly between groups, whereas temporal reactivity showed substantial overlap. Among stroke survivors, the two features showed little linear correlation (r = -0.074) and distinct clinical associations. Spatial asymmetry differed across disability strata, whereas greater temporal reactivity was associated with greater independence in daily activities after adjustment for age and time since stroke. Unsupervised clustering identified two EEG-defined subgroups distinguished primarily by spatial asymmetry, without significant differences in baseline clinical severity. Together, these findings support a multidimensional view of post-stroke neural heterogeneity and provide a quantitative framework for integrating neurophysiological features into clinical stratification.",
-      "authors": [
-        "Liu, Q.",
-        "Liu, S.",
-        "Zhang, J.",
-        "Lin, X.",
-        "Gollo, L.",
-        "Zhang, Y.",
-        "Li, W.",
-        "Liu, W.",
-        "Lu, H.",
-        "Zhao, Y.",
-        "Jiao, R.",
-        "Xu, J.",
-        "Zhang, Y.",
-        "Xu, D.",
-        "Wu, K."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.25.776810",
-      "url": "https://doi.org/10.64898/2026.12.25.776810",
-      "categories": [
-        "neuroscience"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 33,
-        "ai": {
-          "score": 58,
-          "topic": "EEG recurrence quantification for stroke stratification",
-          "reason": "Computationally simple, interpretable EEG feature framework (recurrence quantification, dual spatial/temporal axes) with unsupervised clustering; transferable methodological idea though clinically distant from sleep.",
-          "summary": "Developed a dual-axis EEG framework using recurrence quantification analysis to capture spatial asymmetry and temporal reactivity in 50 stroke survivors and 50 controls. Spatial asymmetry differed markedly between groups and across disability strata, while greater temporal reactivity was associated with daily-activity independence; unsupervised clustering identified two EEG-defined subgroups.",
-          "keywords": [
-            "stroke",
-            "EEG",
-            "recurrence quantification analysis",
-            "interhemispheric asymmetry",
-            "patient stratification"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -1068,6 +1055,56 @@
       }
     },
     {
+      "source": "biorxiv",
+      "source_id": "10.64898/2026.12.27.776933",
+      "title": "Shared dominant and distinct higher-order neural response patterns in autism during naturalistic viewing",
+      "abstract": "Reduced neural synchrony during naturalistic processing is a prominent feature of autism spectrum disorder (ASD), yet its underlying spatial organization remains poorly understood. Do children with ASD respond less consistently within shared neural response configurations, or does reduced synchrony reflect a different organization of stimulus-driven neural activity? To distinguish these possibilities, we analyzed electroencephalography (EEG) recorded from 20 children with ASD and 20 typically developing (TD) children during naturalistic cartoon viewing. Inter-subject correlation (ISC) revealed reduced neural synchrony in ASD. We then combined pooled and group-specific reliable components analysis (RCA) to determine whether this reduction occurred within shared or differentiated spatial response configurations. Pooled RCA revealed reduced synchrony in ASD across the first two components, whereas group-specific RCA uncovered a component-dependent organization. The dominant response mode exhibited strong cross-group spatial correspondence despite reduced temporal synchrony in ASD, with no significant advantage of diagnosis-matched spatial filters. In contrast, two other reliable response modes emerged in TD but not ASD children and exhibited weaker cross-group spatial correspondence. Simulations further demonstrated that pooled RCA effectively recovered shared spatial patterns but increasingly obscured spatial differentiation as the underlying group-specific patterns diverged. Together, these findings reveal that altered neural synchrony in ASD is not characterized by a uniform reduction in response reliability or a global reorganization of spatial response patterns. Rather, shared dominant spatial organization coexists with reduced temporal convergence and differentiation in the organization of additional reliable response modes. This dissociation provides a multidimensional framework for understanding neural heterogeneity in ASD during naturalistic processing.",
+      "authors": [
+        "Wu, J.",
+        "Zhao, W.",
+        "Wang, H.",
+        "Wang, M.",
+        "Ma, T.",
+        "Yu, S.",
+        "Wang, F.",
+        "Cao, A.",
+        "WANG, X.",
+        "Kong, L."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "biorxiv",
+      "doi": "10.64898/2026.12.27.776933",
+      "url": "https://doi.org/10.64898/2026.12.27.776933",
+      "categories": [
+        "neuroscience"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 35,
+        "ai": {
+          "score": 35,
+          "topic": "Intersubject correlation and RCA in autism",
+          "reason": "Naturalistic-viewing ISC/RCA decomposition is an interpretable neural time-series method, but the application is clinical developmental autism research with no sleep, animal, or algorithmic-efficiency contribution.",
+          "summary": "Using EEG from 20 autism spectrum disorder (ASD) and 20 typically developing children during naturalistic cartoon viewing, the study combined inter-subject correlation with pooled and group-specific reliable components analysis. ASD showed reduced neural synchrony within a shared dominant spatial response mode, while two additional reliable response modes emerged in typically developing children but not in ASD.",
+          "keywords": [
+            "autism spectrum disorder",
+            "naturalistic viewing",
+            "inter-subject correlation",
+            "reliable components analysis",
+            "EEG neural synchrony"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
       "source": "pubmed",
       "source_id": "43257303",
       "title": "A Reproducible Neuro-Symbolic Protocol for Open-Vocabulary EEG-to-Text Decoding via Concept Grounding.",
@@ -1150,59 +1187,6 @@
             "DICS beamforming"
           ],
           "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43256814",
-      "title": "Neural coupling reorganization after stroke: from multi-scale decoupling to neuromodulator-oscillation constrained recovery.",
-      "abstract": "Stroke is increasingly understood as a perturbation of whole-brain network coupling rather than a localized lesion. This review synthesizes evidence that acute focal damage propagates via diaschisis and structural-functional uncoupling, producing a characteristic coexistence of large-scale decoupling and pathological hypercoupling across cortical, cerebellar, and spinal motor pathways. Recovery is then reconceptualized not as a binary \"good versus poor\" outcome but as a spectrum of reorganization phenotypes-ipsilesional cohesion reconstruction and small-world topology restoration in favorable trajectories; pathological coupling consolidation and structure-function mismatch in stagnant ones; with partially compensated, maladaptively consolidated, and dynamically transitional states in between. At the mechanistic level, we propose a \"modulator-oscillation dual bottleneck\" framework: stroke-induced depletion of neuromodulators (dopamine, serotonin, acetylcholine) impairs parvalbumin-positive interneuron-driven gamma synchrony, which in turn degrades the temporal precision of spike-timing-dependent plasticity, preventing structurally reorganized circuits from consolidating into efficient functional coupling. This account may explain why structural repair alone is insufficient and why recovery plateaus despite intact anatomy. We further map how multimodal imaging and electrophysiology (fMRI, DTI, EEG/MEG, TMS-EEG) can index coupling states and translate the framework into connectome-guided neuromodulation, closed-loop brain-computer interfaces, paired vagus nerve stimulation, and interlimb coupling-augmented behavioral training. Key unresolved questions - causal inference, individual precision regulation, cross-scale unification, and neuro-vascular-glymphatic coupling - are outlined as a shift from symptom-oriented compensation toward mechanism-driven coupling reorganization in precision stroke rehabilitation.",
-      "authors": [
-        "Yihan Cao",
-        "Rui Lan",
-        "Zhenqiang Zhang",
-        "Juyuan Chai",
-        "Linlin Luo",
-        "Ziyan Fan",
-        "Yali Zhan",
-        "Xinyi Li",
-        "Jing Tang",
-        "Yong Zhang"
-      ],
-      "published_date": "2026-Dec-31",
-      "indexed_date": "",
-      "journal": "Reviews in the neurosciences",
-      "doi": "10.1515/revneuro-2026-0242",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43256814/",
-      "categories": [],
-      "keywords": [
-        "gamma oscillations",
-        "neural coupling",
-        "neuromodulation",
-        "neurorehabilitation",
-        "stroke recovery"
-      ],
-      "publication_types": [
-        "Journal Article",
-        "Review"
-      ],
-      "extra": {
-        "prefilter_score": 30,
-        "ai": {
-          "score": 30,
-          "topic": "Stroke network coupling review",
-          "reason": "Narrative review of stroke network reorganization and neuromodulator-oscillation hypotheses; conceptual and clinical, with little actionable EEG computation.",
-          "summary": "This review synthesizes evidence that stroke perturbs whole-brain network coupling through diaschisis and structural-functional uncoupling, producing large-scale decoupling with pathological hypercoupling along cortical, cerebellar, and spinal motor pathways. It proposes a modulator-oscillation dual bottleneck framework linking neuromodulator depletion and impaired parvalbumin-positive interneuron-driven gamma synchrony to limited consolidation of reorganized circuits, and maps multimodal imaging and electrophysiology to connectome-guided neuromodulation and neurorehabilitation.",
-          "keywords": [
-            "stroke recovery",
-            "neural coupling",
-            "gamma oscillations",
-            "neuromodulation",
-            "diaschisis"
-          ],
-          "paper_type": "Review",
           "digest_pick": true
         }
       }
@@ -1309,7 +1293,7 @@
       "source": "medrxiv",
       "source_id": "10.64898/2026.10.18.26365823",
       "title": "Heart rate at rest and during sleep after semaglutide initiation: a matched cohort study with a negative-control exposure",
-      "abstract": "Study Objectives.Glucagon-like peptide-1 (GLP-1) receptor agonists raise resting heart rate. We asked whether, after semaglutide initiation, the increase is larger during rapid eye movement (REM) sleep than during non-rapid eye movement (NREM) sleep. Methods.In the Human Phenotype Project, an Israeli cohort of generally healthy adults aged 40 to 70 years, 96 of 494 self-reported semaglutide initiators had a home sleep study (WatchPAT; sleep stages estimated from peripheral arterial tone and actigraphy) before and at least three months after starting. Each was propensity-matched 1:1 to a never-user of GLP-1 drugs measured at the same visits. We estimated the initiators change minus their controls change (difference-in-differences). The REM minus NREM contrast was designated primary after an exploratory analysis. Results.Relative to controls (90 to 94 pairs), heart rate rose during nocturnal wake (+3.89 beats per minute [bpm], 95% confidence interval 2.35 to 5.44), NREM sleep (+4.82 bpm, 3.12 to 6.52) and REM sleep (+6.25 bpm, 4.42 to 7.91); the REM increase exceeded the NREM increase by 1.42 bpm (0.98 to 1.89). The excess persisted across matching designs and on a relative scale; the proportion of REM sleep did not change. Never-users with similar weight loss showed no REM sleep heart-rate rise (+0.40 bpm, -0.63 to 1.50). Heart-rate variability decreases disappeared after adjustment for heart rate. Conclusions.Semaglutide initiation was associated with higher heart rate throughout sleep, most during REM sleep, unexplained by weight loss. Clinic measurements may understate this effect. Confirmation with polysomnographic staging is needed. Graphical Abstract O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=112 SRC=\"FIGDIR/small/26365823v1_ufig1.gif\" ALT=\"Figure 1\"> View larger version (35K): org.highwire.dtl.DTLVardef@1dd63b4org.highwire.dtl.DTLVardef@1bcfcedorg.highwire.dtl.DTLVardef@81472borg.highwire.dtl.DTLVardef@1675d70_HPS_FORMAT_FIGEXP M_FIG C_FIG Statement of SignificanceGlucagon-like peptide-1 receptor agonists lower body weight and cardiovascular risk but raise heart rate, an effect usually measured while patients sit awake in a clinic. Whether it differs between sleep stages has not been formally tested. After people started semaglutide, heart rate rose in every sleep stage estimated by a home sleep apnea test, most during rapid eye movement sleep; weight loss did not explain it. A higher sleeping heart rate on a wearable after starting the drug may therefore be an expected effect, not illness. Whether the rise matters for patients with heart disease, in whom rapid eye movement sleep can provoke ischemia and arrhythmia, requires prospective studies with dispensed exposure and electroencephalographic sleep staging.",
+      "abstract": "Study Objectives.Glucagon-like peptide-1 (GLP-1) receptor agonists raise resting heart rate. We asked whether, after semaglutide initiation, the increase is larger during rapid eye movement (REM) sleep than during non-rapid eye movement (NREM) sleep. Methods.In the Human Phenotype Project, an Israeli cohort of generally healthy adults aged 40 to 70 years, 96 of 494 self-reported semaglutide initiators had a home sleep study (WatchPAT; sleep stages estimated from peripheral arterial tone and actigraphy) before and at least three months after starting. Each was propensity-matched 1:1 to a never-user of GLP-1 drugs measured at the same visits. We estimated the initiators change minus their controls change (difference-in-differences). The REM minus NREM contrast was designated primary after an exploratory analysis. Results.Relative to controls (90 to 94 pairs), heart rate rose during nocturnal wake (+3.89 beats per minute [bpm], 95% confidence interval 2.35 to 5.44), NREM sleep (+4.82 bpm, 3.12 to 6.52) and REM sleep (+6.25 bpm, 4.42 to 7.91); the REM increase exceeded the NREM increase by 1.42 bpm (0.98 to 1.89). The excess persisted across matching designs and on a relative scale; the proportion of REM sleep did not change. Never-users with similar weight loss showed no REM sleep heart-rate rise (+0.40 bpm, -0.63 to 1.50). Heart-rate variability decreases disappeared after adjustment for heart rate. Conclusions.Semaglutide initiation was associated with higher heart rate throughout sleep, most during REM sleep, unexplained by weight loss. Clinic measurements may understate this effect. Confirmation with polysomnographic staging is needed. Graphical Abstract O_FIG O_LINKSMALLFIG WIDTH=200 HEIGHT=112 SRC=\"FIGDIR/small/26365823v1_ufig1.gif\" ALT=\"Figure 1\"> View larger version (35K): org.highwire.dtl.DTLVardef@20902corg.highwire.dtl.DTLVardef@1d9578aorg.highwire.dtl.DTLVardef@26592org.highwire.dtl.DTLVardef@15a792d_HPS_FORMAT_FIGEXP M_FIG C_FIG Statement of SignificanceGlucagon-like peptide-1 receptor agonists lower body weight and cardiovascular risk but raise heart rate, an effect usually measured while patients sit awake in a clinic. Whether it differs between sleep stages has not been formally tested. After people started semaglutide, heart rate rose in every sleep stage estimated by a home sleep apnea test, most during rapid eye movement sleep; weight loss did not explain it. A higher sleeping heart rate on a wearable after starting the drug may therefore be an expected effect, not illness. Whether the rise matters for patients with heart disease, in whom rapid eye movement sleep can provoke ischemia and arrhythmia, requires prospective studies with dispensed exposure and electroencephalographic sleep staging.",
       "authors": [
         "Krongauz, D.",
         "Talmor-Barkan, Y.",
@@ -1486,44 +1470,6 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43257234",
-      "title": "A Model of Primary Form Perception: An Exploratory EEG and Behavioral Study of Perceptual Organization and Sensorimotor Mapping.",
-      "abstract": "Visual form is perceived through the organization of contours, spatial relationships, and structural regularities, while bodily experience may contribute to how forms are interpreted and evaluated. This study proposes the Primary Morphological Perception Model (PMPM), which conceptualizes early form perception as a dynamic interaction between perceptual organization and embodied sensorimotor mapping. An exploratory study recorded 64-channel electroencephalography (EEG) and image-by-image behavioral responses from 33 healthy young adults. The retained dataset comprised 225 visual-form images spanning natural, built, and cultural content, presented within a single stimulus set without predefined experimental groups. Event-related potentials (ERPs) were examined in the first 300 ms after stimulus onset, with spectral, source-estimation, and functional-connectivity visualizations considered as complementary descriptions. Participants also gave a seven-point aesthetic rating and a binary approach-related response for each image. Across 7,425 image-level records, the mean aesthetic rating was 4.310/7. Images associated with response code 1 received higher ratings than those associated with code 2 (5.210 vs. 3.165; paired mean difference 2.045, 95% confidence interval (CI) 1.746&#8211;2.344; t (32) = 13.929, p &#60; 0.001). The PMPM provides a testable account of how perceptual organization and action-related representations may interact during early form perception and a basis for future neuro-informed design research.",
-      "authors": [
-        "Suihong Lan"
-      ],
-      "published_date": "2026-Dec-11",
-      "indexed_date": "",
-      "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/72308",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257234/",
-      "categories": [],
-      "keywords": [],
-      "publication_types": [
-        "Journal Article",
-        "Video-Audio Media"
-      ],
-      "extra": {
-        "prefilter_score": 86,
-        "ai": {
-          "score": 22,
-          "topic": "Visual form perception EEG study",
-          "reason": "Exploratory ERP study of aesthetic form perception with 64-channel EEG; not a methodological contribution and unrelated to sleep, vigilance, or cross-system transfer.",
-          "summary": "The study proposed the Primary Morphological Perception Model (PMPM) linking perceptual organization and embodied sensorimotor mapping, using 64-channel EEG and behavioral responses to 225 visual-form images in 33 healthy adults. Images associated with approach-related responses received higher aesthetic ratings (5.210 vs. 3.165, p < 0.001).",
-          "keywords": [
-            "Primary Morphological Perception Model",
-            "EEG",
-            "event-related potentials",
-            "embodied sensorimotor mapping",
-            "aesthetic evaluation"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
       "source_id": "43255642",
       "title": "Chengdu early Alzheimer's support effort (CEASE): protocol and baseline findings from a prospective cohort across the Alzheimer's disease clinical continuum in Southwest China.",
       "abstract": "Longitudinal studies characterizing the early clinical continuum of Alzheimer's disease (AD) have historically underrepresented Southwest China whose dietary patterns, lifestyle factors, and healthcare access differ substantially from those in eastern Chinese research settings. To address this gap, the Chengdu Early Alzheimer's Support Effort (CEASE) initiated protocol development and feasibility assessment in 2019 and launched enrollment in its ethics-approved, prospective observational cohort in January 2025. To describe the CEASE protocol and report recruitment, data completeness, and baseline findings from the first 287 participants, including patterns in fluid biomarkers, neuroimaging, and electrophysiological measures across four clinical groups. CEASE is an ongoing, single-center, prospective observational cohort that aims to enroll 500 adults aged 40-90 years. Participants are cognitively unimpaired (CU) or meet clinical criteria for subjective cognitive decline (SCD), mild cognitive impairment (MCI), or mild AD dementia. Baseline assessments include standardized clinical and neuropsychological testing, blood and urine biomarker measurements, multimodal magnetic resonance imaging (MRI), 64-channel electroencephalography (EEG), and an interview about environmental exposures. Participants are contacted by telephone every 6 months and reassessed in person every 2 years over 4 years. Baseline comparisons used analysis of variance, Chi-square tests, or Kruskal-Wallis tests, as applicable. By July 31, 2026, 287 participants had completed baseline assessment (CU, n = 68; SCD, n = 79; MCI, n = 92; mild AD, n = 48). Modality completion ranged from 89.5% for MRI to 99.3% for blood collection. Age, education, and cognitive scores varied across groups. Plasma p-tau217 and glial fibrillary acidic protein (GFAP) concentrations were higher and resting-state EEG alpha power was lower in groups with greater clinical impairment (all nominal omnibus P < 0.001). Hippocampal volume was also lower across groups after adjustment for age and intracranial volume (omnibus P < 0.001). These cross-sectional comparisons describe group differences at enrollment. Initial recruitment and multimodal data acquisition were feasible. Follow-up will examine whether a marker panel that can be measured without positron emission tomography (PET) or cerebrospinal fluid (CSF) sampling adds prognostic information. Clinical applicability will require validation in independent cohorts.",
@@ -1573,6 +1519,44 @@
             "GFAP"
           ],
           "paper_type": "Protocol",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43257234",
+      "title": "A Model of Primary Form Perception: An Exploratory EEG and Behavioral Study of Perceptual Organization and Sensorimotor Mapping.",
+      "abstract": "Visual form is perceived through the organization of contours, spatial relationships, and structural regularities, while bodily experience may contribute to how forms are interpreted and evaluated. This study proposes the Primary Morphological Perception Model (PMPM), which conceptualizes early form perception as a dynamic interaction between perceptual organization and embodied sensorimotor mapping. An exploratory study recorded 64-channel electroencephalography (EEG) and image-by-image behavioral responses from 33 healthy young adults. The retained dataset comprised 225 visual-form images spanning natural, built, and cultural content, presented within a single stimulus set without predefined experimental groups. Event-related potentials (ERPs) were examined in the first 300 ms after stimulus onset, with spectral, source-estimation, and functional-connectivity visualizations considered as complementary descriptions. Participants also gave a seven-point aesthetic rating and a binary approach-related response for each image. Across 7,425 image-level records, the mean aesthetic rating was 4.310/7. Images associated with response code 1 received higher ratings than those associated with code 2 (5.210 vs. 3.165; paired mean difference 2.045, 95% confidence interval (CI) 1.746&#8211;2.344; t (32) = 13.929, p &#60; 0.001). The PMPM provides a testable account of how perceptual organization and action-related representations may interact during early form perception and a basis for future neuro-informed design research.",
+      "authors": [
+        "Suihong Lan"
+      ],
+      "published_date": "2026-Dec-11",
+      "indexed_date": "2026-12-30",
+      "journal": "Journal of visualized experiments : JoVE",
+      "doi": "10.3791/72308",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43257234/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article",
+        "Video-Audio Media"
+      ],
+      "extra": {
+        "prefilter_score": 86,
+        "ai": {
+          "score": 22,
+          "topic": "Visual form perception EEG study",
+          "reason": "Exploratory ERP study of aesthetic form perception with 64-channel EEG; not a methodological contribution and unrelated to sleep, vigilance, or cross-system transfer.",
+          "summary": "The study proposed the Primary Morphological Perception Model (PMPM) linking perceptual organization and embodied sensorimotor mapping, using 64-channel EEG and behavioral responses to 225 visual-form images in 33 healthy adults. Images associated with approach-related responses received higher aesthetic ratings (5.210 vs. 3.165, p < 0.001).",
+          "keywords": [
+            "Primary Morphological Perception Model",
+            "EEG",
+            "event-related potentials",
+            "embodied sensorimotor mapping",
+            "aesthetic evaluation"
+          ],
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1686,6 +1670,52 @@
             "sex differences",
             "menstrual cycle",
             "EEG"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "medrxiv",
+      "source_id": "10.64898/2026.12.30.26371761",
+      "title": "Auditory ERP components and symptoms of Complex PTSD in Peruvian women: An exploratory EEG study",
+      "abstract": "Complex post-traumatic stress disorder (cPTSD) combines core PTSD symptoms with disturbances in self-organization (DSO), but its electrophysiological correlates remain understudied, especially in women from non-WEIRD populations. In this exploratory study, we examined how PTSD and DSO symptoms relate to auditory event-related potentials (N100 and P300) in unmedicated adult Peruvian women (n = 30) recruited from university and community settings. Participants completed the Spanish International Trauma Questionnaire (ITQ) and a two-tone neutral auditory oddball task while electroencephalography (EEG) was recorded with a portable 18-channel system. Mean target amplitudes were extracted over fronto-central (N100: Fz, F3, F4, Cz; 75-150 ms) and centro-parietal (P300: CP3, CP4, Cz, Pz; 300-600 ms) regions of interest. Higher DSO severity was significantly associated with attenuated (less negative) target N100 amplitudes (r = .380, p = .039), an effect confirmed in a linear mixed-effects model across electrodes. These preliminary findings suggest that DSO may contribute distinct variance to early automatic attentional processing and warrant larger confirmatory studies using higher-density recordings, affective paradigms, and clinical diagnostic controls. We encourage future research on female participants from non-WEIRD contexts to broaden our understanding of trauma related disorders.",
+      "authors": [
+        "Gibaja, S.",
+        "Falcon, D.",
+        "Gyr, E.",
+        "Dolly, A.",
+        "Morote, F.",
+        "Paredes, R."
+      ],
+      "published_date": "2026-12-30",
+      "indexed_date": "2026-12-30",
+      "journal": "medrxiv",
+      "doi": "10.64898/2026.12.30.26371761",
+      "url": "https://doi.org/10.64898/2026.12.30.26371761",
+      "categories": [
+        "psychiatry and clinical psychology"
+      ],
+      "keywords": [],
+      "publication_types": [
+        "Preprint"
+      ],
+      "extra": {
+        "version": "1",
+        "published": "NA",
+        "prefilter_score": 86,
+        "ai": {
+          "score": 18,
+          "topic": "Auditory ERP correlates of complex PTSD",
+          "reason": "Clinical ERP/oddball study in a specific patient population; only tangentially touches spectral/ERP extraction and offers little methodological transfer to EEG sleep or vigilance-state analysis.",
+          "summary": "An exploratory EEG study of 30 unmedicated adult Peruvian women examined auditory N100 and P300 event-related potentials in relation to PTSD and disturbances in self-organization (DSO) symptoms using a neutral two-tone oddball task. Higher DSO severity was associated with attenuated target N100 amplitudes (r = .380, p = .039), confirmed in a linear mixed-effects model.",
+          "keywords": [
+            "complex PTSD",
+            "disturbances in self-organization",
+            "auditory event-related potentials",
+            "N100",
+            "P300"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -1876,51 +1906,6 @@
             "electroencephalography",
             "event-related potentials",
             "hedonic evaluation"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.21.775913",
-      "title": "Neuronal subtype specification and functional maturation diverge during postnatal hypothalamic neurogenesis",
-      "abstract": "Hypothalamic tanycytes generate neurons postnatally, but it is not clear whether these acquire the molecular and functional properties of embryonically-generated neurons. Here, we combine genetic lineage tracing, spatial transcriptomics and electrophysiology to characterize tanycyte-derived neurons (TDNs) in mice. Wild-type TDNs are predominantly GABAergic and acquire the molecular identities and regional distributions of established hypothalamic neuronal subtypes, yet preferentially remain near the ventricle, retain progenitor-associated gene expression and express lower levels of genes involved in synaptic function. In adulthood, these neurons exhibit more depolarized resting membrane potentials, lower input resistance, reduced excitability and diminished synaptic input relative to neighboring neurons. Deletion of Nfia/b/x in tanycytes increases neuronal production and subtype diversity and normalizes input resistance and spontaneous postsynaptic current amplitudes, but other molecular and electrophysiological differences persist. These findings reveal a dissociation between neuronal subtype specification and functional maturation during postnatal hypothalamic neurogenesis.",
-      "authors": [
-        "Duncan, L.",
-        "Kim, J.",
-        "Yoo, S.",
-        "Brown, S. P.",
-        "Blackshaw, S."
-      ],
-      "published_date": "2026-12-29",
-      "indexed_date": "2026-12-29",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.21.775913",
-      "url": "https://doi.org/10.64898/2026.12.21.775913",
-      "categories": [
-        "neuroscience"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 33,
-        "ai": {
-          "score": 12,
-          "topic": "Postnatal hypothalamic neurogenesis",
-          "reason": "Mouse neurobiology and electrophysiology with no EEG time-series analysis or sleep-state method; only a remote animal-neuroscience connection.",
-          "summary": "Using genetic lineage tracing, spatial transcriptomics, and electrophysiology in mice, this study characterized tanycyte-derived neurons (TDNs) and found that although they acquire molecular identities of established hypothalamic subtypes, they remain near the ventricle, retain progenitor gene expression, and show reduced excitability and synaptic input. Deleting Nfia/b/x increased neuronal production and normalized some electrophysiological properties, revealing dissociation between subtype specification and functional maturation during postnatal hypothalamic neurogenesis.",
-          "keywords": [
-            "tanycyte-derived neurons",
-            "postnatal hypothalamic neurogenesis",
-            "GABAergic neurons",
-            "neuronal subtype specification",
-            "functional maturation"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
