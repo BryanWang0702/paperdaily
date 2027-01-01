@@ -1,27 +1,27 @@
 {
-  "date": "2027-01-01",
-  "generated_at": "2027-01-01T02:07:59.719012+00:00",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-01T20:16:06.412979+00:00",
   "window": {
-    "start": "2026-12-30",
-    "end": "2027-01-01"
+    "start": "2026-12-31",
+    "end": "2027-01-02"
   },
   "topic": {
     "id": "eeg-methods",
     "label": "EEG & Signal Methods",
     "description": "EEG signal processing, sleep staging, neural time series, modeling, and practical analysis methods."
   },
-  "raw_count": 90,
+  "raw_count": 48,
   "retrieved_source_counts": {
-    "pubmed": 214,
-    "biorxiv": 23,
-    "medrxiv": 7,
+    "pubmed": 150,
+    "biorxiv": 5,
+    "medrxiv": 3,
     "arxiv": 5
   },
   "raw_source_counts": {
-    "pubmed": 67,
-    "arxiv": 2,
-    "biorxiv": 15,
-    "medrxiv": 6
+    "pubmed": 40,
+    "arxiv": 4,
+    "biorxiv": 1,
+    "medrxiv": 3
   },
   "prefiltered_count": 40,
   "analyzed_count": 40,
@@ -29,10 +29,10 @@
   "count": 40,
   "featured_count": 25,
   "source_counts": {
-    "biorxiv": 8,
-    "pubmed": 28,
-    "medrxiv": 3,
-    "arxiv": 1
+    "pubmed": 35,
+    "arxiv": 3,
+    "medrxiv": 1,
+    "biorxiv": 1
   },
   "errors": {},
   "ai": {
@@ -42,8 +42,8 @@
     "model": "deepseek-v4-flash",
     "api_key_env": "DEEPSEEK_API_KEY",
     "ranked_count": 40,
-    "newly_ranked": 2,
-    "newly_summarized": 2,
+    "newly_ranked": 25,
+    "newly_summarized": 25,
     "digest_count": 40,
     "digest_min": 40,
     "digest_max": 40,
@@ -54,12 +54,12 @@
     "status": "active",
     "profile_hash": "499752acfd365ca78e2d",
     "usage": {
-      "requests": 2,
-      "prompt_tokens": 2413,
-      "prompt_cache_hit_tokens": 512,
-      "prompt_cache_miss_tokens": 1901,
-      "completion_tokens": 407,
-      "total_tokens": 2820
+      "requests": 7,
+      "prompt_tokens": 22202,
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 20410,
+      "completion_tokens": 4589,
+      "total_tokens": 26791
     },
     "pricing_cny_per_million": {
       "currency": "CNY",
@@ -68,27 +68,27 @@
       "input_cache_miss": 1.0,
       "output": 2.0
     },
-    "run_cost_cny": 0.002725,
+    "run_cost_cny": 0.029624,
     "billing": {
       "currency": "CNY",
       "run_usage": {
-        "requests": 2,
-        "prompt_tokens": 2413,
-        "prompt_cache_hit_tokens": 512,
-        "prompt_cache_miss_tokens": 1901,
-        "completion_tokens": 407,
-        "total_tokens": 2820
+        "requests": 7,
+        "prompt_tokens": 22202,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 20410,
+        "completion_tokens": 4589,
+        "total_tokens": 26791
       },
-      "run_cost_cny": 0.002725,
+      "run_cost_cny": 0.029624,
       "daily_usage": {
-        "requests": 9,
-        "prompt_tokens": 22086,
-        "prompt_cache_hit_tokens": 2304,
-        "prompt_cache_miss_tokens": 19782,
-        "completion_tokens": 4279,
-        "total_tokens": 26365
+        "requests": 7,
+        "prompt_tokens": 22202,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 20410,
+        "completion_tokens": 4589,
+        "total_tokens": 26791
       },
-      "daily_cost_cny": 0.028386,
+      "daily_cost_cny": 0.029624,
       "pricing_cny_per_million": {
         "currency": "CNY",
         "unit_tokens": 1000000,
@@ -102,85 +102,91 @@
   },
   "papers": [
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.26.776872",
-      "title": "EEG-FilterCheck: Sub-Hertz and Phase-Response Shortcuts Hijack Modern EEG Foundation Models",
-      "abstract": "Large-scale electroencephalography foundation models (EEG-FMs) promise cross-dataset transfer across heterogeneous clinical and wearable recordings--settings where preprocessing pipelines routinely differ by fractions of a hertz in high-pass filter (HPF) cutoff (0.1, 0.5, vs. 1.0 Hz) or filter phase response (online causal firmware vs. offline zero-phase archives). We introduce EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG-FMs (spanning up to 800,000 pretraining hours: Meta UBM, MIND-EEG, CBraMod, LaBraM, LUNA, BrainOmni, BIOT, and EEGPT), a from-scratch supervised CNN (EEGNet), and two classical baselines (log-bandpower+LR, Riemannian Tangent Space) across five public cross-session/cross-night datasets (n=73 analyzed subjects across 2-64 channels and three paradigms: motor imagery, ErrP, and sleep staging). We uncover four findings. First, pretraining scale does not confer invariance: even inside Meta's official 0.1-75 Hz + notch processor, Meta UBM (113k h) jumps from 0.512 to 0.921 on EEGMMIDB (n=30) and 0.644 to 0.964 on BCI IV 2a, while MIND-EEG (800k h) inverts reversed-skew AUROC down to 0.016 completely frozen. Second, identical-passband causal vs. zero-phase filtering (0.5-40 Hz sosfilt vs. sosfiltfilt) hijacks all eight EEG-FMs (delta = +0.14 to +0.45) and EEGNet (0.995 to 0.013). Third, shortcut vulnerability is SNR-gated and tokenizer-specific: on high-SNR Sleep-EDF (Wake vs. N2/N3, AUROC 0.95-0.99), models barely shift (delta <= 0.03), creating a false sense of security; at realistic partial confounding (p=0.70-0.80) on moderate-SNR motor imagery, major FMs flip 1.8x-2.5x faster than from-scratch EEGNet. Sharp spectral cuts (20 Hz notch, 40/35 Hz LPF) selectively disrupt STFT-tokenized BIOT (+0.30 / +0.41) while gain shifts (1.08x) hit Meta UBM (+0.15) and leave z-scored models untouched (0.00). Fourth, randomized HPF augmentation works--provided cutoffs stay >= max(f_train): 0.3-1.5 Hz cuts the fine-tuned flip gap 4.6x-6.8x on CBraMod and LaBraM while raising clean AUROC +5-8 pts, whereas LUNA requires 1.0-2.5 Hz (5.0x reduction; fixed 1.5 Hz hits 0.000).",
+      "source": "pubmed",
+      "source_id": "43259514",
+      "title": "Cortical Network Changes Induced by Activation of Ventral Tegmental Area Glutamatergic Neurons During the Non-Rapid Eye Movement Sleep-Wake Transition in Rats.",
+      "abstract": "To investigate how activation of ventral tegmental area (VTA) glutamatergic neurons regulates cortical dynamics during the non-rapid eye movement (NREM) sleep-wake transition in rats using electrophysiological and network analyses. We used optogenetics to activate VTA glutamatergic neurons in rats and simultaneously recorded electrocorticography (ECoG) signals from the secondary motor cortex (M2), primary motor cortex (M1), primary somatosensory cortex (S1), retrosplenial cortex (RS), parietal associative cortex (PA), and primary visual cortex (V1) during NREM sleep. Spectral analysis, phase-amplitude coupling (PAC), and weighted phase lag index (wPLI) based functional brain network modeling were applied to assess cortical dynamics. Optogenetic activation of VTA glutamatergic neurons altered cortical oscillatory activity, enhancing high-frequency (> 50 Hz) oscillations while suppressing low-frequency bands (0.5-25 Hz). This was accompanied by reduced delta- medium/high gamma coupling and strengthened theta-beta/low gamma interactions. Functionally, VTA activation promoted arousal-specific dynamics, characterized by increased integration (global efficiency) and segregation (average clustering coefficient) in the theta band compared to NREM sleep, while delta-band clustering showed the opposite pattern. Importantly, optogenetically induced arousal produced cortical network states distinct from spontaneous wakefulness. These spectral, coupling, and network changes were broadly consistent in both male and female rats. Complementary projection-specific experiments further suggested that distinct downstream pathways of VTA glutamatergic neurons contribute to their arousal-promoting effects. VTA glutamatergic neurons regulate the NREM-to-wake transition by reshaping cortical networks, offering insights into subcortical control of consciousness transitions.",
       "authors": [
-        "Shah, F.",
-        "Karnani, D."
+        "Xinxin Zhang",
+        "Rui Li",
+        "Sa Wang",
+        "Dan Wang",
+        "Huiming Li",
+        "Yuting He",
+        "Fang Zhou",
+        "Guangchao Zhao",
+        "Jiannan Li",
+        "Hailong Dong"
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.26.776872",
-      "url": "https://doi.org/10.64898/2026.12.26.776872",
-      "categories": [
-        "neuroscience"
+      "published_date": "2027-Jan",
+      "indexed_date": "2026-12-31",
+      "journal": "CNS neuroscience & therapeutics",
+      "doi": "10.1002/cns.71363",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43259514/",
+      "categories": [],
+      "keywords": [
+        "arousal",
+        "consciousness",
+        "cortical networks",
+        "electrocorticography",
+        "glutamatergic neurons",
+        "ventral tegmental area"
       ],
-      "keywords": [],
       "publication_types": [
-        "Preprint"
+        "Journal Article"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 102,
+        "prefilter_score": 30,
         "ai": {
-          "score": 95,
-          "topic": "EEG foundation-model filter/phase sensitivity",
-          "reason": "Directly relevant to signal-normalization and cross-dataset transfer: it quantifies how high-pass filter cutoffs and phase response break EEG foundation models, including nights/sleep staging, and offers a reproducible diagnostic suite useful for harmonizing animal and human recording pipelines.",
-          "summary": "Introduces EEG-FilterCheck, a diagnostic regression suite evaluating eight open-weight EEG foundation models alongside EEGNet and classical baselines across five public datasets. It shows that high-pass filter cutoffs and causal versus zero-phase filtering heavily alter model AUROC (even dropping Meta UBM from 0.512 to 0.921 and EEGNet from 0.995 to 0.013), with vulnerability gated by SNR and tokenizer type, while randomized HPF augmentation can reduce flip gaps and improve clean AUROC.",
+          "score": 90,
+          "topic": "Rat NREM sleep cortical network dynamics",
+          "reason": "Animal NREM sleep-wake transition with spectral, phase-amplitude coupling, and connectivity analyses directly addresses cortical dynamics relevant to sleep state modeling.",
+          "summary": "Optogenetic activation of VTA glutamatergic neurons in rats during NREM sleep altered cortical oscillations (enhancing >50 Hz, suppressing 0.5–25 Hz) and reshaped functional cortical networks, producing arousal-specific dynamics distinct from spontaneous wakefulness. Projection-specific experiments suggested distinct downstream pathways contribute to arousal promotion.",
           "keywords": [
-            "EEG foundation models",
-            "high-pass filtering",
-            "phase response",
-            "shortcut learning",
-            "inter-subject robustness"
+            "ventral tegmental area",
+            "glutamatergic neurons",
+            "NREM sleep-wake transition",
+            "cortical network dynamics",
+            "optogenetics"
           ],
-          "paper_type": "Methods/Resource",
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
     },
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.29.777264",
-      "title": "EEGpal: a new user-friendly graphical interface to batch EEG processing and analysis - Validation paper",
-      "abstract": "The growing complexity of EEG analysis pipelines often limits reproducibility and accessibility, particularly for researchers without advanced programming skills. EEGpal is a new source-available MATLAB toolbox designed to facilitate transparent, standardized, and user-friendly analysis of EEG data from preprocessing to statistical inference. Built on top of established frameworks such as EEGLAB and Cartool, EEGpal provides an intuitive graphical interface that enables both novice and expert users to implement robust analysis pipelines without the need to write code. It enables the creation of batches for the automatic or semi-automatic processing of multiple participants. The toolbox supports a full range of EEG processing steps, including filtering, artifact detection or correction tools, independent component analysis, interpolation and epoching. It further includes time-frequency analysis, automatic peaks detection, and statistics on tracks. Importantly, EEGpal emphasizes reproducibility by automatically generating traceable reports that document all parameters and analysis steps. Using the ERP CORE face-perception dataset, EEGpal reproduced the expected N170 difference wave. A pipeline closely matching ERP CORE yielded comparable N170 amplitude and latency. These results support EEGpal as a reproducible GUI-based environment for common ERP preprocessing pipelines. By bridging the gap between accessibility and methodological rigor, EEGpal aims to promote open and reproducible science in cognitive electrophysiology. The toolbox is freely available on GitHub (https://github.com/DePrettoM/EEGpal). It includes detailed PDF manuals and tutorial videos on YouTube to guide researchers in its use.",
+      "source": "arxiv",
+      "source_id": "2612.50781v1",
+      "title": "Reusable skills for EEG analysis with AI agents",
+      "abstract": "AI agents can write and run electroencephalography (EEG) analyses, but a plausible result can hide a wrong event code, time window or averaging rule. We present Automated EEG Analysis, an open library of reusable skills and recipes that agents use to turn researcher-approved plans into replayable scripts and methods text. We tested the calculations and their use by an agent separately. Participant-level amplitudes closely matched a reference pipeline that shares numerical kernels. They also matched an independent toolbox in tests without trial rejection, once filter conventions were aligned. On familiar task types applied to additional recordings, one language model (Claude Haiku 5.5) returned the expected results in 299 of 300 sessions with the library and 272 of 300 without it. Packaging tested analysis steps as reusable skills can therefore make AI-run EEG analyses more reliable on specified tasks. Researchers can hand the computation to an agent, keep the scientific decisions themselves, and leave scripts that others can rerun and check.",
       "authors": [
-        "Mouthon, M.",
-        "Ros, T.",
-        "Aybek, S.",
-        "De Pretto, M."
+        "Dengzhe Hou"
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.29.777264",
-      "url": "https://doi.org/10.64898/2026.12.29.777264",
+      "published_date": "2026-12-31",
+      "indexed_date": "2026-12-31",
+      "journal": "arXiv",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2612.50781v1",
       "categories": [
-        "neuroscience"
+        "q-bio.NC"
       ],
       "keywords": [],
       "publication_types": [
         "Preprint"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 93,
+        "prefilter_score": 79,
         "ai": {
-          "score": 93,
-          "topic": "Open-source EEG GUI toolbox",
-          "reason": "EEGpal is a source-available, batch-capable MATLAB GUI built on EEGLAB/Cartool covering filtering, artifact removal, ICA, time-frequency analysis, and reproducible reporting, directly matching the researcher's interest in open software, GUI integration, and standardized pipelines.",
-          "summary": "EEGpal is a new source-available MATLAB toolbox with a graphical interface for batch EEG preprocessing and analysis, built on EEGLAB and Cartool. It reproduced the expected N170 difference wave using the ERP CORE face-perception dataset, supporting its use as a reproducible GUI-based environment for common ERP pipelines.",
+          "score": 88,
+          "topic": "Reusable EEG analysis skills/software",
+          "reason": "Open reusable analysis library with replayable scripts and reproducibility checks strongly matches interests in open-source software, reproducibility, and easy-to-use analysis workflows.",
+          "summary": "The authors present Automated EEG Analysis, an open library of reusable skills and recipes enabling AI agents to convert researcher-approved plans into replayable EEG analysis scripts. In tests, an agent using the library returned expected results in 299 of 300 sessions versus 272 of 300 without it, while participant-level amplitudes closely matched reference pipelines.",
           "keywords": [
-            "EEG processing",
-            "graphical user interface",
-            "ERP analysis",
-            "reproducibility",
-            "EEGLAB"
+            "EEG analysis",
+            "AI agents",
+            "reusable analysis skills",
+            "reproducible pipelines",
+            "automated scripting"
           ],
           "paper_type": "Methods/Resource",
           "digest_pick": true
@@ -236,45 +242,140 @@
       }
     },
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.21.775936",
-      "title": "CABLE: ridge regression on subject-aligned EEG outperforms two neural-network EEG-to-fMRI models in unseen subjects",
-      "abstract": "Models that predict the blood-oxygen-level-dependent (BOLD) signal of functional magnetic resonance imaging (fMRI) from simultaneous electroencephalography (EEG) transfer poorly to subjects outside their training set. We compared two neural-network models with a linear one. The networks were Neu-roBOLT, which is built on an EEG foundation model, and a reimplementation of the first version of MEL. The linear model, CABLE (Causal Alignment of Band-Limited EEG), is an ensemble of ridge regressions on lagged spectral and covariance features. Within each frequency band, CABLE whitens a subjects EEG by a running spatial covariance estimated only from that subjects earlier samples. A new subject therefore supplies no fMRI, labels or separate calibration recording. In a prespecified evaluation on identical subject-disjoint splits of the public NeuroBOLT dataset (22 subjects, eyes-closed rest), CA-BLE reached r = 0.41, against 0.30 for NeuroBOLT and 0.35 for MEL. With each subject held out in turn it reached 0.44, against 0.33 and 0.37, and was ahead of NeuroBOLT in all 22 subjects. In a post hoc control with training subjects matched, its leads were 0.096 and 0.052. On a resting-state dataset from another site, scanner and cap (33 subjects), CABLE again led (0.38 vs. 0.28 and 0.33). Trained only on the NeuroBOLT dataset, it was at least as accurate there as NeuroBOLT trained on the external data. On a task dataset (17 subjects), CABLE stayed ahead of NeuroBOLT (0.20 vs. 0.15) but did not differ from either MEL readout. On the NeuroBOLT dataset, on which CABLE was designed, four ridge models without covariance alignment already exceeded both networks with each subject held out (0.41). Alignment added 0.027 to the ensemble and 0.043 to a matched single model. With about 20 training subjects, no nonlinear readout we tried on CABLEs features improved on ridge by more than 0.01 in development. CABLE needs about a minute and a half of a subjects EEG as warm-up; its lead over Neu-roBOLT appeared from 2.4 min into a recording and its lead over MEL from 4.4 min. Cardiac, ocular and muscle channels alone reached 0.31, 0.126 below CABLE. What CABLE predicts mostly reflects a subjects fluctuating arousal state, and in four further cohorts its accuracy ranged from 0.01 to 0.39. A ridge model of the same design, fitted separately from fMRI to EEG, predicted held-out subjects slow EEG band-power fluctuations (r = 0.34; 0.45 for alpha power), although nonlinear networks were more accurate there. New EEG-to-fMRI models should be compared with linear baselines such as this one on subject-disjoint data.",
+      "source": "pubmed",
+      "source_id": "43262040",
+      "title": "Automated detection of spike-and-wave discharges in genetic absence epilepsy rats using artificial intelligence.",
+      "abstract": "Scoring spike-and-wave discharges (SWDs) in preclinical studies is time-consuming and prone to interobserver variability. Existing models lack precise SWD onset and offset timepoint detection, thereby limiting their applicability. We developed a deep learning (DL) model integrating reliable SWD detection with human-level onset-offset demarcation. Our dual-model framework comprises the CWT-hybrid CNN for high-performance detection and the Attention-ResUNet that maintains strong detection capability while being faster and more efficient. The models provide alternative operating modes, while an optional combined output accommodates scoring variability. Both models were developed on GAERS using leave-one-animal-out-cross-validation and evaluated without retraining on independent GAERS recordings and cross-strain WAG/Rij datasets from two external laboratories. Performance was benchmarked against two independent human scorers, with the second scorer establishing the human interobserver agreement. In cross-validation, the CWT-hybrid CNN achieved a median F1 score of 94.7% and accuracy of 96.9% across folds. The Attention-ResUNet provided complementary performance, achieving a median specificity of 98.08% across folds. On independent GAERS recordings, the CWT-hybrid CNN, Combined, and Attention-ResUNet achieved median Cohen's kappa (κ) of 93.37% [93.12%, 94.69%], 93.53% [91.47%, 94.71%], and 92.37% [90.09%, 93.64%], and F1 scores of 95.18% [94.95%, 96.08%], 95.38% [93.26%, 96.01%], and 95.05% [92.20%, 95.32%]. The two human experts' agreement was κ = 92.84% [90.45%, 94.90%] and F1 = 94.96% [91.99%, 96.26%]. During cross-strain validation on Wistar Albino Glaxo from Rijswijk datasets, models yielded κ of 94.04% [92.64%-94.52%], 92.56% [91.22%-92.95%], and 89.91% [87.43%-91.59%], and F1 scores of 94.21% [92.68%-94.72%], 92.93% [91.33%-93.12%], and 90.33% [88.03%-92.02%], mirroring human variance of κ = 95.05% [89.18%-96.73%] and F1 = 95.25% [89.75%-96.82%]. We present an open-source dual-model DL framework achieving high agreement with expert SWD annotations. External validation using independently acquired recordings from different genetic absence epilepsy rat strains and laboratories supports model transferability without retraining under heterogeneous experimental conditions. The accompanying graphical interface enables interactive review and standardized data export for preclinical research. Scoring SWDs, hallmark of absence seizures, manually in pre-clinical studies is a time-consuming process. We developed a model to automate SWD detection and to resolve potential disagreements among human raters arising from ambiguity in the transition zone between SWDs and the baseline EEG. We tested our model's performance by comparing it to different human scorers and using data of another absence epilepsy animal model from external laboratories. Our model demonstrates a human-expert level of performance. The model together with a graphical user interface is openly available.",
       "authors": [
-        "Venkat, G.",
-        "Bharadwaj, T.",
-        "Parsana, U.",
-        "Sarda, A.",
-        "Shringi, V.",
-        "Kim, R. Y."
+        "Bekir Arda Yildirim",
+        "Omer Demir",
+        "Oliver Nagy",
+        "Berk Ergun",
+        "Mustafa Aykut Kural",
+        "Magor L Lorincz",
+        "Ozkan Ozdemir",
+        "Sándor Beniczky",
+        "Filiz Onat"
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.21.775936",
-      "url": "https://doi.org/10.64898/2026.12.21.775936",
+      "published_date": "2026-Dec-31",
+      "indexed_date": "",
+      "journal": "Epilepsia open",
+      "doi": "10.1002/epi4.70385",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43262040/",
+      "categories": [],
+      "keywords": [
+        "Genetic Absence Epilepsy Rats from Strasbourg",
+        "absence epilepsy",
+        "continuous wavelet transform",
+        "deep learning",
+        "electroencephalogram",
+        "spike‐and‐wave discharge"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 33,
+        "ai": {
+          "score": 85,
+          "topic": "Animal spike-wave detection",
+          "reason": "Automated EEG scoring in rodents with cross-strain validation and lightweight models directly matches animal EEG, automated state/event scoring, and cross-dataset generalizability.",
+          "summary": "Developed a dual-model deep learning framework (CWT-hybrid CNN and Attention-ResUNet) for automated spike-and-wave discharge detection with onset-offset demarcation in genetic absence epilepsy rats. Models achieved human-expert-level agreement (median F1 95.18% on independent GAERS; cross-strain WAG/Rij F1 94.21%) and generalized across laboratories without retraining.",
+          "keywords": [
+            "spike-and-wave discharges",
+            "absence epilepsy",
+            "deep learning",
+            "GAERS",
+            "continuous wavelet transform"
+          ],
+          "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43262717",
+      "title": "Cross-dataset EEG emotion recognition under dataset heterogeneity: A unified harmonization framework and a controlled evaluation of domain adaptation.",
+      "abstract": "Electroencephalography (EEG) emotion recognizers trained on one dataset rarely transfer to another, because hardware, montages, stimuli, annotation schemes and feature pipelines differ. Cross-dataset studies often describe label and channel alignment only briefly and report single runs, so it remains unclear whether domain adaptation itself improves transfer. For DEAP and SEED, a transparent harmonization framework maps both datasets to a shared binary valence task with 32 common electrodes and four-band differential-entropy features; DEAP labels were re-derived from official participant ratings after reflected values were found in 439 of 1280 trials. Eight source-only, statistical, kernel-based, adversarial and self-training methods were compared over ten seeds in both directions under an unsupervised protocol (target labels used only for testing), with Wilcoxon-Holm tests and bootstrap intervals. With domain-wise normalization, the best DEAP → SEED balanced accuracy was 0.613 ± 0.059 (multilayer perceptron); domain-adversarial training (DANN; 0.596 ± 0.044) was never significantly better than a simpler baseline, and SEED → DEAP stayed close to chance. In exploratory analyses, standardizing each participant's features with that participant's unlabelled statistics raised balanced accuracy to 0.687 ± 0.030 for DEAP → SEED with logistic regression (higher on all ten seeds) and to 0.537 ± 0.004 for SEED → DEAP, or 0.556 ± 0.004 after smoothing DEAP like SEED. Re-estimating batch-normalization statistics per participant helped the networks similarly, whereas adversarial alignment and a re-implemented recent cross-dataset method did not. For these corpora, transfer depended mainly on removing participant-level offsets and on harmonized channels and labels, not on the adaptation objective.",
+      "authors": [
+        "Dhananjay Bhagat",
+        "Shital Raut"
+      ],
+      "published_date": "2026-Dec-31",
+      "indexed_date": "",
+      "journal": "Neural networks : the official journal of the International Neural Network Society",
+      "doi": "10.1016/j.neunet.2026.110070",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43262717/",
+      "categories": [],
+      "keywords": [
+        "Cross-dataset generalization",
+        "Dataset harmonization",
+        "EEG emotion recognition",
+        "Feature normalization",
+        "Reproducibility",
+        "Unsupervised domain adaptation"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 110,
+        "ai": {
+          "score": 82,
+          "topic": "Cross-dataset EEG harmonization",
+          "reason": "Provides a transparent EEG channel/feature harmonization framework and controlled domain-adaptation evaluation directly relevant to cross-system generalizability, though emotion-focused rather than sleep.",
+          "summary": "Introduced a harmonization framework mapping DEAP and SEED to a shared binary valence task with 32 common electrodes and differential-entropy features, then compared eight domain adaptation methods across ten seeds. Transfer depended mainly on removing participant-level offsets via per-participant standardization (raising DEAP→SEED balanced accuracy to 0.687 ± 0.030), not on adaptation objectives.",
+          "keywords": [
+            "EEG emotion recognition",
+            "cross-dataset generalization",
+            "domain adaptation",
+            "dataset harmonization",
+            "feature normalization"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.50570v1",
+      "title": "State Mamba: Spatiotemporal EEG State-Space Model with Dynamic Brain Alignment for Cross-Subject Representation",
+      "abstract": "Cross-subject EEG decoding remains a fundamental challenge due to substantial inter-subject variability in brain activity, which hinders the development of subject-independent EEG models. Despite progress in extracting cross-subject invariant features, existing studies neglect the shared neural responses that arise under similar cognitive or emotional states across individuals, limiting their ability to learn generalized and consistent EEG representations. To address the challenges, we propose State Mamba, a novel spatiotemporal EEG state-space model that explicitly models neural responses and their spatiotemporal state transitions to learn consistent and generalized representations across subjects. Innovatively, State Mamba theoretically formulates a multi-channel Mamba architecture that jointly models and aligns spatial and temporal brain state transitions, supporting principled analysis of neural responses. To enhance spatiotemporal feature fusion, we introduce the LGANN module, which adopts global-local attention to integrate long- and short-term brain activity into a compact EEG representation. Furthermore, we design two self-supervised pretext tasks to extract consistent neural patterns across subjects: (1) representation alignment to align EEG representation, and (2) pattern alignment to align their transition rules under identical conditions, jointly promoting subject-invariant EEG representations. Extensive experiments on three benchmark datasets, FACED, DEAP, and ISRUC, demonstrate the superior performance of State Mamba in cross-subject emotion and sleep recognition tasks, validating its robust generalization capability.",
+      "authors": [
+        "Weining Weng",
+        "Yang Gu",
+        "Yuan Ma",
+        "Yuchen Liu",
+        "Yingwei Zhang",
+        "Yiqiang Chen"
+      ],
+      "published_date": "2026-12-31",
+      "indexed_date": "2026-12-31",
+      "journal": "arXiv",
+      "doi": "10.1609/aaai.v40i21.38843",
+      "url": "https://arxiv.org/abs/2612.50570v1",
       "categories": [
-        "neuroscience"
+        "cs.LG"
       ],
       "keywords": [],
       "publication_types": [
         "Preprint"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 74,
+        "prefilter_score": 92,
         "ai": {
-          "score": 88,
-          "topic": "Lightweight ridge-regression cross-subject EEG prediction",
-          "reason": "CABLE uses ridge regression on lagged spectral and covariance features with running per-subject spatial whitening, requiring no subject-specific labels, and outperforms neural-network baselines on unseen subjects—highly aligned with CPU-friendly, calibration-free, cross-subject transferable methods.",
-          "summary": "CABLE, an ensemble of ridge regressions on lagged spectral and covariance features with subject-aligned EEG, was compared to two neural-network EEG-to-fMRI models on subject-disjoint splits. CABLE achieved higher correlations (r = 0.41 vs. 0.30 and 0.35) in predicting BOLD signal from EEG in unseen subjects, outperforming both networks across datasets.",
+          "score": 72,
+          "topic": "State-space EEG cross-subject model",
+          "reason": "State-space modeling with dynamic alignment is conceptually aligned with researcher interests in state-space and longitudinal modeling, but the Mamba architecture is complex and transferability to animal sleep is uncertain.",
+          "summary": "Proposes State Mamba, a spatiotemporal EEG state-space model with multi-channel Mamba architecture, global-local attention (LGANN), and two self-supervised alignment pretext tasks for cross-subject representation learning. Experiments on FACED, DEAP, and ISRUC showed superior cross-subject emotion and sleep recognition performance.",
           "keywords": [
-            "EEG-to-fMRI",
-            "ridge regression",
-            "subject alignment",
-            "BOLD prediction",
-            "cortical arousal"
+            "EEG state-space model",
+            "Mamba",
+            "cross-subject decoding",
+            "self-supervised learning",
+            "brain state transitions"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -283,69 +384,47 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43258437",
-      "title": "Periodic-aperiodic separation clarifies age-adjusted cognition and attention associations in developmental EEG.",
-      "abstract": "Interpretation of developmental EEG spectra is complicated by the superposition of oscillatory peaks on an aperiodic background, both of which vary with age. We separated these components in event-defined eyes-closed EEG from 2000 Healthy Brain Network participants aged 5.01-21.00 years. We examined seven periodic and aperiodic features and their age-adjusted associations with cognitive ability and dimensional attention. We also assessed sensitivity to measured quality and transport of a locked three-feature age pattern to an independent Iranian cohort. All seven features showed cross-sectional age associations after false-discovery-rate correction. The aperiodic exponent was positively associated with WISC Full-Scale IQ among 1677 participants (β = 0.083, 95% CI 0.029-0.138), but the estimate weakened after joint measured-quality adjustment (β = 0.068, 95% CI 0.005-0.131). Age-adjusted individual alpha frequency and theta/alpha ratio deviations were associated with SWAN total and inattention scores, showing small, noninterchangeable profiles across cognition and attention. Adding the exponent beyond covariates and a periodic alpha axis yielded a limited explanatory increment (ΔR2 = 0.00621). The locked age pattern achieved R2 = 0.131 in age-matched HBN children (N = 1290) and R2 = 0.128 in Iran (N = 98), although the external interval crossed zero and calibration remained uncertain. These findings support an age-aware, quality-sensitive, feature-separated measurement framework for developmental EEG.",
+      "source_id": "43259694",
+      "title": "Longitudinal multimodal neural and behavioral monitoring in psychiatric disorders.",
+      "abstract": "Psychiatric assessments provide only intermittent snapshots of symptoms, limiting their ability to capture fluctuations across time and everyday activities. Sensing-capable deep brain stimulation (DBS) devices enable investigation of neurophysiological signatures of psychiatric states through longitudinal intracranial recordings, but on-device recordings lack behavioral context. We developed the Neuro-Behavioral Monitoring Unit (NBU), a residential-style environment enabling repeated, synchronized high-resolution neural recordings alongside naturalistic behavioral monitoring, wearable sensing, and scalp electroencephalography. Across five NBU visits, we collected 71 hours of synchronized intracranial neural, audio, and video recordings. We integrated NBU recordings with at-home monitoring in the first participant enrolled in a DBS trial for treatment-resistant bipolar depression ( NCT06599099 ). Depressive symptoms remitted over one year (Montgomery-Åsberg Depression Rating Scale: 34 before surgery, 0 at follow-up). Clinical improvement coincided with reduced ventral capsule neural predictability, more regular sleep-wake rhythms, increased low-beta power, and increased sleep spindle center frequency. Lower depressive symptom severity was associated with more time spent in a facial-activity cluster characterized by smiling and laughter during clinical interviews, while estimated vocal arousal declined across NBU visits. These findings demonstrate the utility of multimodal monitoring across timescales and environments for identifying signatures of treatment response.",
       "authors": [
-        "Zhili Yu",
-        "Yuting Chen",
-        "Liming Lu",
-        "Chongzheng Qu"
+        "Timon Merk",
+        "Jeffrey Zhou",
+        "Thomas P Kutcher",
+        "Grace Bezold",
+        "Will Coon",
+        "Mattson Ogg",
+        "Rick R Hanish",
+        "Royal Bao",
+        "Rahul Hingorani",
+        "Han Yi",
+        "Vinayak Belavadi",
+        "Grace Leslie T Nitcheu",
+        "Zachary Perry",
+        "Sarah Soubra",
+        "Thomas A Hamre",
+        "Kasra Mansourian",
+        "Victoria E Gobo",
+        "Yewen Zhou",
+        "Raphael Bechtold",
+        "Liza Jivnani",
+        "Autumn Hildebrand",
+        "Michelle Avendano-Ortega",
+        "Nisha Giridharan",
+        "Benjamin Y Hayden",
+        "Sarah R Heilbronner",
+        "Nidal Moukaddam",
+        "Tomasz M Frączek",
+        "Jeffrey A Herron",
+        "Wayne K Goodman",
+        "Sameer A Sheth",
+        "Nicole R Provenza"
       ],
-      "published_date": "2026-Dec-30",
-      "indexed_date": "",
-      "journal": "Acta psychologica",
-      "doi": "10.1016/j.actpsy.2026.108459",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258437/",
-      "categories": [],
-      "keywords": [
-        "Aperiodic exponent",
-        "Attention",
-        "Cognitive ability",
-        "Individual alpha frequency",
-        "Resting-state EEG"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 72,
-        "ai": {
-          "score": 82,
-          "topic": "Periodic-aperiodic spectral separation",
-          "reason": "Directly addresses spectral parameterization and cross-cohort transport of features, highly relevant to robust, generalizable EEG time-frequency analysis and normalization.",
-          "summary": "In resting-state EEG from 2000 Healthy Brain Network participants, periodic and aperiodic features were separated and tested for age-adjusted associations with cognition and attention. The aperiodic exponent related positively to Full-Scale IQ but showed a limited incremental contribution, while alpha-frequency and theta/alpha deviations showed distinct attention profiles; a locked age pattern transferred modestly to an Iranian cohort.",
-          "keywords": [
-            "aperiodic exponent",
-            "individual alpha frequency",
-            "resting-state EEG",
-            "attention",
-            "cognitive ability"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43255404",
-      "title": "Am I a man dreaming I am a butterfly? Phenomenological and EEG correlates of feeling awake during NREM sleep.",
-      "abstract": "People often report having been awake during periods classified as sleep by polysomnography, a phenomenon relevant to subjective-objective sleep discrepancy. Recent studies suggest that dream mentation may contribute to subjective sleep perception, but the role of specific thought-like and perceptual contents in sleep-wake judgments is unclear. Using a serial-awakening paradigm with 256-channel high-density EEG, we analyzed 403 awakenings with recalled conscious experiences from N2 sleep in 88 healthy participants (352 \"feeling asleep\" and 51 \"feeling awake\" trials). Associations of subjective ratings of thought and perceptual intensity with subjective state were assessed using generalized linear mixed-effects models (GLMMs). An exploratory source-level EEG power analysis preceding awakening was done to compare subjective state conditions in a subset of 12 participants. Higher perceptual intensity was associated with lower odds of reporting feeling awake (OR = 0.68, 95% CI [0.55,0.86], p = 0.001), whereas higher thought intensity was associated with higher odds of reporting feeling awake (OR = 1.48, 95% CI [1.16,1.90], p = 0.002). Feeling-awake trials showed greater relative beta/gamma power, predominantly in bilateral frontal and left temporo-parietal regions, without significant occipital differences. A metacognitive-inference framework may explain how preceding experiences inform subjective-state judgments, with potential implications for subjective-objective sleep discrepancy. These results suggest that feeling awake during sleep may sometimes reflect not the absence of sleep, but rather the way in which we dream.",
-      "authors": [
-        "Feimeng Wu",
-        "Vincent Rochas",
-        "Kevin Mammeri",
-        "Elettra Cini",
-        "Laurence Bayer",
-        "Giulio Tononi",
-        "Lampros Perogamvros"
-      ],
-      "published_date": "2026-Dec-20",
-      "indexed_date": "2026-12-30",
-      "journal": "Research square",
-      "doi": "10.21203/rs.3.rs-12116248/v1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43255404/",
+      "published_date": "2026-Dec-10",
+      "indexed_date": "2026-12-31",
+      "journal": "medRxiv : the preprint server for health sciences",
+      "doi": "10.64898/2026.12.10.26369886",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43259694/",
       "categories": [],
       "keywords": [],
       "publication_types": [
@@ -353,18 +432,18 @@
         "Preprint"
       ],
       "extra": {
-        "prefilter_score": 60,
+        "prefilter_score": 22,
         "ai": {
-          "score": 82,
-          "topic": "Subjective sleep state and NREM EEG correlates",
-          "reason": "Serial-awakening study relating subjective sleep-wake perception to NREM EEG features; directly relevant to sleep-state classification, vigilance, and objective-subjective sleep discrepancy, though exploratory.",
-          "summary": "Using a serial-awakening paradigm with 256-channel high-density EEG, this study analyzed 403 awakenings from N2 sleep in 88 healthy participants to identify correlates of feeling awake during sleep. Higher thought intensity was associated with higher odds of feeling awake, while higher perceptual intensity was associated with lower odds, and feeling-awake trials showed greater beta/gamma power in frontal and temporo-parietal regions.",
+          "score": 70,
+          "topic": "Longitudinal neural-behavioral monitoring",
+          "reason": "Longitudinal multimodal monitoring including sleep-wake rhythms and sleep spindles aligns with longitudinal modeling and sleep state tracking, though invasive psychiatric context limits direct transfer.",
+          "summary": "The study developed a Neuro-Behavioral Monitoring Unit (NBU) for synchronized intracranial neural recordings and naturalistic behavioral monitoring, collecting 71 hours across five visits. In the first participant in a DBS trial for treatment-resistant bipolar depression, depressive symptoms remitted over one year, coinciding with reduced ventral capsule neural predictability, more regular sleep-wake rhythms, increased low-beta power, and increased sleep spindle center frequency.",
           "keywords": [
-            "sleep-wake discrepancy",
-            "NREM sleep",
-            "high-density EEG",
-            "dream mentation",
-            "beta/gamma power"
+            "deep brain stimulation",
+            "intracranial recordings",
+            "multimodal monitoring",
+            "bipolar depression",
+            "sleep spindles"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -418,6 +497,110 @@
     },
     {
       "source": "pubmed",
+      "source_id": "43262943",
+      "title": "Neural feature spaces: Characterizing the geometry of brain activity across development.",
+      "abstract": "The human brain undergoes profound changes from childhood to adulthood. These changes are foundational to cognitive, affective and social development, and measuring them is essential for identifying atypical development. A common approach consists of analyzing metrics derived from brain activity, such as spectral power, aperiodic activity and signal complexity. However, individual metrics are sensitive to external factors unrelated to development, contributing to inconsistent findings in the literature. Moreover, these metrics are not independent; they show some degree of intrinsic redundancy, which itself evolves across development. Here, we propose a novel approach that focuses on the relationships between neural features rather than their values, defining a \"neural feature space\" that captures the geometry of brain activity. We analyzed the neural feature spaces of children (4-12 years) and adults (30-45 years), based on 128-channel EEG recordings during naturalistic movie viewing. Specifically, we computed a range of spectral, aperiodic and complexity features and quantified pairwise distances between them using latent variable modeling. Neural feature spaces were significantly different between age groups. Notably, high frequency bands were less differentiated in children and distances between spectral and complexity features differed. Crucially, distances were highly stable across tasks, in contrast to feature values, which varied substantially. These findings suggest that the geometry of neural feature spaces provides robust, interpretable markers of neurodevelopment, offering a complementary approach to feature-based analyses.",
+      "authors": [
+        "Laurent Caplette",
+        "Rianne Haartsen",
+        "Saeideh Davoudi",
+        "Inga Sophia Knoth",
+        "Robert Leech",
+        "Emily Jones",
+        "Sarah Lippé"
+      ],
+      "published_date": "2026-Dec-28",
+      "indexed_date": "",
+      "journal": "Developmental cognitive neuroscience",
+      "doi": "10.1016/j.dcn.2026.101886",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43262943/",
+      "categories": [],
+      "keywords": [
+        "Adulthood",
+        "Biomarkers",
+        "Brain metrics",
+        "Childhood",
+        "EEG",
+        "Neurodevelopment"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 62,
+          "topic": "Neural feature-space geometry from EEG spectral/complexity metrics",
+          "reason": "Proposes relational representation of spectral, aperiodic and complexity EEG features, which is transferable to EEG analysis, but focuses on human developmental group comparisons rather than practical sleep or animal pipelines.",
+          "summary": "The authors proposed a \"neural feature space\" approach that quantifies pairwise distances between EEG features (spectral, aperiodic, complexity) using latent variable modeling, and compared children (4–12 years) and adults (30–45 years) during naturalistic movie viewing. Neural feature spaces differed significantly between age groups, and distances were highly stable across tasks, unlike feature values.",
+          "keywords": [
+            "neural feature space",
+            "EEG",
+            "neurodevelopment",
+            "latent variable modeling",
+            "spectral power"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43260314",
+      "title": "Resting-state neural oscillations, beta-gamma PAC, and hearing sensitivity across aging.",
+      "abstract": "Age-related decline in speech perception cannot be fully explained by peripheral hearing loss, highlighting the role of central auditory-cognitive mechanisms. Prior task-based neuroimaging observed prefrontal over-recruitment during challenging speech processing, yet the resting-state electrophysiological signatures putatively linked to this adaptive neural reorganization remain incompletely defined. To tackle this fundamental question, we sought to characterize the relationship between low-frequency oscillatory activity and beta-gamma phase-amplitude coupling (PAC) in aging, and to determine how these neural dynamics relate to speech perception performance. This study included 29 older adults and 29 healthy young controls. Resting-state EEG data were analyzed to assess spectral power across frequency bands and phase-amplitude coupling (PAC) using the Kullback-Leibler modulation index. Beta-gamma PAC was specifically examined. Behavioral assessments, including speech recognition and hearing thresholds, were further correlated with EEG metrics. Older adults exhibited significantly reduced delta in auditory and prefrontal cortices (FDR corrected p < 0.05), alongside significantly increased beta-gamma PAC in prefrontal and parietal regions (FDR corrected p < 0.05). Notably, a selective negative association was observed between right prefrontal PAC and poorer speech recognition under noisy listening conditions in older adults. Furthermore, PAC strength was negatively correlated with hearing thresholds across multiple cortical regions in older adults (FDR corrected p < 0.05). Resting-state electrophysiology reveals divergent intrinsic oscillatory signatures of brain aging: suppressed large-scale low-frequency synchronization and amplified beta-gamma cross-frequency coupling within frontoparietal cognitive control networks. Correlative behavioral associations support the hypothesis that elevated resting prefrontal PAC marks intrinsic neural reorganization. Given its association with poorer speech recognition, this pattern may reflect either recruited top-down cognitive control or maladaptive neural inefficiency. These findings provide electrophysiological evidence for dynamic neural reorganization alongside central neural decline in age-related speech perception deficits.",
+      "authors": [
+        "Wanyi Huang",
+        "Songjian Wang",
+        "Nuonan Kou",
+        "Xiaoying Zhao",
+        "Yi Liu",
+        "Yuan Wang",
+        "Liting Zheng",
+        "Younuo Chen",
+        "Tong Liu",
+        "Junyi Liu",
+        "Shuo Wang"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2026-12-31",
+      "journal": "Frontiers in aging neuroscience",
+      "doi": "10.3389/fnagi.2026.1957874",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43260314/",
+      "categories": [],
+      "keywords": [
+        "aging",
+        "auditory-cognitive interaction",
+        "neural oscillations",
+        "neural synchronization",
+        "phase-amplitude coupling",
+        "speech perception"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 22,
+        "ai": {
+          "score": 62,
+          "topic": "Resting-state oscillations beta-gamma PAC",
+          "reason": "Spectral power and phase-amplitude coupling analysis across aging is methodologically relevant to time-frequency and feature extraction, though not sleep or animal focused.",
+          "summary": "Resting-state EEG in 29 older adults and 29 young controls showed reduced delta power in auditory and prefrontal cortices and increased beta-gamma phase-amplitude coupling (PAC) in prefrontal and parietal regions in older adults. Higher right prefrontal PAC was associated with poorer speech recognition under noise and with hearing thresholds across cortical regions.",
+          "keywords": [
+            "aging",
+            "resting-state EEG",
+            "beta-gamma phase-amplitude coupling",
+            "speech perception",
+            "hearing sensitivity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
       "source_id": "43259730",
       "title": "Resting State Bipolar EEG Power Predicts Accelerated Brain Aging in Alcohol Use Disorder.",
       "abstract": "Brain age is a novel measure for characterizing neurocognitive health and decline in various psychiatric and neurological disorders. Although there is literature suggesting premature aging of the brain in individuals with alcohol use disorder (AUD), studies directly examining brain age in AUD are rare, especially using electrophysiological measures. To address this research gap, we applied an XGBoost regression model to estimate brain age and brain age gap (predicted brain age minus actual age) using resting EEG power derived from 24 bipolar channels across nine frequency bands. The EEG data consisted of 17,159 assessments, collected from 7,861 participants (ages 12-60 years; 52.11% females), of which 8,910 (51.93%) were assessed from individuals with a lifetime diagnosis of DSM-5 AUD (testing data) and the remaining 8,249 (48.07%) belonged to control participants who did not have a lifetime diagnosis of AUD. Findings revealed that AUD individuals showed accelerated brain age, with an increase of 17.96 years in brain age relative to their actual age. Interestingly, this accelerated brain aging in the AUD group, although observed from age 12 through age 60, was more pronounced in younger age groups and gradually diminished in the older age groups. Further, brain age measures showed significant correlations with family history density as well as with symptom counts of alcohol, cannabis, and cocaine, especially in the full sample. Furthermore, correlational analysis revealed potentiated effects of personal and family history of AUD on brain age measures, especially in younger age groups. These findings suggest that individuals with a lifetime history of AUD, potentiated or contributed to by their family history of AUD, manifest accelerated brain aging, with a larger impact on younger age groups, leading to cognitive impairments and compromised brain health. Brain age may serve as a useful measure for detecting neurocognitive decline due to alcohol misuse.",
@@ -463,48 +646,6 @@
             "resting EEG power",
             "XGBoost",
             "accelerated brain aging"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.24.776669",
-      "title": "AI-Based Early Detection of Alzheimer's Disease in Mice Using Auditory-Evoked Cortical Potentials",
-      "abstract": "Synaptic and neuronal dysfunction is an early pathological feature of Alzheimer's disease (AD), preceding overt neuronal degeneration by many years. Electroencephalography (EEG) reflects neuronal and synaptic activity, but its complex temporal and spectral features make subtle disease-associated signatures difficult to identify. Here, we developed an AI-based analytical platform using self-supervised learning to analyze auditory-evoked cortical potentials (AECPs), cortical EEG responses elicited by auditory stimulation, to identify AD-associated neural dysfunction. AECP recordings were obtained from APP/PS1 and 5xFAD mice, wild-type (WT) littermates, CBA/CaJ normal hearing mice, and C57BL/6J mice with age-related hearing loss. On a held-out test set, the model achieved an overall F1-score of 86.5% and distinguished AD-model mice from control groups, including mice with age-related hearing loss. AD recall was 78.3% at 2-5 months of age, with higher recall in older mice. Comparable results were obtained in APP/PS1 and 5xFAD mice, suggesting that the model captures shared AD-associated neural signatures across distinct AD models. Consistent with early AD-associated functional alterations identified by AI-assisted AECP analysis, immunofluorescence staining revealed amyloid precursor protein accumulation, which is an early AD-associated pathology, in the auditory cortex of two-month-old APP/PS1 mice but not WT mice. Integrated Gradients analysis identified early-latency AECP components within the first 50 ms after stimulus onset as a major source of discriminative information. These findings support AI-assisted AECP analysis as a promising noninvasive approach for early detection and longitudinal assessment of AD-associated neural dysfunction, with potential applications to other neurological disorders.",
-      "authors": [
-        "Iqbal, I.",
-        "Zhao, H.-B."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.24.776669",
-      "url": "https://doi.org/10.64898/2026.12.24.776669",
-      "categories": [
-        "neuroscience"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 51,
-        "ai": {
-          "score": 60,
-          "topic": "Self-supervised early AD detection from mouse evoked potentials",
-          "reason": "Animal EEG study using self-supervised learning on auditory-evoked cortical potentials across mouse models; relevant animal neural-signal application, though not sleep-related and moderately complex.",
-          "summary": "This study developed an AI-based analytical platform using self-supervised learning to analyze auditory-evoked cortical potentials (AECPs) for early Alzheimer's disease detection in mice. The model achieved an overall F1-score of 86.5% and distinguished AD-model mice from controls, with AD recall of 78.3% at 2-5 months of age, and Integrated Gradients identified early-latency AECP components within the first 50 ms as discriminative.",
-          "keywords": [
-            "Alzheimer's disease",
-            "auditory-evoked cortical potentials",
-            "self-supervised learning",
-            "early detection",
-            "APP/PS1 mice"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -624,6 +765,52 @@
     },
     {
       "source": "pubmed",
+      "source_id": "43264086",
+      "title": "EEG microstate sequences as potential Brain-Computer Interface triggers derived from motor imagery classification.",
+      "abstract": "EEG microstates are a limited set of quasi-stable scalp potential topographies. Microstate trajectories are thought to reflect neural processes underlying information processing and are therefore also referred to as the \"building blocks\" of human thought. In this study, we investigated EEG microstate sequences as inputs to offline classification of instructed left-and right-hand motor imagery, with a view to their possible use in future Brain-Computer Interface (BCI) systems. To this end, a semi-supervised deep learning architecture consisting of an LSTM-based autoencoder and a dense neural network was used; its classification output is considered a candidate input to a downstream command-generation procedure. We examined a two-step approach, in which the autoencoder and classifier were trained separately, and an end-to-end approach, in which training combined reconstruction and classification losses. We also investigated how the amount of labeled target-subject data used for transfer learning affects classification performance. Results show that the proposed model architecture was able to extract features from microstate sequences and exploit them for within-subject, within-session classification. Adapting the source-trained models using labeled target-subject data yielded a mean classification accuracy of approximately 89%. On average, an accuracy of 80% was reached using approximately 2500 training windows for classifier adaptation. The present study indicates that EEG microstate trajectories are a promising representation for developing potential BCI triggers, as they reduce multi-channel EEG signals to sequences of a small number of distinct brain states. Deep learning methods, particularly transfer learning, applied to EEG microstate trajectories offer promising directions for adapting BCIs to individual users and advancing their practical application.",
+      "authors": [
+        "Annika Wollmann",
+        "Markus Goldhacker"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2027-01-01",
+      "journal": "Frontiers in human neuroscience",
+      "doi": "10.3389/fnhum.2026.1971412",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43264086/",
+      "categories": [],
+      "keywords": [
+        "Brain–Computer Interface",
+        "EEG microstate sequences",
+        "LSTM",
+        "autoencoder",
+        "deep learning",
+        "motor imagery",
+        "transfer learning"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 66,
+        "ai": {
+          "score": 55,
+          "topic": "EEG microstate BCI classification",
+          "reason": "Microstate sequence classification with transfer learning and small-label adaptation is somewhat aligned, but the deep-learning BCI context limits direct sleep transferability.",
+          "summary": "The study investigated EEG microstate sequences as inputs for offline classification of left- and right-hand motor imagery using a semi-supervised deep learning architecture (LSTM-based autoencoder plus dense network). Transfer learning adaptation with labeled target-subject data yielded a mean classification accuracy of approximately 89%, reaching 80% with about 2500 training windows.",
+          "keywords": [
+            "EEG microstates",
+            "motor imagery",
+            "brain-computer interface",
+            "deep learning",
+            "transfer learning"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
       "source_id": "43261054",
       "title": "Higher Intertrial Latency Variability Contributes to Reduced Visual Electroencephalography Responses in Schizophrenia.",
       "abstract": "Patients with schizophrenia (SZ) show impairments in visual backward masking (VBM), which are associated with reduced electroencephalography (EEG) N1 responses. However, it is currently unclear whether reduced N1 responses reflect a deficit in neural response strength or in the consistency of neural response timing across trials. Previous studies using trial-averaged data cannot distinguish between these 2 possibilities. We reanalyzed EEG data from 142 patients with SZ and 96 healthy control participants performing a VBM task. Group independent component analysis was used to enhance the signal-to-noise ratio of the visual N1 response in single trials. We estimated the intertrial latency variability of the N1 response and computed a latency-corrected N1 amplitude by averaging single-trial amplitudes at their individual peak latencies. Patients with SZ showed significantly increased intertrial latency variability compared with control participants, with medium to large effect sizes across conditions (d = 0.46 to 0.94). Increased latency variability predicted lower N1 amplitude in both patients with SZ and control participants (ρ = -0.47 to -0.65). After accounting for latency variability, patients continued to exhibit significantly reduced N1 amplitudes, although effect sizes diminished (from d = -0.33 to -0.93 before correction to d = -0.14 to -0.60 after correction). After accounting for latency variability, patients with SZ continued to show reduced response amplitudes, suggesting that both reduced neural amplitudes and increased variability contribute to visual processing deficits. Reduced event-related potential responses, which have traditionally been attributed primarily to attenuated neural activity in SZ, have strong contributions from intertrial latency variability. Identifying the origin of this increased variability may yield further insight into the neurophysiology of visual processing deficits in SZ.",
@@ -716,94 +903,6 @@
       }
     },
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.29.777347",
-      "title": "GeoFusion: Fusing a sensor-level EEG, fNIRS and physiology graph with EEG foundation models to classify task conditions across held-out teams",
-      "abstract": "Objective. Electroencephalography (EEG) foundation models learn strong representations from large corpora but read EEG alone, whereas hybrid EEG and functional near-infrared spectroscopy (fNIRS) networks fuse both signals but are trained from scratch and usually evaluated within subjects. We asked whether a small graph model of the whole sensor array of one subject adds information to a fine-tuned EEG foundation model when task conditions that differ in social setting are classified in subjects that the model has never seen. Approach. We propose GeoFusion, which averages the class probabilities of a fine-tuned EEG foundation model, LaBraM, and two graph networks. The graphs represent 21 EEG electrodes, 20 fNIRS channels, skin conductance, and heart rate. Attention between sensor pairs depends on the signals, the sensor types, and the scalp distance between scalp nodes. Then, its probabilistic form gives every edge a learned uncertainty and a geodesic prior. A matched comparison of the graph operators used in EEG graph models (graph convolution, a learned adjacency and graph attention) inside the same framework led to a second model, GeoFusion-GAT, selected post hoc, with deterministic attention in both graph branches. We used repeated team-grouped cross-validation on recordings from 40 ToMCAT sessions and compared both models with EEG foundation models (LaBraM and REVE), EEG-fNIRS fusion networks (DAMFNet, TSFNet, and BiSTF-Net), an EEG graph network (RGNN), alternative graph operators, and ablations of modality, cross-modal edges and geometry. Offline normalization used unlabeled data from held-out subjects. Main results. On held-out teams, GeoFusion achieved 77.3% balanced accuracy for six-task classification, compared with 71.3% for fine-tuned LaBraM. The difference was +6.0 percentage points (95% team-bootstrap confidence interval [CI], 4.5 to 7.5). GeoFusion improved balanced accuracy over LaBraM on four of five classification problems after Holm correction. For alone versus team finger tapping, the difference was -0.8 percentage points (95% CI, -4.5 to 2.8). Also, adding the same graph branches to REVE increased balanced accuracy over REVE alone on four of five problems (significantly on three). Meanwhile, GeoFusion-GAT achieved 78.8% balanced accuracy on the six-task problem after its graph operators were selected post hoc using the same held-out results. Significance. This work showed that a compact multimodal sensor graph could complement different EEG foundation models for offline classification of task conditions from single-subject recordings across held-out teams. Because the conditions also differed in stimuli, game rules and timing, the classification cannot be attributed to the social setting alone. After eye and muscle components were removed with independent component analysis, LaBraM lost up to 31.5 percentage points and the advantage of GeoFusion over it grew, so EEG-based classification of these conditions relied substantially on non-cortical activity. Comparing graph operators within the same fusion framework also showed that the accuracy gains from deterministic attention varied across tasks.",
-      "authors": [
-        "Mercado Diaz, L. R.",
-        "Li, Z.",
-        "Mahapatra, S.",
-        "Gupta, M.",
-        "Yu, K."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.29.777347",
-      "url": "https://doi.org/10.64898/2026.12.29.777347",
-      "categories": [
-        "neuroscience"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 89,
-        "ai": {
-          "score": 52,
-          "topic": "Multimodal EEG-fNIRS fusion with foundation models",
-          "reason": "Combines a large EEG foundation model with sensor-level graph networks for cross-subject task classification; methodologically relevant to generalization but GPU-heavy and focused on social-task decoding rather than lightweight EEG analysis.",
-          "summary": "Proposed GeoFusion, which averages probabilities from a fine-tuned LaBraM EEG foundation model and compact sensor-level graph networks combining EEG, fNIRS, skin conductance, and heart rate. On held-out teams, GeoFusion reached 77.3% balanced accuracy for six-task classification versus 71.3% for fine-tuned LaBraM, a 6.0 percentage-point gain, and also improved over REVE alone on four of five problems.",
-          "keywords": [
-            "EEG foundation models",
-            "EEG-fNIRS fusion",
-            "sensor graph",
-            "cross-subject classification",
-            "multimodal physiological signals"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43258646",
-      "title": "Frontal theta phase modulates asymmetric posterior neural mechanisms of spatial attention.",
-      "abstract": "Selective attention enables prioritization of behaviorally relevant information through coordinated control of neural excitability. Although theta-band (3-7 Hz) rhythms are implicated in top-down attentional sampling in non-human primates, how intrinsic theta phase organizes sensory gain and behavior in humans, and whether this control operates symmetrically across hemispheres, remains unknown. We recorded electroencephalography (EEG) and pupillometry in typically developing human participants (n = 21; 14.7 ± 3.8 YO) performing a covert spatial attention task. Participants responded faster during leftward relative to rightward attention. This behavioral asymmetry was paralleled in the neural data: anticipatory modulation of parieto-occipital alpha and beta power emerged selectively during leftward attention, whereas rightward attention did not recruit comparable posterior oscillatory processes. Mechanistically, ipsilateral fronto-central theta phase emerged as a potential driver of this asymmetry. Intrinsic theta phase predicted trial-by-trial reaction time (RT) in a cue-direction-specific manner. During leftward attention, 3-Hz theta-phase over left fronto-central cortex was significantly coupled to both behavior and coordinated posterior alpha-band activity. In contrast, 6-7-Hz theta-phase over right fronto-central cortex was significantly associated with fluctuations in behavior during rightward attention but showed no relationship with alpha or beta modulation; instead, it correlated with early sensory gain, indexed by P1 amplitude. Consistent with these distinct architectures, RT was jointly predicted by lower pre-stimulus alpha power and higher P1 amplitude over the attended hemisphere during leftward attention, whereas only P1 amplitude predicted performance during rightward attention. Resting-state alpha power did not differ across hemispheres, indicating that these effects were task-evoked rather than baseline spectral differences. Together, these findings suggest a possible neural correlate of pseudoneglect in which leftward and rightward attention are supported by distinct neural control dynamics organized by ongoing oscillatory phase.",
-      "authors": [
-        "Megan Darrell",
-        "Theo Vanneau",
-        "Chloe Brittenham",
-        "John J Foxe",
-        "Sophie Molholm"
-      ],
-      "published_date": "2026-Dec-30",
-      "indexed_date": "",
-      "journal": "NeuroImage",
-      "doi": "10.1016/j.neuroimage.2026.122420",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258646/",
-      "categories": [],
-      "keywords": [
-        "None"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 35,
-        "ai": {
-          "score": 50,
-          "topic": "Frontal theta phase and attention",
-          "reason": "Uses phase-resolved oscillatory analysis and trial-level prediction, adjacent to time-frequency interests, but the developmental spatial-attention focus limits direct applicability.",
-          "summary": "Recorded EEG and pupillometry in 21 typically developing participants during covert spatial attention and found faster responses and selective parieto-occipital alpha/beta modulation for leftward versus rightward attention. Ipsilateral fronto-central theta phase predicted trial-by-trial reaction time in a cue-direction-specific manner and coupled to posterior alpha activity specifically during leftward attention, suggesting distinct oscillatory control dynamics underlying attentional asymmetry.",
-          "keywords": [
-            "frontal theta phase",
-            "spatial attention",
-            "pseudoneglect",
-            "posterior alpha oscillations",
-            "EEG"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
       "source": "pubmed",
       "source_id": "43259759",
       "title": "Functional outcomes in STXBP1 -related disorder correlate with EEG spectral features.",
@@ -878,194 +977,40 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43258421",
-      "title": "Electroencephalography-derived source-space functional connectivity predicts the therapeutic effect of transcranial magnetic stimulation in obsessive-compulsive disorder.",
-      "abstract": "Transcranial magnetic stimulation (TMS) is a promising treatment for obsessive-compulsive disorder (OCD), but its efficacy varies significantly among patients. The present study aimed to identify electroencephalography (EEG)-derived functional connectivity (FC) network biomarkers associated with TMS responsiveness. Resting-state EEG data from 91 OCD patients who received 15-day TMS treatments were retrospectively analyzed. Source-space FC networks were constructed using weighted phase lag index across multiple frequencies. Support vector machine (SVM) models were utilized to classify responders and non-responders using FC network features. Compared to non-responders, TMS responders had lower baseline anxiety and depression scores and exhibited decreased theta-band FC between the frontoparietal network (FPN) and the dorsal attention network (DAN). This connectivity was negatively correlated with the degree of symptom improvement. The SVM model based on theta-band FC achieved the highest area under the receiver operating characteristic curve (AUC) of 0.66. Pretreatment theta-band FC involving the DAN and FPN was associated with variability in TMS responsiveness in OCD. EEG-derived network features may support patient stratification for personalized neuromodulation.",
+      "source_id": "43262611",
+      "title": "Fixation-Related Potentials as Implicit Markers of Task Relevance in Data Visualization.",
+      "abstract": "Comprehending data visualizations supports informed decision-making, yet evaluation methods, such as accuracy, response time, and eye-tracking, primarily capture outcomes or overt attention rather than the cognitive processes unfolding during visualization use. Therefore, we investigate fixation-related potentials (FRPs), EEG signals time-locked to eye fixations, as implicit markers of evaluative processing that can distinguish task-relevant information processing from overt attention allocation indexed by fixation duration alone. We provide the first empirical evaluation of FRPs as relevance markers in task-driven visualization, extending their use beyond reading and visual search. In a controlled study (N=25), participants answered questions about time-series charts while we recorded responses, eye movements, and EEG. We compared fixation durations and FRP amplitudes across task-relevant and irrelevant chart areas. Relevant fixations elicited both longer durations and larger P300 amplitudes, indicating that task relevance modulates not only overt attention but also evaluative neural processing. By disambiguating decision-related processing at the single-fixation level, FRPs complement behavioral metrics and enable a time-resolved, process-level understanding of visualization use. This provides the visualization community with a complementary method for evaluating how design choices influence not just task outcomes but the cognitive processing of visual information as it unfolds.",
       "authors": [
-        "Fuyao Cao",
-        "Ke Chen",
-        "Weihang Weng",
-        "Yinchao Hong",
-        "Siya Zhu",
-        "Yueling Liu",
-        "Ke Wan",
-        "Yian Xiao",
-        "Jiarui Ye",
-        "Kai Wang",
-        "Chunyan Zhu"
-      ],
-      "published_date": "2026-Dec-28",
-      "indexed_date": "",
-      "journal": "Psychiatry research",
-      "doi": "10.1016/j.psychres.2026.117750",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258421/",
-      "categories": [],
-      "keywords": [
-        "Electroencephalogram",
-        "Functional connectivity",
-        "Obsessive-compulsive disorder",
-        "Transcranial magnetic stimulation",
-        "Weighted phase lag index"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 77,
-        "ai": {
-          "score": 48,
-          "topic": "EEG connectivity biomarker for TMS response",
-          "reason": "Uses source-space connectivity and a lightweight SVM classifier, but is a narrow clinical prediction study with limited direct transfer to animal sleep or general EEG tooling.",
-          "summary": "This retrospective study analyzed resting-state source-space EEG functional connectivity in 91 OCD patients undergoing 15-day TMS and used support vector machine models to classify responders versus non-responders. Responders showed lower baseline theta-band frontoparietal-dorsal attention network connectivity, and the theta-band connectivity model reached an AUC of 0.66.",
-          "keywords": [
-            "obsessive-compulsive disorder",
-            "transcranial magnetic stimulation",
-            "EEG functional connectivity",
-            "weighted phase lag index",
-            "theta-band network"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43257525",
-      "title": "Kolmogorov-Arnold Network-Driven Dynamic Multiscale Time-Frequency Network for Explainable Seizure Prediction.",
-      "abstract": "Although electroencephalogram (EEG)-based epileptic seizure prediction holds significant potential for improving patients' quality of life, its clinical translation is hindered by patient heterogeneity and the limited explainability of current deep learning models. To address this challenge, this study proposes a Kolmogorov-Arnold Network (KAN)-driven dynamic multiscale time-frequency network (KSTFNet), an end-to-end framework for both accurate and explainable epileptic seizure prediction. Specifically, KSTFNet begins by achieving multi-granularity signal decoupling through adaptive residual decomposition. Next, it incorporates a dual-branch architecture with the KAN-driven time-frequency fusion network to effectively integrate complementary time-frequency information in EEG signals while mitigating the effects of mutual interference. Concurrently, a cross-scale dynamic bidirectional interaction mechanism further facilitates synergistic learning across granularities. Subsequently, hierarchical feature integration is performed using a three-layer convolutional network. Notably, two novel explainability methods have been introduced: a joint feature visualization strategy and an efficient feature ablation approach, which together bridge the gap between the \"black-box\" characteristics of deep learning models and clinical requirements by elucidating local feature responses and global decision mechanisms. Experimental results demonstrate that KSTFNet outperforms current state-of-the-art methods, achieving 100% event-based sensitivity with false prediction rates of 0.0296/h on CHB-MIT and 0.0912/h on SWEC-ETHZ.",
-      "authors": [
-        "Jie Wang",
-        "Yingchao Wang",
-        "Yan Leng",
-        "Weiwei Nie",
-        "Qi Yuan"
+        "Kathrin Schnizer",
+        "Francesco Chiossi",
+        "Benedikt Werner",
+        "Sven Mayer"
       ],
       "published_date": "2026-Dec-31",
       "indexed_date": "",
-      "journal": "International journal of neural systems",
-      "doi": "10.1142/s0129065727500432",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257525/",
+      "journal": "IEEE transactions on visualization and computer graphics",
+      "doi": "10.1109/tvcg.2026.3767939",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43262611/",
       "categories": [],
-      "keywords": [
-        "Electroencephalogram",
-        "Kolmogorov–Arnold Network",
-        "bidirectional interaction mechanism",
-        "dynamic multiscale time-frequency network",
-        "seizure prediction"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 79,
-        "ai": {
-          "score": 46,
-          "topic": "Explainable seizure prediction network",
-          "reason": "Proposes an explainable multiscale time-frequency deep network with adaptive residual decomposition; time-frequency decomposition and interpretability are transferable, but it is a heavy patient-specific clinical prediction system.",
-          "summary": "This paper proposes KSTFNet, a Kolmogorov-Arnold Network-driven dynamic multiscale time-frequency framework for explainable EEG seizure prediction, combining adaptive residual decomposition, a dual-branch time-frequency fusion network, and cross-scale bidirectional interaction. It reports 100% event-based sensitivity with false prediction rates of 0.0296/h on CHB-MIT and 0.0912/h on SWEC-ETHZ, outperforming state-of-the-art methods.",
-          "keywords": [
-            "EEG seizure prediction",
-            "Kolmogorov-Arnold Network",
-            "multiscale time-frequency analysis",
-            "explainable deep learning",
-            "false prediction rate"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43258183",
-      "title": "Neural tracking of the speech envelope as an index of spatial release from masking.",
-      "abstract": "Understanding speech in noisy environments relies strongly on binaural cues such as interaural time and level differences (ITDs and ILDs), which support spatial hearing and the segregation of competing sound sources. When these cues are degraded, listeners experience substantial difficulty in complex acoustic environments. Behavioural measures of binaural benefit, such as binaural masking level differences, binaural intelligibility level differences, and spatial release from masking (SRM), are well established in normal-hearing (NH) listeners, but they require an active behavioural response. Neural speech tracking using electroencephalography (EEG) has emerged as a promising approach for quantifying neural processing of continuous speech, yet its sensitivity to spatial hearing cues remains insufficiently characterised. We investigated the neural correlates of spatial release from masking in NH listeners using EEG-based neural speech tracking. Nineteen participants listened to continuous Dutch speech stories presented with masking noise under two spatial configurations, collocated (S0N0) and spatially separated (S0N90), across multiple signal-to-noise ratios (SNRs). Neural tracking of the speech envelope was quantified using both envelope reconstruction and temporal response function (TRF) analyses. Spatial separation enhanced neural tracking of the target speech envelope, particularly at challenging SNRs where self-reported SRM was also observed. TRF analysis further revealed increased amplitudes and decreased latencies of late cortical components consistent with spatial unmasking effects. These findings show that neural speech tracking is sensitive to cortical correlates of spatial unmasking and broadly parallels behavioural improvements in speech understanding. Establishing these relationships in NH listeners supports the development of objective neural measures for evaluating binaural benefit in difficult-to-test populations.",
-      "authors": [
-        "Juan-Daniel Galeano-Otálvaro",
-        "Benjamin Dieudonné",
-        "Jonas Vanthornhout",
-        "Tom Francart",
-        "Jan Wouters"
-      ],
-      "published_date": "2026-Dec-24",
-      "indexed_date": "",
-      "journal": "Hearing research",
-      "doi": "10.1016/j.heares.2026.109928",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258183/",
-      "categories": [],
-      "keywords": [
-        "Neural tracking",
-        "Spatial release from masking",
-        "Speech-in-noise"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 35,
-        "ai": {
-          "score": 45,
-          "topic": "EEG speech-envelope tracking",
-          "reason": "Neural tracking of continuous speech envelopes is a transferable time-series analysis approach, but the auditory application is distant from sleep and animal EEG work.",
-          "summary": "Using EEG in 19 normal-hearing listeners, this study examined whether neural tracking of the speech envelope indexes spatial release from masking during continuous speech-in-noise listening. Spatial separation enhanced neural speech tracking at challenging SNRs and was accompanied by larger and faster late cortical TRF components, paralleling behavioral spatial unmasking.",
-          "keywords": [
-            "neural speech tracking",
-            "spatial release from masking",
-            "speech-in-noise",
-            "temporal response function",
-            "binaural hearing"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "medrxiv",
-      "source_id": "10.64898/2026.12.29.26371665",
-      "title": "Automated Electroencephalography-Based Score of Neonatal Encephalopathy Severity",
-      "abstract": "Importance: Grading neonatal encephalopathy severity within hours of birth determines eligibility for therapeutic hypothermia, but early clinical examination is unreliable, and the electroencephalographic (EEG) background does not reliably separate mild from moderate encephalopathy. Objective: To develop and externally validate a deep learning model estimating clinical encephalopathy severity from EEG. Design: This multicenter diagnostic study used EEG recordings from prior clinical cohorts (2011-2025). Setting: Neonatal intensive care units in Helsinki, Finland; Dallas, Texas; and Bristol, United Kingdom; external validation used a cloud platform that kept patient data at each site. Participants: Neonates with perinatal asphyxia: 94 in the development cohort (Helsinki, 2016-2020) and 222 in 3 external validation cohorts. Exposure: A convolutional neural network analyzed 20-minute single-channel EEG epochs plus postnatal age, yielding a continuous EEG-based Neonatal Encephalopathy Score (ENES; range, 0-3). Main Outcomes and Measures: Separation of clinical Sarnat grades (perinatal asphyxia without encephalopathy and mild, moderate, and severe encephalopathy) at 4 to 6, 10 to 12, and 22 to 24 hours of age, benchmarked against the Brain State of the Newborn (BSN) index and amplitude-integrated EEG (aEEG); magnetic resonance imaging (MRI) injury and clinical outcome in 80 infants. Results: Of 316 neonates, 147 (46.5%) were female. In cross-validation, ENES separated grades ({epsilon}2, 0.65-0.71; P < .001), and accuracy for discrete grades rose from 62% at 6 hours to 71% at 24 hours (quadratic {kappa}, 0.79-0.84). Externally, grade separation remained large ({epsilon}2, 0.60-0.62 vs 0.37-0.59 for BSN and 0.21-0.36 for aEEG). ENES separated mild from moderate encephalopathy better than BSN (standardized difference, 1.62-1.90 vs 0.65-0.82; P [&le;] .005), whereas BSN better separated moderate from severe encephalopathy. MRI correlations were similar for ENES and BSN ({rho}, 0.58-0.61 vs 0.66-0.72; P [&ge;] .09), whereas BSN was more strongly associated with outcome. Conclusions and Relevance: In this diagnostic study, ENES provided an automated, externally validated, temporally stable estimate of encephalopathy severity that best distinguished mild from moderate encephalopathy, the hypothermia threshold. Acute severity (ENES) and background recovery (BSN) appeared complementary; prospective evaluation is needed.",
-      "authors": [
-        "Montazeri, S.",
-        "Kota, S.",
-        "Rapuc, S.",
-        "Das, S.",
-        "Nevalainen, P.",
-        "Metsäranta, M.",
-        "Chakkarapani, E.",
-        "Chalak, L. F.",
-        "Vanhatalo, S."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "medrxiv",
-      "doi": "10.64898/2026.12.29.26371665",
-      "url": "https://doi.org/10.64898/2026.12.29.26371665",
-      "categories": [
-        "pediatrics"
-      ],
       "keywords": [],
       "publication_types": [
-        "Preprint"
+        "Journal Article"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 63,
+        "prefilter_score": 21,
         "ai": {
-          "score": 44,
-          "topic": "Deep learning neonatal EEG severity score",
-          "reason": "Single-channel CNN scored on 20-minute neonatal EEG with external validation; automated state-derived scoring is indirectly transferable but the clinical neonatal setting is distant.",
-          "summary": "This multicenter diagnostic study developed and externally validated a convolutional neural network that estimates clinical neonatal encephalopathy severity from 20-minute single-channel EEG plus postnatal age, yielding a continuous EEG-based Neonatal Encephalopathy Score (ENES). ENES separated Sarnat grades with cross-validated epsilon2 of 0.65-0.71 and external epsilon2 of 0.60-0.62, and distinguished mild from moderate encephalopathy better than the Brain State of the Newborn index, while the two measures appeared complementary.",
+          "score": 45,
+          "topic": "Fixation-related EEG potentials for task relevance",
+          "reason": "Uses EEG time-locked to eye fixations and P300-like components; a niche cognitive paradigm rather than sleep/vigilance-state or animal transferable methods.",
+          "summary": "In a controlled study (N=25), participants answered questions about time-series charts while EEG and eye movements were recorded to evaluate fixation-related potentials (FRPs) as implicit markers of task relevance. Task-relevant fixations elicited longer durations and larger P300 amplitudes than irrelevant fixations, indicating that relevance modulates both overt attention and evaluative neural processing.",
           "keywords": [
-            "neonatal encephalopathy",
+            "fixation-related potentials",
+            "task relevance",
+            "data visualization",
             "EEG",
-            "deep learning",
-            "Sarnat grading",
-            "therapeutic hypothermia"
+            "P300"
           ],
-          "paper_type": "Clinical Study",
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1120,43 +1065,149 @@
       }
     },
     {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.26.776861",
-      "title": "Predicting pre-surgical Electrocorticography from non-invasive Electroencephalography for surgical planning in drug-resistant epilepsy",
-      "abstract": "Accurate pre-surgical planning in drug-resistant epilepsy requires precise localization of the epileptogenic focus and eloquent cortex. Electrocorticography (ECoG) remains the gold standard for cortical mapping, but its invasive nature restricts its use to intraoperative settings. Scalp electroencephalography (EEG) is non-invasive but lacks the spatial resolution required for neurosurgical guidance. We hypothesize that projecting the estimated primary current density from scalp EEG into a virtual whole-cortex ECoG space can recover topographic information highly similar to recorded ECoG, even if the cortex-level inverse solution is not perfectly exact. We developed a simulation-to-reality framework comparing eight regularized inverse estimators (four L2-norm: MN, wMN, LORETA, eLORETA; four sparse: Lasso and Elastic Net with alpha = 0.1, 0.5, 0.9) across two EEG montages (19 and 63 channels). We generated 600 simulations with Gaussian sources across the four major lobes under three signal-to-noise ratio conditions, evaluating peak localization and spatial extent in source and ECoG electrode space. Source space revealed a structural trade-off: L2-dominant methods maximized peak localization, while sparse penalties better preserved spatial extent. Crucially, projection to ECoG space inverted this focality pattern: L2 estimators produced topographically faithful reconstructions with adequate estimated extent, whereas sparse methods yielded excessively focal fields. Thus, simpler, computationally efficient methods can obtain excellent cortical mapping when evaluated in electrode space. Experimental validation with simultaneous EEG/ECoG recordings from a Macaca fuscata confirmed the viability of the approach for cortical topographic mapping, despite the amplitude underestimation characteristic of quadratic regularization. These findings provide a quantitative, clinically actionable guide for virtual ECoG reconstruction as a non-invasive tool for pre-surgical planning, particularly for identifying surgical entry points and guiding craniotomy design, without replacing intraoperative ECoG for exact delineation of resection margins.",
+      "source": "pubmed",
+      "source_id": "43261210",
+      "title": "From technical complexity to clinical advantage: Could artificial intelligence reshape the future of clinical electrophysiology?",
+      "abstract": "",
       "authors": [
-        "Sanchez-Soto, A. E.",
-        "Martinez-Montes, E."
+        "Julian Cheron"
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.26.776861",
-      "url": "https://doi.org/10.64898/2026.12.26.776861",
-      "categories": [
-        "neuroscience"
+      "published_date": "2027-Dec",
+      "indexed_date": "2026-12-31",
+      "journal": "Clinical neurophysiology practice",
+      "doi": "10.1016/j.cnp.2026.100530",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43261210/",
+      "categories": [],
+      "keywords": [
+        "Artificial intelligence (AI)",
+        "Electroencephalography (EEG)",
+        "Electromyography (EMG)",
+        "Nerve conduction studies (NCS)"
       ],
-      "keywords": [],
       "publication_types": [
-        "Preprint"
+        "Letter"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 77,
+        "prefilter_score": 27,
         "ai": {
           "score": 40,
-          "topic": "EEG-to-ECoG source estimation",
-          "reason": "Compares regularized inverse estimators for surgical planning; inverse-solution methods are occasionally useful but the clinical neurosurgical framing is distant from animal sleep and time-series analysis needs.",
-          "summary": "This simulation-to-reality study compared eight regularized inverse estimators across two EEG montages to project scalp EEG source estimates into virtual whole-cortex electrocorticography space for pre-surgical epilepsy planning. Projection to ECoG electrode space inverted the estimator pattern: L2-norm methods produced topographically faithful reconstructions with adequate spatial extent, whereas sparse methods yielded excessively focal fields, with viability supported by simultaneous EEG/ECoG recordings in Macaca fuscata.",
+          "topic": "AI in clinical electrophysiology",
+          "reason": "Broad editorial on AI in clinical electrophysiology; conceptually relevant to translating AI methods but lacking concrete methodological detail.",
+          "summary": "This letter discusses how artificial intelligence could be applied across clinical electrophysiology, including EEG, EMG, and nerve conduction studies, and argues for reshaping the field’s future from technical complexity toward clinical advantage. It reports no empirical results.",
           "keywords": [
-            "electrocorticography",
-            "EEG source localization",
-            "inverse problem",
-            "drug-resistant epilepsy",
-            "pre-surgical planning"
+            "artificial intelligence",
+            "clinical electrophysiology",
+            "electroencephalography",
+            "electromyography",
+            "nerve conduction studies"
           ],
-          "paper_type": "Methods/Resource",
+          "paper_type": "Commentary/Perspective",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43265084",
+      "title": "Associations of Cognitive Functions With Electroencephalography-Based Event-Related Potentials and Oscillations in Individuals at Clinical High Risk for Psychosis: A Canonical Correlation Analysis of NAPLS2 Data.",
+      "abstract": "Research examining whether electroencephalography (EEG)-based event-related potential (ERP) and event-related oscillation (ERO) abnormalities reflect pathophysiological mechanisms underlying cognitive deficits in schizophrenia has typically focused on a few measures. Less is known about these relationships in individuals at clinical high risk for psychosis (CHR-P). We conducted a canonical correlation analysis (CCA) between ERP/ERO and cognitive measures from the multisite NAPLS2 (North American Psychosis-Risk Longitudinal Study) to elucidate the pattern of multivariate relationships between these 2 domains when multiple measures are considered simultaneously and to quantify the extent of cross-domain overlap. CHR-P individuals (N = 454) completed baseline EEG and cognitive testing; 56 converted to psychosis (CHR-C), and 190 were followed for 24 months and did not convert (CHR-NC). ERP/ERO measures included 1) mismatch negativity (MMN): deviant MMN amplitude, deviant and standard theta intertrial coherence (ITC) and total power; 2) auditory/visual oddball: P300 amplitudes for targets (P3b) and novels (P3a); 3) 40-Hz auditory steady-state response: 40-Hz ITC and total power. CCA was conducted between 11 ERP/ERO and 10 cognitive measures (MATRICS Consensus Cognitive Battery, auditory continuous performance tests). The first canonical variate (r average = 0.341, p = .016) was significant, with deficits in MMN amplitude and theta ITC for deviants, 40-Hz ITC and total power, visual novel P3a, and auditory target P3b associated with worse cognition (processing speed, working memory, attention/vigilance). Theta ITC and total power for standards were negatively associated with cognition. Associations did not differ between the CHR-C and CHR-NC groups (ps > .521) or by antipsychotic medication status (ps > .642). CCA identified multivariate relationships (modest effect size) between ERP/ERO and cognitive domains in CHR-P individuals.",
+      "authors": [
+        "Jessica P Y Hua",
+        "Brian J Roach",
+        "Holly K Hamilton",
+        "Peter M Bachman",
+        "Aysenil Belger",
+        "Ricardo E Carrión",
+        "Erica Duncan",
+        "Jason K Johannesen",
+        "Gregory A Light",
+        "Margaret Niznikiewicz",
+        "Daniel I Shapiro",
+        "Kristen A Woodberry",
+        "Jean Addington",
+        "Carrie E Bearden",
+        "Kristin S Cadenhead",
+        "Diana O Perkins",
+        "William S Stone",
+        "Elaine F Walker",
+        "Scott W Woods",
+        "Tyrone D Cannon",
+        "Daniel H Mathalon"
+      ],
+      "published_date": "2027-Mar",
+      "indexed_date": "2027-01-01",
+      "journal": "Biological psychiatry global open science",
+      "doi": "10.1016/j.bpsgos.2026.100864",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43265084/",
+      "categories": [],
+      "keywords": [
+        "Canonical correlation analysis",
+        "Clinical high risk for psychosis",
+        "Cognition",
+        "Event-related oscillations",
+        "Event-related potentials"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 69,
+        "ai": {
+          "score": 38,
+          "topic": "EEG ERP/oscillation CCA in psychosis risk",
+          "reason": "Multivariate EEG-cognition analysis in clinical high-risk psychosis; adjacent analytic content but not transferable to sleep or animal applications.",
+          "summary": "In 454 clinical high-risk individuals from NAPLS2, canonical correlation analysis linked ERP/ERO measures to cognition, with the first canonical variate (average r = 0.341) relating MMN, theta ITC/power, 40-Hz steady-state response, and P3a/P3b features to processing speed, working memory, and attention/vigilance. Associations did not differ by psychosis conversion or antipsychotic status.",
+          "keywords": [
+            "clinical high risk for psychosis",
+            "event-related potentials",
+            "event-related oscillations",
+            "canonical correlation analysis",
+            "mismatch negativity"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43263624",
+      "title": "Shared and Unique Visual Working Memory Representations Across Individuals Revealed by Intracranial Recordings.",
+      "abstract": "The ability to maintain visual short-term/working memory (STM/WM) for goal-directed behavior is often attributed to delay-period activity in neocortical regions, such as the prefrontal cortex (PFC). However, recent evidence implicates the medial temporal lobe (MTL), traditionally associated with long-term memory, in visual WM. This raises the question of whether the PFC and MTL redundantly represent WM content or serve distinct roles. One possibility is that the PFC retains task-relevant stimulus information, including task structure and prior knowledge shared across individuals, while the MTL captures idiosyncratic, context-specific aspects of the encoded stimuli. Alternatively, both regions may represent the same WM content, communicated through coupled neuronal activity during retention, as suggested in recent studies. To test these possibilities, we recorded intracranial EEG from the PFC and MTL in seven participants performing a delay-match-to-sample task. Participants viewed a single object from one of eight categories (e.g., cats, cars) for 200 ms, followed by a 1300-ms delay, and judged whether a test object drawing from the same category matched the encoded object. Decoding analyses revealed object category information in both regions during the delay. However, representational geometry analyses uncovered striking differences: whereas PFC representations were remarkably consistent across individuals, MTL representations exhibited high variability. Using the same stimuli, prior fMRI research demonstrated that WM representations during delay aligned across sensory and posterior parietal cortices. The PFC representations revealed by intracranial EEG here aligned closely with those found in fMRI, whereas MTL representations showed weaker correspondence. These findings highlight complementary roles for the PFC and MTL in supporting visual WM: While the PFC provides stable representations that generalize across observers and regions, the MTL encodes more flexible, observer-specific representations. Combined, these mechanisms integrate shared and unique aspects of stimulus information, enabling robust WM for adaptive goal-directed behavior.",
+      "authors": [
+        "John Farley",
+        "Ziam Khan",
+        "Alexander Ksendzovsky",
+        "Sara Inati",
+        "Yaoda Xu",
+        "Kareem Zaghloul",
+        "Weizhen Xie"
+      ],
+      "published_date": "2025-Jul-15",
+      "indexed_date": "",
+      "journal": "Journal of vision",
+      "doi": "10.1167/jov.25.9.2556",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263624/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 38,
+          "topic": "Intracranial EEG decoding of working memory representations",
+          "reason": "Intracranial iEEG decoding study of PFC/MTL representations; methodologically adjacent but tied to human working memory with little relevance to sleep or lightweight EEG pipelines.",
+          "summary": "Using intracranial EEG from prefrontal cortex and medial temporal lobe in seven participants during a visual delay-match-to-sample task, the authors found object-category decoding in both regions but markedly different representational geometry: PFC representations were consistent across individuals, whereas MTL representations were more variable and observer-specific.",
+          "keywords": [
+            "visual working memory",
+            "intracranial EEG",
+            "prefrontal cortex",
+            "medial temporal lobe",
+            "representational geometry"
+          ],
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1196,99 +1247,6 @@
             "learning-to-rank",
             "source-supervised reranking",
             "hubness correction"
-          ],
-          "paper_type": "Methods/Resource",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "biorxiv",
-      "source_id": "10.64898/2026.12.27.776933",
-      "title": "Shared dominant and distinct higher-order neural response patterns in autism during naturalistic viewing",
-      "abstract": "Reduced neural synchrony during naturalistic processing is a prominent feature of autism spectrum disorder (ASD), yet its underlying spatial organization remains poorly understood. Do children with ASD respond less consistently within shared neural response configurations, or does reduced synchrony reflect a different organization of stimulus-driven neural activity? To distinguish these possibilities, we analyzed electroencephalography (EEG) recorded from 20 children with ASD and 20 typically developing (TD) children during naturalistic cartoon viewing. Inter-subject correlation (ISC) revealed reduced neural synchrony in ASD. We then combined pooled and group-specific reliable components analysis (RCA) to determine whether this reduction occurred within shared or differentiated spatial response configurations. Pooled RCA revealed reduced synchrony in ASD across the first two components, whereas group-specific RCA uncovered a component-dependent organization. The dominant response mode exhibited strong cross-group spatial correspondence despite reduced temporal synchrony in ASD, with no significant advantage of diagnosis-matched spatial filters. In contrast, two other reliable response modes emerged in TD but not ASD children and exhibited weaker cross-group spatial correspondence. Simulations further demonstrated that pooled RCA effectively recovered shared spatial patterns but increasingly obscured spatial differentiation as the underlying group-specific patterns diverged. Together, these findings reveal that altered neural synchrony in ASD is not characterized by a uniform reduction in response reliability or a global reorganization of spatial response patterns. Rather, shared dominant spatial organization coexists with reduced temporal convergence and differentiation in the organization of additional reliable response modes. This dissociation provides a multidimensional framework for understanding neural heterogeneity in ASD during naturalistic processing.",
-      "authors": [
-        "Wu, J.",
-        "Zhao, W.",
-        "Wang, H.",
-        "Wang, M.",
-        "Ma, T.",
-        "Yu, S.",
-        "Wang, F.",
-        "Cao, A.",
-        "WANG, X.",
-        "Kong, L."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "biorxiv",
-      "doi": "10.64898/2026.12.27.776933",
-      "url": "https://doi.org/10.64898/2026.12.27.776933",
-      "categories": [
-        "neuroscience"
-      ],
-      "keywords": [],
-      "publication_types": [
-        "Preprint"
-      ],
-      "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 35,
-        "ai": {
-          "score": 35,
-          "topic": "Intersubject correlation and RCA in autism",
-          "reason": "Naturalistic-viewing ISC/RCA decomposition is an interpretable neural time-series method, but the application is clinical developmental autism research with no sleep, animal, or algorithmic-efficiency contribution.",
-          "summary": "Using EEG from 20 autism spectrum disorder (ASD) and 20 typically developing children during naturalistic cartoon viewing, the study combined inter-subject correlation with pooled and group-specific reliable components analysis. ASD showed reduced neural synchrony within a shared dominant spatial response mode, while two additional reliable response modes emerged in typically developing children but not in ASD.",
-          "keywords": [
-            "autism spectrum disorder",
-            "naturalistic viewing",
-            "inter-subject correlation",
-            "reliable components analysis",
-            "EEG neural synchrony"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43257303",
-      "title": "A Reproducible Neuro-Symbolic Protocol for Open-Vocabulary EEG-to-Text Decoding via Concept Grounding.",
-      "abstract": "Translating open-vocabulary natural language from electroencephalography (EEG) remains challenging because of the modality gap and the low signal-to-noise ratio (SNR) of scalp recordings. This study presents a neuro-symbolic protocol combining topology-aware spatio-spectral representation learning, a discrete concept bottleneck, and an optional inference-time Energy-Based Controller (EBC). In the quantitative benchmark on the held-out development partition, the proposed EEG-to-text model, evaluated using standard beam search with the EBC disabled, achieved a BERTScore F1 of 83.58%, compared with 79.68% for an unaligned EEG-conditioned baseline. Corpus-level bilingual evaluation understudy (BLEU)-4 was 1.16 for the proposed model and 0.00 for the baseline, reported on a 0&#8211;100 scale. The 10,911 serialized records were partitioned by row into training, development, and test sets. All 386 distinct normalized sentence templates in development also occurred in training, and the test partition contained the same 386 templates. These results therefore represent held-out-record generation under repeated sentence-template exposure, not sentence-disjoint or unseen-sentence generalization. The final serialized generation file does not retain subject or task identifiers, preventing verification of split-wise participant overlap and task composition. Separate trial-random linear probes on a distinct metadata-preserved feature artifact yielded 100.00% participant-identity accuracy and 0.17% exact sentence-identity accuracy in a 400-class probe. These probe results characterize linear recoverability in the examined representation; they do not establish the absence of nonlinear sentence information or exclude template reuse by the generator. The current benchmark does not establish cross-subject generalization or a quantitative benefit from EBC. This protocol provides a documented workflow for studying EEG-conditioned generation while making the limits of its current evaluation explicit.",
-      "authors": [
-        "Qingchuan Zhang",
-        "Kaizhong Zhao",
-        "Jingyuan Li",
-        "Hong Zhu",
-        "Jianli Wang",
-        "Mingwen Bi"
-      ],
-      "published_date": "2026-Dec-11",
-      "indexed_date": "2026-12-30",
-      "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/73444",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257303/",
-      "categories": [],
-      "keywords": [],
-      "publication_types": [
-        "Journal Article",
-        "Video-Audio Media"
-      ],
-      "extra": {
-        "prefilter_score": 74,
-        "ai": {
-          "score": 34,
-          "topic": "Neuro-symbolic EEG-to-text decoding",
-          "reason": "Open-vocabulary EEG-to-text protocol with concept bottlenecks suffers from template leakage and is far from the researcher's sleep and vigilance-state focus.",
-          "summary": "This study presents a reproducible neuro-symbolic EEG-to-text decoding protocol combining topology-aware spatio-spectral representation learning, a discrete concept bottleneck, and an optional Energy-Based Controller. The proposed model achieved a BERTScore F1 of 83.58% versus 79.68% for an unaligned EEG-conditioned baseline, but the reported held-out-record results involved repeated sentence-template exposure and do not establish unseen-sentence or cross-subject generalization; probe analyses showed 100.00% participant-identity and 0.17% exact sentence-identity accuracy.",
-          "keywords": [
-            "EEG-to-text decoding",
-            "neuro-symbolic modeling",
-            "concept bottleneck",
-            "open-vocabulary language generation",
-            "BERTScore"
           ],
           "paper_type": "Methods/Resource",
           "digest_pick": true
@@ -1342,140 +1300,151 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43255172",
-      "title": "Shared Large-Scale EEG Network Disconnection in Alzheimer's Disease and Behavioral Variant Frontotemporal Dementia.",
-      "abstract": "To determine whether resting-state EEG abnormalities in Alzheimer's disease (AD) and behavioral variant frontotemporal dementia (bvFTD) reflect shared functional disconnection or disease-specific network profiles. This secondary analysis of the BrainLat dataset included 86 participants (32 healthy controls [HC], 35 AD, and 19 bvFTD). AAL90 coherence and PLV networks were analyzed in the delta, theta, and alpha bands. Primary analyses examined mean connectivity and NBS; graph-theoretical and MST measures were secondary, and microstate and cognition-network analyses were exploratory. Microstates were reanalyzed using equal-duration data, a group-blind canonical A-D solution, and covariate-adjusted FDR control. Models adjusted for age, sex, and education, with NBS and graph-topology sensitivity analyses additionally controlling global connectivity. False discovery rate (FDR) was controlled within predefined analysis families. Mean connectivity showed adjusted group effects across all six networks, with both dementia groups generally showing lower connectivity than HC and no robust AD-bvFTD differences. Initial NBS analyses identified widespread HC-AD and HC-bvFTD components across all six networks; no AD-bvFTD component was detected. After edge-level adjustment for demographics and global connectivity, only the coherence-delta and coherence-theta omnibus components retained within-test NBS significance (pextent = 0.022 and 0.029); none survived FDR correction across the complete NBS family. No global-connectivity-adjusted graph or MST metric survived FDR correction. No covariate-adjusted microstate parameter or cognition-network association survived FDR correction. AD and bvFTD share a predominantly global reduction in resting-state EEG functional coupling. Evidence for higher-order topological reorganization, global-connectivity-independent subnetworks, or robust syndrome-specific network signatures was limited. These findings require confirmation in larger, independent cohorts.",
+      "source_id": "43264588",
+      "title": "Dietary identity and the neural categorization of food images: an open EEG dataset with Food-pics stimuli.",
+      "abstract": "This dataset comprises electroencephalographic (EEG) recordings from 77 adults who sorted prepared-food images into meat and vegetarian categories by keypress, together with each participant's resting baseline, categorization performance, dietary preferences, and basic demographic and current-state information. It extends a largely behavioural literature on dietary identity and the psychology of meat consumption-where food images and food choices serve as stimuli, and where dietary categories shade into one another in practice-by contributing a neurophysiological measurement angle. Recording used a 14-channel consumer-grade EMOTIV EPOC X headset (an EPOC+ for four participants) at 128 Hz, with stimuli presented and event markers logged by the EMOTIV web-based experiment platform. Each participant's data include a resting calibration (eyes-open and eyes-closed); the EEG recorded while 37 prepared-food images were each shown twice; the keypress responses, response times, and accuracy; the dietary-preference profile; and demographic and baseline-state responses. The EEG is released without software filtering or artifact correction, together with the manufacturer's continuous per-sensor contact-quality and EEG-quality channels, leaving preprocessing and analytic choices to the re-user. The data will be of use to researchers in the psychology of eating and dietary identity, in affective and consumer neuroscience, and to those developing or benchmarking methods for consumer-grade EEG. Each participant's dietary-preference profile provides an individual-difference anchor linking the neural and behavioural data to their eating patterns.",
       "authors": [
-        "Yutong Ren",
-        "Yuewei Bi",
-        "Yaning Wang",
-        "Le Gong",
-        "Pengxin Li",
-        "Lingjie Kong",
-        "Yi Guo"
+        "Attila Pohlmann",
+        "Silvia Noroña",
+        "Marithza Vélez"
       ],
-      "published_date": "2027-Jan",
-      "indexed_date": "2026-12-30",
-      "journal": "CNS neuroscience & therapeutics",
-      "doi": "10.1002/cns.71243",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43255172/",
+      "published_date": "2027-Feb",
+      "indexed_date": "2027-01-01",
+      "journal": "Data in brief",
+      "doi": "10.1016/j.dib.2026.113508",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43264588/",
       "categories": [],
       "keywords": [
-        "Alzheimer's disease",
-        "behavioral variant frontotemporal dementia",
-        "brain network disconnection",
-        "cognition–network correlations",
-        "functional connectivity",
-        "graph theory",
-        "maximum spanning tree",
-        "microstates",
-        "network‐based statistics",
-        "resting‐state EEG"
+        "Consumer neuroscience",
+        "EMOTIV EPOC X",
+        "Electroencephalography",
+        "Food categorization",
+        "Meat avoidance",
+        "Vegetarianism"
       ],
       "publication_types": [
         "Journal Article"
       ],
       "extra": {
-        "prefilter_score": 60,
+        "prefilter_score": 65,
         "ai": {
           "score": 30,
-          "topic": "Dementia resting-state connectivity networks",
-          "reason": "Graph-theoretical coherence/PLV analysis in AD and bvFTD; spectral connectivity methods are mildly relevant, but the clinical secondary-analysis framing limits transferability.",
-          "summary": "This secondary analysis of the BrainLat resting-state EEG dataset examined 86 participants (32 healthy controls, 35 with Alzheimer's disease, and 19 with behavioral variant frontotemporal dementia) to determine whether EEG abnormalities reflect shared functional disconnection or disease-specific network profiles. Both dementia groups showed a predominantly global reduction in functional coupling without robust AD-bvFTD differences, and no global-connectivity-adjusted graph, maximum spanning tree, microstate, or cognition-network measure survived FDR correction.",
+          "topic": "Open EEG food-image dataset",
+          "reason": "Consumer-grade EEG dataset for food categorization; useful as open EEG data but not related to researcher's methods or sleep/animal interests.",
+          "summary": "The authors released an open EEG dataset from 77 adults who categorized prepared-food images as meat or vegetarian using a 14-channel consumer-grade headset, including resting baselines, behavioral responses, dietary preferences, and demographic information. The dataset links neural and behavioral measures for research on dietary identity and food categorization.",
           "keywords": [
-            "Alzheimer's disease",
-            "behavioral variant frontotemporal dementia",
-            "resting-state EEG",
-            "functional connectivity",
-            "network-based statistics"
+            "electroencephalography",
+            "food categorization",
+            "dietary identity",
+            "consumer-grade EEG",
+            "meat avoidance"
           ],
-          "paper_type": "Research Article",
+          "paper_type": "Methods/Resource",
           "digest_pick": true
         }
       }
     },
     {
       "source": "pubmed",
-      "source_id": "43258530",
-      "title": "Beyond Visual Acuity: Measuring the Impact of Optical Blur on Cognitive Demand During a Visuomotor Task.",
-      "abstract": "To assess how blurry vision (for example, caused by uncorrected optical aberrations) affects not only performance but also cognitive demand in everyday tasks. Many individuals with refractive and accommodative errors report increased effort when performing visually guided tasks, suggesting an impact of reduced visual performance on cognitive demand. In this study, we investigated how optical blur affects visuomotor performance, subjective cognitive load, and neural activity measured via electroencephalography (EEG). Twenty-nine participants performed a pegboard task with tweezers under different conditions, where vision was corrected or intentionally blurred with two different levels of optical lenses. The 3-minute task was repeated three times per condition in random order. Cognitive load was assessed both subjectively using the NASA Task Load Index (NASA-TLX) questionnaire and objectively using EEG. Results showed a significant decrease in task performance and a significant increase in subjective cognitive load with increasing levels of lens blur. EEG analysis revealed condition-dependent changes, specifically a decrease in theta and alpha activity in the occipital lobe, an increase in theta-band power in the prefrontal cortex, and a decrease of alpha activity in the parietal cortex. Our results are consistent with elevated cognitive and attentional demands under reduced visual quality. These findings highlight the importance of precise optical correction not only for visual clarity but also for reducing cognitive burden in real-world activities. Cognitive load assessment offers a functional metric for clinicians to evaluate and compare optical correction strategies, bridging the gap between laboratory image-quality testing and cognitive demand during everyday tasks.",
+      "source_id": "43260929",
+      "title": "From parietofrontal grasp networks to candidate biomarkers of post-stroke upper-limb recovery: task-state probes and incremental prognostic value.",
+      "abstract": "Upper-limb recovery after stroke is heterogeneous, and recovery of grasp and dexterity may diverge from global arm improvement. Convergent evidence from human functional neuroimaging and non-human primate neurophysiology identifies distributed parietal, premotor, and primary motor contributions to visually guided grasping, providing a mechanistic rationale for evaluating parietofrontal network measures as candidate biomarkers. However, biological plausibility does not establish prognostic validity, and the interpretation of post-stroke network reorganization is conditioned by corticospinal tract integrity, lesion characteristics, recovery stage, and task demands. In this critical narrative review, we evaluate how far current evidence has progressed from mechanistic plausibility and measurable reorganization to future prognosis and incremental prognostic value. Electroencephalography (EEG) studies indicate that spectral, hemispheric asymmetry, and connectivity measures can contain information about future motor outcomes, but stable incremental value beyond strong clinical and structural benchmarks remains unestablished; prognostic evidence from functional near-infrared spectroscopy (fNIRS) is more limited. Complex connectivity has not consistently outperformed simpler EEG markers, and task-state acquisition has not demonstrated general prognostic superiority over resting-state acquisition. Multimodal fusion likewise has not shown stable superiority over the best unimodal model. Action observation, motor imagery, and their combination provide plausible behavior-specific probes, but therapeutic or neurophysiological effects do not establish prognostic validity. The central unresolved question addressed in this review is whether a prespecified, low-dimensional parietofrontal network measure obtained during a behavior-specific task can predict future hand-specific recovery beyond baseline clinical function, corticospinal tract (CST) integrity or motor-evoked potential status, and lesion characteristics. Any claimed incremental gain should be evaluated through leakage-resistant validation, calibration assessment, and independent external validation.",
       "authors": [
-        "Yannick Sauer",
-        "Rajat Agarwala",
-        "Jenny L Witten",
-        "Antonia Roth",
-        "Patrick Michel",
-        "Judith Ungewiss",
-        "Siegfried Wahl"
+        "Xiao Wu",
+        "Le Jiao",
+        "Hongjun Zhu"
       ],
-      "published_date": "2026-Dec-21",
+      "published_date": "2026",
       "indexed_date": "",
-      "journal": "Translational vision science & technology",
-      "doi": "10.1167/tvst.15.12.30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258530/",
+      "journal": "Frontiers in neurology",
+      "doi": "10.3389/fneur.2026.2007275",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43260929/",
       "categories": [],
       "keywords": [
-        "EEG",
-        "cognitive load",
-        "visuomotor task"
+        "electroencephalography",
+        "functional connectivity",
+        "functional near-infrared spectroscopy",
+        "hand function",
+        "parietofrontal network",
+        "prognosis",
+        "stroke rehabilitation",
+        "upper-limb motor recovery"
       ],
       "publication_types": [
-        "Journal Article"
+        "Journal Article",
+        "Review"
       ],
       "extra": {
         "prefilter_score": 35,
         "ai": {
-          "score": 28,
-          "topic": "Optical blur and cognitive load EEG",
-          "reason": "Applies standard band-power EEG analysis in a visuomotor task; weak relevance to core computational or sleep-analysis priorities.",
-          "summary": "Twenty-nine participants performed a pegboard visuomotor task under corrected vision and two levels of optical blur while performance, NASA-TLX cognitive load, and EEG activity were measured. Increasing blur reduced performance and increased subjective cognitive load and produced condition-dependent EEG changes, including prefrontal theta increases and occipital/parietal alpha decreases.",
+          "score": 30,
+          "topic": "Stroke upper-limb recovery biomarkers",
+          "reason": "Narrative review of post-stroke EEG/fNIRS prognostic biomarkers; clinical and not transferable to sleep methodology.",
+          "summary": "This critical narrative review evaluates parietofrontal network measures from EEG and fNIRS as candidate prognostic biomarkers for post-stroke upper-limb recovery. It concludes that mechanistic plausibility and measurable reorganization are established, but incremental prognostic value beyond clinical and structural benchmarks remains unproven.",
           "keywords": [
-            "optical blur",
-            "cognitive demand",
-            "visuomotor task",
-            "EEG",
-            "NASA-TLX"
+            "stroke rehabilitation",
+            "parietofrontal network",
+            "upper-limb motor recovery",
+            "functional connectivity",
+            "prognostic biomarkers"
           ],
-          "paper_type": "Research Article",
+          "paper_type": "Review",
           "digest_pick": true
         }
       }
     },
     {
       "source": "pubmed",
-      "source_id": "43257171",
-      "title": "Awake In Vivo Electrophysiology Using Neuropixels Probes During Vestibulo-Ocular Reflex Adaptation Training in Mice.",
-      "abstract": "This protocol describes a method for acute, high-density Neuropixels recording in awake, head-fixed mice during vestibulo-ocular reflex (VOR) adaptation training.&#160;It combines recording of cerebellar neuronal activity with Neuropixels probes, eye movements with infrared video oculography, and vestibular stimulation with motorized rotation, allowing neural activity and behavior to be measured simultaneously.&#160;The vestibulo-ocular reflex (VOR) is a well-characterized model system that has been used to study cerebellar-dependent motor learning.&#160;Adapting the VOR involves pairing vestibular rotation with full-field visual rotation; however, this head motion can produce mechanical instability, making stable in vivo neural recordings challenging. This protocol demonstrates how to achieve stable acute probe insertion into the cerebellar flocculus and steps to reduce electrical noise throughout the training session.&#160;Using this approach, neuron types such as Purkinje cells can be identified. This method enables direct comparison of population-level cerebellar neural activity with behavioral outcomes within a single 30 min VOR training session and can be applied to other studies of vestibular processing and cerebellar-dependent sensorimotor learning.",
+      "source_id": "43263313",
+      "title": "Inter-brain similarity and connectivity based on EEG hyperscanning during patientacupuncturist interactions.",
+      "abstract": "The study of patientclinician relationships is vital in clinical encounters. Acupuncture attaches great importance to positive patientclinician interactions; thus, it serves as a typical example of patientclinician interaction research. However, the inter-brain mechanisms underlying patientacupuncturist interactions during acupuncture remain poorly understood. This study included 1 acupuncturist and 60 healthy subjects (simulated patients), resulting in 60 patientacupuncturist dyads. The dyads were randomly divided into real or sham acupuncture groups. Electroencephalography (EEG) data of simulated patients and acupuncturist were recorded simultaneously during different sessions in acupuncture. This study explored inter-brain similarity based on spatial correlations between patient and acupuncturist brains as well as inter-brain connectivity of different regions through different frequency bands. Regarding inter-brain similarity, both acupuncture and sham acupuncture significantly decreased spatial correlation during post-needle manipulation session. Regarding inter-brain connectivity, acupuncture enhanced the connectivity of the beta frequency band in the right temporoparietal regions. Inter-brain mechanisms underlying patientacupuncturist interactions during acupuncture may differ at the global level and the channel level, and inter-brain similarity based on spatial correlation may simultaneously reflect the global brain response mechanisms underlying both real and sham acupuncture. These results provide new insights into the brain activation patterns elicited by real and sham acupuncture during patientclinician interaction.",
       "authors": [
-        "Anna E Redford",
-        "Trace L Stay"
+        "Shuyong Jia",
+        "Qi Liu",
+        "Qizhen Wang",
+        "Na Tu",
+        "Yuning Qin",
+        "Shenjun Wang",
+        "Qiuyue Lyu",
+        "Yuhan Liu",
+        "Zixin Huo",
+        "Xiaojing Song",
+        "Shuyou Wang",
+        "Weibo Zhang",
+        "Liyun He",
+        "Yi Guo",
+        "Guangjun Wang"
       ],
-      "published_date": "2026-Nov-27",
-      "indexed_date": "2026-12-30",
-      "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/75105",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257171/",
+      "published_date": "2027-Jan-01",
+      "indexed_date": "",
+      "journal": "Complementary therapies in medicine",
+      "doi": "10.1016/j.ctim.2026.103541",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263313/",
       "categories": [],
-      "keywords": [],
+      "keywords": [
+        "Electroencephalography (EEG) hyperscanning",
+        "Inter-brain connectivity",
+        "Inter-brain similarity",
+        "Patient–acupuncturist interactions"
+      ],
       "publication_types": [
-        "Journal Article",
-        "Video-Audio Media"
+        "Journal Article"
       ],
       "extra": {
-        "prefilter_score": 51,
+        "prefilter_score": 66,
         "ai": {
           "score": 28,
-          "topic": "Neuropixels in vivo mouse recording protocol",
-          "reason": "Awake mouse electrophysiology protocol with Neuropixels; animal neural recording technique is tangentially related, but no transferable EEG time-series methodology.",
-          "summary": "This protocol describes acute high-density Neuropixels recordings in awake, head-fixed mice during vestibulo-ocular reflex (VOR) adaptation training, combining cerebellar neural recording with infrared video oculography and motorized vestibular rotation. It demonstrates stable cerebellar flocculus probe insertion, electrical-noise reduction, neuron-type identification such as Purkinje cells, and simultaneous measurement of population neural activity and behavioral outcomes within a 30-minute VOR training session.",
+          "topic": "EEG hyperscanning acupuncture",
+          "reason": "Inter-brain connectivity during acupuncture interactions; EEG signal methods are generic and not relevant to the researcher's sleep/animal focus.",
+          "summary": "Using EEG hyperscanning across 60 patient-acupuncturist dyads, the study compared real and sham acupuncture and found that both reduced spatial inter-brain similarity after needle manipulation, while real acupuncture enhanced beta-band inter-brain connectivity in right temporoparietal regions.",
           "keywords": [
-            "Neuropixels",
-            "vestibulo-ocular reflex",
-            "cerebellar flocculus",
-            "Purkinje cells",
-            "motor learning"
+            "EEG hyperscanning",
+            "inter-brain connectivity",
+            "inter-brain similarity",
+            "patient-acupuncturist interaction",
+            "beta frequency band"
           ],
-          "paper_type": "Protocol",
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1580,17 +1549,66 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43257234",
-      "title": "A Model of Primary Form Perception: An Exploratory EEG and Behavioral Study of Perceptual Organization and Sensorimotor Mapping.",
-      "abstract": "Visual form is perceived through the organization of contours, spatial relationships, and structural regularities, while bodily experience may contribute to how forms are interpreted and evaluated. This study proposes the Primary Morphological Perception Model (PMPM), which conceptualizes early form perception as a dynamic interaction between perceptual organization and embodied sensorimotor mapping. An exploratory study recorded 64-channel electroencephalography (EEG) and image-by-image behavioral responses from 33 healthy young adults. The retained dataset comprised 225 visual-form images spanning natural, built, and cultural content, presented within a single stimulus set without predefined experimental groups. Event-related potentials (ERPs) were examined in the first 300 ms after stimulus onset, with spectral, source-estimation, and functional-connectivity visualizations considered as complementary descriptions. Participants also gave a seven-point aesthetic rating and a binary approach-related response for each image. Across 7,425 image-level records, the mean aesthetic rating was 4.310/7. Images associated with response code 1 received higher ratings than those associated with code 2 (5.210 vs. 3.165; paired mean difference 2.045, 95% confidence interval (CI) 1.746&#8211;2.344; t (32) = 13.929, p &#60; 0.001). The PMPM provides a testable account of how perceptual organization and action-related representations may interact during early form perception and a basis for future neuro-informed design research.",
+      "source_id": "43263970",
+      "title": "Clinical characteristics of valproate-associated hyperammonemic encephalopathy compared with asymptomatic hyperammonemia in hospitalized adults with epilepsy.",
+      "abstract": "To characterize the electroclinical and biochemical features of valproate-associated hyperammonemia with and without overt encephalopathy in adults with epilepsy. This prospective, single-center observational study compared 25 inpatients receiving valproic acid (VPA) with documented hyperammonemia (>33 μmol/L) enrolled from January 2024 to March 2026: nine had new encephalopathic manifestations and 16 had none at assessment. Ammonia testing was not universal, so these proportions do not estimate prevalence. Somnolence was recorded in four patients with valproate-associated hyperammonemic encephalopathy (VHE), reduced responsiveness in five, and confusion in one; one patient had both somnolence and reduced responsiveness. One patient had moderate and eight had mild impairment. Diffuse electroencephalographic (EEG) background slowing occurred in 6/9 versus 0/16 patients (p < 0.001). Interictal epileptiform discharges occurred in all 25; no electrographic seizures or generalized periodic discharges with triphasic morphology were captured during routine EEG. Ammonia was higher in VHE (median [range], 76.0 [51.2-155.7] versus 42.6 [33.5-66.0] μmol/L; p < 0.001). After VPA withdrawal, all nine VHE patients improved within 1-3 days and ammonia normalized within 3-10 days. New somnolence, confusion, or reduced responsiveness during VPA treatment, particularly with diffuse EEG slowing, should prompt assessment for hyperammonemia and competing causes. In this selected cohort, VHE improved promptly after VPA withdrawal, although a single routine EEG could not exclude intermittent nonconvulsive seizures.",
       "authors": [
-        "Suihong Lan"
+        "Dandan Zhao",
+        "Huijuan Chen",
+        "Xuan Wang"
       ],
-      "published_date": "2026-Dec-11",
-      "indexed_date": "2026-12-30",
+      "published_date": "2026",
+      "indexed_date": "2027-01-01",
+      "journal": "Frontiers in neurology",
+      "doi": "10.3389/fneur.2026.2006045",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263970/",
+      "categories": [],
+      "keywords": [
+        "asymptomatic hyperammonemia",
+        "cerebral infarction",
+        "electroencephalography",
+        "hyperammonemic encephalopathy",
+        "valproic acid"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Observational Study",
+        "Comparative Study"
+      ],
+      "extra": {
+        "prefilter_score": 21,
+        "ai": {
+          "score": 20,
+          "topic": "Valproate hyperammonemic encephalopathy",
+          "reason": "Clinical observational study of EEG background slowing in encephalopathy; not methodologically transferable to sleep or animal analysis.",
+          "summary": "This prospective observational study compared 9 epilepsy inpatients with valproate-associated hyperammonemic encephalopathy and 16 with asymptomatic hyperammonemia, finding higher ammonia levels and diffuse EEG background slowing in encephalopathy and prompt clinical improvement after valproate withdrawal.",
+          "keywords": [
+            "valproic acid",
+            "hyperammonemic encephalopathy",
+            "asymptomatic hyperammonemia",
+            "electroencephalography",
+            "epilepsy"
+          ],
+          "paper_type": "Clinical Study",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43261946",
+      "title": "Cognitive Neuroscience Experiments for Management Behaviors and Business Education.",
+      "abstract": "Cognitive neuroscience experiments offer new methods for understanding management behaviors and improving business education. The seven articles address technology usability, service recovery, human-AI collaboration, intertemporal decision-making, and management teaching. They demonstrate applications of eye tracking, electroencephalography, functional near-infrared spectroscopy, electrocardiography, transcranial direct current stimulation, behavioral experiments, and digital simulation across NeuroIS, consumer neuroscience and neuromarketing, neuroergonomics, decision neuroscience, organizational cognitive neuroscience, and business education, providing methodological resources for behavioral research and business teaching. ARTICLES DISCUSSED: Wu J, et al. Usability evaluation of augmented reality: a neuro-information-systems study. J Vis Exp. 2022;(189):e64667. Tang S, et al. Humor or rationality? The neural mechanisms of how agent type and language style influence satisfaction with ride-hailing service failure recovery. J Vis Exp. 2026;(229):e69813. Lyu X, et al. Estimate the cognitive load using electrocardiographic measure: a human-AI collaborative task. J Vis Exp. 2025;(226):e69621. Tang S, et al. The joint effect of social comparison and social distance on evaluation of intertemporal choice outcomes in event-related potential studies. J Vis Exp. 2023;(198):e64936. Lyu X, et al. High-definition transcranial direct current stimulation over right dorsolateral prefrontal cortex to enhance metacognitive sensitivity. J Vis Exp. 2025;(223):e68824. Wu J, et al. Behavioral experiments on decision horizons in conflict analysis theory education. J Vis Exp. 2025;(226):e69552. Wu J, et al. Integrating human factors into operations management education in the Industry 5.0 era. J Vis Exp. 2026;(230):e69833.",
+      "authors": [
+        "Chen Wang",
+        "Jun Wu",
+        "Shinan Zhao"
+      ],
+      "published_date": "2026-Dec-24",
+      "indexed_date": "2026-12-31",
       "journal": "Journal of visualized experiments : JoVE",
-      "doi": "10.3791/72308",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43257234/",
+      "doi": "10.3791/78296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43261946/",
       "categories": [],
       "keywords": [],
       "publication_types": [
@@ -1598,113 +1616,83 @@
         "Video-Audio Media"
       ],
       "extra": {
-        "prefilter_score": 86,
+        "prefilter_score": 22,
         "ai": {
-          "score": 22,
-          "topic": "Visual form perception EEG study",
-          "reason": "Exploratory ERP study of aesthetic form perception with 64-channel EEG; not a methodological contribution and unrelated to sleep, vigilance, or cross-system transfer.",
-          "summary": "The study proposed the Primary Morphological Perception Model (PMPM) linking perceptual organization and embodied sensorimotor mapping, using 64-channel EEG and behavioral responses to 225 visual-form images in 33 healthy adults. Images associated with approach-related responses received higher aesthetic ratings (5.210 vs. 3.165, p < 0.001).",
+          "score": 20,
+          "topic": "Neurois/business neuroscience experiments",
+          "reason": "Collection on neuro-marketing and business education using EEG/fNIRS; not relevant to the researcher's methodological and sleep/animal focus.",
+          "summary": "This methods collection summarizes seven cognitive neuroscience experiments applying eye tracking, EEG, fNIRS, ECG, tDCS, behavioral experiments, and digital simulation to management behaviors, consumer neuroscience, decision-making, and business education.",
           "keywords": [
-            "Primary Morphological Perception Model",
-            "EEG",
-            "event-related potentials",
-            "embodied sensorimotor mapping",
-            "aesthetic evaluation"
+            "cognitive neuroscience methods",
+            "neuroergonomics",
+            "consumer neuroscience",
+            "decision-making",
+            "business education"
           ],
-          "paper_type": "Research Article",
+          "paper_type": "Methods/Resource",
           "digest_pick": true
         }
       }
     },
     {
       "source": "pubmed",
-      "source_id": "43258412",
-      "title": "Acute effects of Baduanjin and elastic-band resistance exercise on visuospatial working memory in older adults with mild cognitive impairment: A randomised controlled trial.",
-      "abstract": "To examine the acute effects of Baduanjin and elastic-band resistance exercise on visuospatial working memory (VSWM) in older adults with mild cognitive impairment (MCI) and to explore associated neurophysiological responses. Fifty-three older adults with MCI were randomly assigned to Baduanjin, elastic-band resistance exercise, or a control group. The exercise groups completed a single 30-minute session, while controls remained seated. VSWM performance and electroencephalography (EEG) were assessed before and after intervention. Repeated-measures ANOVA was used for statistical analysis. VSWM accuracy showed significant effects of time (P < 0.001) and time × group interaction (P = 0.043). Reaction time showed a borderline time effect (P = 0.050). EEG changes were observed in theta and alpha bands across frontal, parietal, and occipital regions, and in the beta band over the temporal region (P < 0.05). Parietal theta activity was negatively associated with VSWM accuracy. A single Baduanjin session may improve VSWM accuracy in older adults with MCI. EEG findings suggest potential neurophysiological correlates, although the association between parietal theta activity and VSWM performance requires further investigation. gov registration: NCT07656480).",
+      "source_id": "43259836",
+      "title": "Non-invasive ultrasound modulation of the somato-cognitive action network reduces chronic pain.",
+      "abstract": "While somatosensory brain areas have served as canonical pain neuromodulation targets, recent findings have implicated the somato-cognitive action network (SCAN) within the primary motor cortex and the interconnected centromedian thalamic nucleus (CM) as a central circuit for action-related pain regulation. Using low intensity focused ultrasound (LIFU) and precision functional mapping (PFM), we targeted the SCAN-defined CM, which produced significantly faster and greater reduction in chronic pain intensity than stimulation of the ventroposterolateral (VPL) nucleus (n = 29). Benefits were relatively greater for nociceptive pain and shorter chronic pain duration (<25 years). Electroencephalography after CM stimulation revealed decreased frontal delta power serving as a potential biomarker of CM engagement. fMRI precision functional mapping demonstrated that pain relief closely tracked network-level changes, including reversible increases in CM connectivity to inter-effector SCAN regions. LIFU of the thalamus' CM nucleus reduced chronic pain for up to four days, likely mediated by SCAN, providing new functionally defined targets for neuromodulation pain therapies.",
       "authors": [
-        "Chen Qiu",
-        "Mi Hu",
-        "Nguyen Quoc Viet",
-        "Chong Liu",
-        "Feng Ding",
-        "Chen Wei",
-        "Peijin Li"
+        "Grace Attalla",
+        "Julian S B Ramirez",
+        "Ehsan Dadgar-Kiani",
+        "Kimberly Weldon",
+        "Tariq Hattab",
+        "Kevin Caulfield",
+        "Michael U Antonucci",
+        "Lisa McTeague",
+        "Alexandra Brevde",
+        "Andrew Strohman",
+        "Wynn Legon",
+        "Kristy Meads",
+        "Rajiv Mahadevan",
+        "Ketan Patel",
+        "Rahel Nardos",
+        "Evan Gordon",
+        "Alexander Herman",
+        "David Darrow",
+        "Oscar Miranda-Dominguez",
+        "Erendiz Tarakci",
+        "Andrew Krystal",
+        "Joline Fan",
+        "Leo Sugrue",
+        "Steven M Nelson",
+        "Prasad Shirvalkar",
+        "Nico U F Dosenbach",
+        "Damien A Fair",
+        "Keith R Murphy"
       ],
-      "published_date": "2026-Dec-22",
-      "indexed_date": "",
-      "journal": "Maturitas",
-      "doi": "10.1016/j.maturitas.2026.109229",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258412/",
+      "published_date": "2026-Dec-05",
+      "indexed_date": "2027-01-01",
+      "journal": "medRxiv : the preprint server for health sciences",
+      "doi": "10.64898/2026.12.05.26369693",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43259836/",
       "categories": [],
-      "keywords": [
-        "Baduanjin",
-        "Elastic-band resistance exercise",
-        "Electroencephalography",
-        "Mild cognitive impairment",
-        "Visuospatial working memory"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 35,
-        "ai": {
-          "score": 20,
-          "topic": "Exercise and working memory trial",
-          "reason": "Randomized exercise intervention with correlational theta/alpha reports; not a methodological contribution to EEG analysis.",
-          "summary": "In a randomized controlled trial of 53 older adults with mild cognitive impairment, a single 30-minute Baduanjin session improved visuospatial working memory accuracy and induced EEG changes in theta and alpha bands. Parietal theta activity was negatively associated with visuospatial working memory accuracy.",
-          "keywords": [
-            "Baduanjin",
-            "mild cognitive impairment",
-            "visuospatial working memory",
-            "electroencephalography",
-            "elastic-band resistance exercise"
-          ],
-          "paper_type": "Clinical Trial",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "medrxiv",
-      "source_id": "10.64898/2026.12.30.26371761",
-      "title": "Auditory ERP components and symptoms of Complex PTSD in Peruvian women: An exploratory EEG study",
-      "abstract": "Complex post-traumatic stress disorder (cPTSD) combines core PTSD symptoms with disturbances in self-organization (DSO), but its electrophysiological correlates remain understudied, especially in women from non-WEIRD populations. In this exploratory study, we examined how PTSD and DSO symptoms relate to auditory event-related potentials (N100 and P300) in unmedicated adult Peruvian women (n = 30) recruited from university and community settings. Participants completed the Spanish International Trauma Questionnaire (ITQ) and a two-tone neutral auditory oddball task while electroencephalography (EEG) was recorded with a portable 18-channel system. Mean target amplitudes were extracted over fronto-central (N100: Fz, F3, F4, Cz; 75-150 ms) and centro-parietal (P300: CP3, CP4, Cz, Pz; 300-600 ms) regions of interest. Higher DSO severity was significantly associated with attenuated (less negative) target N100 amplitudes (r = .380, p = .039), an effect confirmed in a linear mixed-effects model across electrodes. These preliminary findings suggest that DSO may contribute distinct variance to early automatic attentional processing and warrant larger confirmatory studies using higher-density recordings, affective paradigms, and clinical diagnostic controls. We encourage future research on female participants from non-WEIRD contexts to broaden our understanding of trauma related disorders.",
-      "authors": [
-        "Gibaja, S.",
-        "Falcon, D.",
-        "Gyr, E.",
-        "Dolly, A.",
-        "Morote, F.",
-        "Paredes, R."
-      ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
-      "journal": "medrxiv",
-      "doi": "10.64898/2026.12.30.26371761",
-      "url": "https://doi.org/10.64898/2026.12.30.26371761",
-      "categories": [
-        "psychiatry and clinical psychology"
-      ],
       "keywords": [],
       "publication_types": [
+        "Journal Article",
         "Preprint"
       ],
       "extra": {
-        "version": "1",
-        "published": "NA",
-        "prefilter_score": 86,
+        "prefilter_score": 22,
         "ai": {
           "score": 18,
-          "topic": "Auditory ERP correlates of complex PTSD",
-          "reason": "Clinical ERP/oddball study in a specific patient population; only tangentially touches spectral/ERP extraction and offers little methodological transfer to EEG sleep or vigilance-state analysis.",
-          "summary": "An exploratory EEG study of 30 unmedicated adult Peruvian women examined auditory N100 and P300 event-related potentials in relation to PTSD and disturbances in self-organization (DSO) symptoms using a neutral two-tone oddball task. Higher DSO severity was associated with attenuated target N100 amplitudes (r = .380, p = .039), confirmed in a linear mixed-effects model.",
+          "topic": "Ultrasound neuromodulation for pain",
+          "reason": "Focused ultrasound pain modulation with incidental EEG delta changes; not related to signal analysis methods or sleep.",
+          "summary": "In a preprint study using low-intensity focused ultrasound and precision functional mapping, targeting the somato-cognitive action network-defined centromedian thalamic nucleus produced faster and greater chronic pain reduction than ventroposterolateral stimulation, with relief lasting up to four days and linked to network connectivity changes.",
           "keywords": [
-            "complex PTSD",
-            "disturbances in self-organization",
-            "auditory event-related potentials",
-            "N100",
-            "P300"
+            "low-intensity focused ultrasound",
+            "centromedian thalamic nucleus",
+            "somato-cognitive action network",
+            "chronic pain",
+            "precision functional mapping"
           ],
           "paper_type": "Research Article",
           "digest_pick": true
@@ -1713,47 +1701,55 @@
     },
     {
       "source": "pubmed",
-      "source_id": "43258392",
-      "title": "DualSpecDiff: a structure-aware dual-track diffusion model for Raman spectral analysis of food adulteration.",
-      "abstract": "To address the limited availability and insufficient diversity of Raman spectral data in food adulteration analysis, this study proposes a structure-aware generative augmentation framework, termed DualSpecDiff. DualSpecDiff integrates adaptive noise scheduling, dual-track diffusion, and a low-frequency-prior-aware Transformer denoiser to capture global spectral patterns and preserve local characteristic features. Experiments were conducted on two types of self-constructed food adulteration Raman spectral datasets. On the sugar alcohol adulteration dataset which includes 1800 Raman spectra from 360 independent samples, DualSpecDiff achieved PCC, R2, SSIM, CS, and FID values of 0.9974, 0.9545, 0.9812, 0.9972, and 0.1420, respectively, outperforming six generative models including CGAN, ACGAN, CVAE, Beta-VAE, RealNVP, and DDPM. This superiority arises from DualSpecDiff's departure from standard diffusion and generative models. By employing an adaptive noise schedule and frequency-decoupled dual-track diffusion, it separately models global profiles and local details, while a low-frequency-prior-aware Transformer further preserves spectral structure through gated fusion and domain constraints. Evaluation on the nutrient adulteration dataset, comprising 1550 Raman spectra from 310 samples, further demonstrated robust generation performance. The generated spectra were introduced into the training set at different augmentation ratios and evaluated using four downstream classification and regression models. The results showed improved classification accuracy for the Transformer and LSTM models, as well as enhanced concentration quantification across all four models, as evidenced by higher R2 and lower MAE and MSE values. This study demonstrates that DualSpecDiff preserves Raman spectral characteristics and that the generated spectra provide effective training augmentation for quantitative food adulteration analysis.",
+      "source_id": "43263394",
+      "title": "Simultaneous tNIRS-tDCS: Exploratory Analysis of Brain Network Interaction and Cognitive Function.",
+      "abstract": "Transcranial near-infrared stimulation (tNIRS) and transcranial direct current stimulation (tDCS) possess potential for cognitive enhancement in healthy individuals. Nevertheless, the regulatory effects of simultaneous tNIRS-tDCS and its mechanisms of brain network functional interaction remain unclear. To investigate cognitive performance and explore network interactions after 3 consecutive days of simultaneous tNIRS-tDCS over the bilateral angular gyrus (AG). 100 healthy individuals were randomized to receive simultaneous tNIRS-tDCS, single-tDCS, single-tNIRS, or sham stimulation for 3 days, with cognitive and neurophysiological assessment at baseline and day 3, including the 3-back task and the face-word association task, as well as Transcranial Magnetic Stimulation-Electroencephalography (TMS-EEG) measures of brain network dynamics and functional near-infrared spectroscopy (fNIRS) recordings of cortical hemodynamic changes, which were used to explore brain network functional interaction. Simultaneous tNIRS-tDCS improved 3-back accuracy more than in the sham and single-tDCS groups, but not significantly more than in the single-tNIRS group; in the associative-memory task, accuracy was preserved and higher than in the other groups, with shorter reaction time than in the sham group. It showed an exploratory reduction in ΔOxy-Hb in the dorsolateral prefrontal cortex (DLPFC) and frontal pole during the 3-back task. TMS-EEG analyses showed an exploratory trend towards increased directional connectivity from the prefrontal cortex to the occipital and temporal lobes. These fNIRS and TMS-EEG findings were exploratory and within-group; no between-group differences survived correction. Compared with single-modality and sham stimulation, simultaneous tNIRS-tDCS targeting the bilateral AG produced task-dependent behavioral benefits. Exploratory within-group analyses showed attenuated prefrontal hemodynamic responses and altered prefrontal-to-occipitotemporal directional flow. We speculate that simultaneous tNIRS-tDCS targeting the bilateral AG, a critical node of the default mode network (DMN), may support efficient processing and may indirectly influence top-down control of the central executive network (CEN), which may relate to cognitive improvement. However, these neural findings were exploratory and require further investigation.",
       "authors": [
-        "Haoyu Wang",
-        "Miao He",
-        "Yong Zhao",
-        "Meichen Sun",
-        "Jiahui Wei",
-        "Ailing Tan"
+        "Xiaowei Ma",
+        "Jiayi Liang",
+        "Sha He",
+        "Mengwei Yuan",
+        "Fangyuan Yan",
+        "Shuo Qu",
+        "Li Liu",
+        "Yihan Ji",
+        "Jiayi Dong",
+        "Mingkang Li",
+        "Qingyuan Jia",
+        "Yuping Wang"
       ],
-      "published_date": "2026-Dec-28",
+      "published_date": "2026-Dec-31",
       "indexed_date": "",
-      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
-      "doi": "10.1016/j.saa.2026.129434",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258392/",
+      "journal": "NeuroImage",
+      "doi": "10.1016/j.neuroimage.2026.122423",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263394/",
       "categories": [],
       "keywords": [
-        "Data augmentation",
-        "Food adulteration detection",
-        "Raman spectroscopy",
-        "Structure-aware diffusion"
+        "Associative memory",
+        "Functional near-infrared spectroscopy",
+        "Transcranial direct current stimulation",
+        "Transcranial magnetic stimulation-electroencephalography",
+        "Transcranial near-infrared stimulation",
+        "Working memory"
       ],
       "publication_types": [
         "Journal Article"
       ],
       "extra": {
-        "prefilter_score": 50,
+        "prefilter_score": 47,
         "ai": {
           "score": 15,
-          "topic": "Raman spectral diffusion augmentation",
-          "reason": "Raman spectral generative modeling is a keyword collision with EEG spectral interests and has no direct neural time-series relevance.",
-          "summary": "DualSpecDiff is a structure-aware diffusion model for generating synthetic Raman spectra to augment food adulteration analysis. On sugar alcohol adulteration data, it achieved high fidelity (PCC 0.9974, SSIM 0.9812) and generated spectra improved downstream classification and concentration quantification across multiple models.",
+          "topic": "tNIRS-tDCS cognitive modulation",
+          "reason": "Non-invasive brain stimulation study with TMS-EEG; not a signal-processing or sleep-relevant methodological contribution.",
+          "summary": "In a randomized study of 100 healthy adults, three days of simultaneous tNIRS-tDCS over the bilateral angular gyrus improved 3-back accuracy over sham and single-tDCS and preserved associative-memory accuracy with shorter reaction time than sham. Exploratory fNIRS and TMS-EEG analyses suggested altered prefrontal hemodynamics and directional network flow.",
           "keywords": [
-            "Raman spectroscopy",
-            "food adulteration",
-            "diffusion model",
-            "data augmentation",
-            "generative model"
+            "tNIRS-tDCS",
+            "angular gyrus",
+            "working memory",
+            "associative memory",
+            "TMS-EEG"
           ],
-          "paper_type": "Methods/Resource",
+          "paper_type": "Research Article",
           "digest_pick": true
         }
       }
@@ -1806,124 +1802,26 @@
       }
     },
     {
-      "source": "pubmed",
-      "source_id": "43255619",
-      "title": "Smell as context: lavender fragrance modulates pleasantness ratings and brain responses to visual landscapes.",
-      "abstract": "Odours have been shown to modulate early and later stages of electrophysiological visual processing of faces. However, little is known about whether these effects extend to environmental scenes such as landscapes. The present study therefore examined how lavender odour modulates hedonic evaluations and neural responses to landscapes using electroencephalography (EEG). Odours have been shown to modulate early and later stages of electrophysiological visual processing of faces. However, little is known about whether these effects extend to environmental scenes such as landscapes. The present study therefore examined how lavender odour modulates hedonic evaluations and neural responses to landscapes using electroencephalography (EEG). Lavender increased the overall landscape pleasantness compared with clean air, irrespective of image valence. ERP components covering early-to late stages of visual processing were modulated by the presence of the pleasant odour: lavender enhanced early P2 amplitudes compared with clean air, but at later stages of processing, lavender was associated with reduced P3b and late positive potential (LPP) amplitudes. Odour-induced changes in P3b component were correlated with subjective changes in images pleasantness ratings, suggesting mid-late period of brain processing offers important insight into subsequent hedonic evaluation. The results improve our understanding of multisensory integration during hedonic evaluation of environmental scenes and highlight the importance of considering multisensory interactions, particularly as real-world environments are rarely experienced through vision alone. Further research is necessary to elucidate the precise cognitive-affective-arousal pathways through which odour can shape the perception of landscapes.",
-      "authors": [
-        "Lucrezia Pacinotti",
-        "Sana Hariyani",
-        "Carl Roberts",
-        "Timo Giesbrecht",
-        "Nicholas Fallon"
-      ],
-      "published_date": "2026",
-      "indexed_date": "2026-12-30",
-      "journal": "Frontiers in neuroscience",
-      "doi": "10.3389/fnins.2026.2047600",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43255619/",
-      "categories": [],
-      "keywords": [
-        "electroencephalography",
-        "event-related potential",
-        "hedonic processing",
-        "human",
-        "multisensory integration",
-        "odour-visual",
-        "olfaction"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 47,
-        "ai": {
-          "score": 12,
-          "topic": "Odour modulation of visual ERPs",
-          "reason": "Olfactory modulation of landscape-evoked ERPs; low relevance with no methodological contribution to the researcher's interests.",
-          "summary": "This EEG study examined how lavender odour modulates hedonic ratings and neural responses to visual landscapes. Lavender increased overall landscape pleasantness and enhanced early P2 amplitudes while reducing later P3b and late positive potential amplitudes, with odour-induced P3b changes correlated with subjective pleasantness changes.",
-          "keywords": [
-            "lavender odour",
-            "odour-visual multisensory integration",
-            "electroencephalography",
-            "event-related potentials",
-            "hedonic evaluation"
-          ],
-          "paper_type": "Research Article",
-          "digest_pick": true
-        }
-      }
-    },
-    {
-      "source": "pubmed",
-      "source_id": "43258221",
-      "title": "Can Nurses and Physicians Accurately Diagnose Epileptic Seizures and Nonseizure Events in Newborns?: A Descriptive Cross-Sectional Study.",
-      "abstract": "Accurate diagnosis of neonatal seizures is critical but challenging, particularly in settings where electroencephalography (EEG) is limited. Clinical observation based on semiology is widely used; however, its reliability remains uncertain and may vary between health care professionals. This cross-sectional analytical study was conducted with 101 health care professionals working in neonatal care settings. Participants were shown video recordings of neonatal events and asked to determine whether each represented a seizure and to classify the seizure type. Diagnostic performance, including sensitivity, specificity, positive predictive value, and negative predictive value, was calculated. Factors influencing diagnostic accuracy were analyzed using nonparametric tests and multiple linear regression. Participants frequently misclassified nonseizure events such as jitteriness and sleep myoclonus as seizures. Profession remained significantly associated with neonatal seizure recognition after adjustment for previous training (P < 0.001), and this difference persisted among participants without previous neonatal seizure training (P < 0.001). Assessment based on recorded clinical semiology alone has limited reliability in distinguishing neonatal seizures from nonseizure events, with notable variability between nurses and physicians. These findings highlight the risk of both overdiagnosis and missed seizures when EEG is not used. Structured multidisciplinary education and integration of clinical assessment with EEG may support more accurate recognition of neonatal seizure and nonseizure events.",
-      "authors": [
-        "Beste Özgüven Öztornacı",
-        "Esra Ardahan Akgül",
-        "Nihal Olgaç Dündar",
-        "Aslıhan Abbasoğlu",
-        "Hatice Yıldırım Sarı"
-      ],
-      "published_date": "2026-Dec-04",
-      "indexed_date": "",
-      "journal": "Pediatric neurology",
-      "doi": "10.1016/j.pediatrneurol.2026.11.021",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43258221/",
-      "categories": [],
-      "keywords": [
-        "Newborn",
-        "Nurse",
-        "Pediatrics",
-        "Physician",
-        "Seizures"
-      ],
-      "publication_types": [
-        "Journal Article"
-      ],
-      "extra": {
-        "prefilter_score": 47,
-        "ai": {
-          "score": 10,
-          "topic": "Neonatal seizure clinical recognition",
-          "reason": "Survey of clinician diagnostic accuracy based on video semiology; no computational or EEG signal-analysis method relevant to the researcher.",
-          "summary": "This cross-sectional study of 101 neonatal healthcare professionals found limited reliability of clinical semiology alone for distinguishing neonatal seizures from nonseizure events, with profession significantly associated with recognition accuracy. Participants frequently misclassified jitteriness and sleep myoclonus as seizures.",
-          "keywords": [
-            "neonatal seizures",
-            "clinical semiology",
-            "diagnostic accuracy",
-            "nurse",
-            "physician"
-          ],
-          "paper_type": "Clinical Study",
-          "digest_pick": true
-        }
-      }
-    },
-    {
       "source": "biorxiv",
-      "source_id": "10.64898/2026.12.28.777135",
-      "title": "Lipid Membrane Disruption by Amyloid-β (1-42) and Antimicrobial Peptide LL-37 Revealed by High-Speed AFM and BLM Electrophysiology",
-      "abstract": "Amyloid-{beta} (A{beta}) is most well-known for its toxicity against neuronal cells and proposed role in Alzheimer's disease. After the discovery of amyloid-{beta}'s antimicrobial activity, this peptide has been hypothesized to play a role in brain immunity, but the link between the mechanism of A{beta}'s interactions with membranes and its toxicity it is not well understood. We hypothesized that, as its toxicity mechanism is membrane-based, the antimicrobial mechanism of amyloid-{beta} may also have a membrane binding component, similar to antimicrobial peptides. To test this hypothesis, we used synthetic model membranes mimicking eukaryotic and bacterial cell membranes by composition and studied their interaction with the A{beta} 1-42 using high speed atomic force microscopy (HS-AFM) and black lipid membrane (BLM) electrophysiology. We compared A{beta} activity against these membranes with a known antimicrobial peptide, LL-37. Our findings demonstrate that, while A{beta} was able to interact with eukaryotic models, there was little to no activity on the negatively charged bacterial model membranes suggesting that the antimicrobial activity of this peptide is not reliant on the same membrane mechanism as its toxicity.",
+      "source_id": "10.64898/2026.12.29.777383",
+      "title": "Nuclear progesterone receptors regulate pain through delta opioid receptors",
+      "abstract": "Nuclear progesterone receptors (PRs) regulate pain responses; brain-wide PR absence protects female mice from pain while PR activation increases pain susceptibility. The molecular mechanisms underlying these effects remain unclear. We assessed whether PR's pain-modulating actions occur via opioid receptors, which form the endogenous analgesic system. We used adult female mice expressing PRs or lacking them in the central and peripheral nervous system (PRKO). We also used PR agonist segesterone or PR antagonist RU-486 as well as ovariectomy to alter PR signaling. Opioid receptor expression was assessed using qRT-PCR, western blotting, and immunohistochemistry. AMPA receptor-mediated synaptic currents of somatosensory cortical layer 2/3 neurons were measured using slice electrophysiology. Delta opioid receptors (DORs) were activated using the specific agonist SNC80 and blocked using the non-peptide antagonist naltrindole. Cephalic pain was evoked using systemic nitroglycerin administration, and extracephalic pain was evoked by formalin injection in the hind paw. Mechanical periorbital and paw withdrawal thresholds were evaluated using von Frey monofilaments. AAV-mediated gene delivery was used to delete PR expression from principal neurons of the somatosensory cortex of PRfl/fl mice. PRKO mice were resistant to cephalic and extracephalic pain. PRKO mice had higher cortical DOR mRNA and protein expression, whereas mice treated with PR agonist segesterone had lower cortical DOR expression. The cortex of PRKO mice also had stronger expression of mRNA encoding encephalin and dynorphin. Pharmacological PR blockade also increased cortical DOR mRNA expression. PR-regulated changes in DOR immunoreactivity were particularly strong in layer 2/3 neurons of the somatosensory cortex. These neurons receive projections from PR-expressing layer 4 neurons, and DOR activation reduced the AMPA receptor-mediated current frequency of layer 2/3 neurons. DOR blockade abolished the differences in pain behavior between PRKO and WT mice. Finally, somatosensory cortex-specific PR deletion increased DOR mRNA expression and conferred protection from cephalic pain. These studies have identified DOR as a molecule regulating pain-suppressing actions of PR signaling blockade and elucidated a functional link between PR signaling, DOR expression, and pain susceptibility.",
       "authors": [
-        "Filice, C. T.",
-        "Mei, N.",
-        "Zelem, N.",
-        "Baur, C.",
-        "Lee, B. Y.",
-        "Wei, W.",
-        "Sumino, A.",
-        "Fukuma, T.",
-        "Leonenko, Z."
+        "Etcheberrigaray, D.",
+        "Sun, H.",
+        "Naqshbandi, F.",
+        "van den Oord, P.",
+        "Williamson, J.",
+        "Kapur, J.",
+        "Joshi, S."
       ],
-      "published_date": "2026-12-30",
-      "indexed_date": "2026-12-30",
+      "published_date": "2026-12-31",
+      "indexed_date": "2026-12-31",
       "journal": "biorxiv",
-      "doi": "10.64898/2026.12.28.777135",
-      "url": "https://doi.org/10.64898/2026.12.28.777135",
+      "doi": "10.64898/2026.12.29.777383",
+      "url": "https://doi.org/10.64898/2026.12.29.777383",
       "categories": [
-        "biophysics"
+        "neuroscience"
       ],
       "keywords": [],
       "publication_types": [
@@ -1932,20 +1830,162 @@
       "extra": {
         "version": "1",
         "published": "NA",
-        "prefilter_score": 44,
+        "prefilter_score": 21,
         "ai": {
           "score": 8,
-          "topic": "Amyloid membrane biophysics",
-          "reason": "High-speed AFM and bilayer membrane electrophysiology of amyloid peptides; irrelevant keyword collision with EEG/neural electrophysiology.",
-          "summary": "Using high-speed atomic force microscopy and black lipid membrane electrophysiology, this study compared membrane interactions of amyloid-β(1-42) with those of the antimicrobial peptide LL-37 in synthetic models of eukaryotic and bacterial membranes. Amyloid-β interacted with eukaryotic models but showed little to no activity on negatively charged bacterial model membranes, suggesting its antimicrobial activity does not rely on the same membrane mechanism as its toxicity.",
+          "topic": "Progesterone and opioid receptor pain mechanisms",
+          "reason": "Molecular neuroscience in mice unrelated to EEG time-series methods; only a weak animal-model keyword overlap.",
+          "summary": "Using female mice with central and peripheral progesterone receptor deletion or pharmacological modulation, the study tested whether PR pain effects operate via opioid receptors and found that PRKO mice are resistant to cephalic and extracephalic pain with higher cortical delta opioid receptor expression. DOR blockade abolished the PRKO–wild-type pain differences, and somatosensory cortex-specific PR deletion increased DOR mRNA and protected against cephalic pain.",
           "keywords": [
-            "amyloid-beta (1-42)",
-            "LL-37",
-            "lipid membrane disruption",
-            "high-speed atomic force microscopy",
-            "black lipid membrane electrophysiology"
+            "nuclear progesterone receptors",
+            "delta opioid receptors",
+            "pain susceptibility",
+            "somatosensory cortex",
+            "cephalic pain"
           ],
           "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43263185",
+      "title": "Hans Berger and the electromagnetic zeitgeist: telepathy, psychic energy, and the birth of the electroencephalogram.",
+      "abstract": "The discovery of the human electroencephalogram (EEG) by Hans Berger in 1929 was not the product of fortuitous experimentation, but the culmination of a 40-year research program rooted in a formative personal experience. In 1893, Berger survived a near-fatal military accident and interpreted the coincident concern of his sister as evidence of telepathy. This conviction emerged within a specific intellectual climate: the late nineteenth century had witnessed the formalization of electromagnetic theory by Maxwell, the experimental demonstration of radio waves by Hertz, and the global expansion of the telegraph, each suggesting that invisible energies could transmit information across space and inspiring organized scientific inquiry into psychical phenomena. The present article examines how this electromagnetic zeitgeist shaped Berger's research in cerebral energetics, from studies of cerebral blood flow and brain temperature toward the electrical recording of the human brain.",
+      "authors": [
+        "Thiago Ferreira Simões De Souza",
+        "Matheus Kahakura Franco Pedro"
+      ],
+      "published_date": "2027-Apr",
+      "indexed_date": "2026-12-31",
+      "journal": "Arquivos de neuro-psiquiatria",
+      "doi": "10.1055/s-0046-1830071",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263185/",
+      "categories": [],
+      "keywords": [],
+      "publication_types": [
+        "Journal Article",
+        "Historical Article"
+      ],
+      "extra": {
+        "prefilter_score": 77,
+        "ai": {
+          "score": 8,
+          "topic": "History of EEG discovery",
+          "reason": "Historical narrative on Hans Berger and the birth of EEG; no methodological or analytical relevance.",
+          "summary": "This historical article examines how the late nineteenth-century electromagnetic zeitgeist shaped Hans Berger's cerebral energetics research and eventual electrical recording of the human brain. It argues that Berger's 1929 EEG discovery culminated a 40-year research program rooted in an 1893 near-fatal accident and his interpretation of his sister's coincident concern as evidence of telepathy.",
+          "keywords": [
+            "Hans Berger",
+            "electroencephalogram",
+            "electromagnetic zeitgeist",
+            "telepathy",
+            "history of neuroscience"
+          ],
+          "paper_type": "Other",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43264123",
+      "title": "Antenatal hypoxia suppresses AT1R-NR3C2-Ca²+ channel signaling in pulmonary arterial smooth muscle of male offspring via H3K4me2 reduction at the Nr3c2 promoter.",
+      "abstract": "Antenatal hypoxia is a common complication of pregnancy and contributes to cardiovascular disease in offspring, but the precise mechanisms remain unclear. This study aims to explore the effects and mechanisms of antenatal hypoxia exposure on pulmonary vascular function in adult male offspring. Using a rat model of mid-to-late gestational hypoxia (10.5% O2 from gestational day 7 to 21), we assessed pulmonary vascular function in 4-month-old male offspring by measuring right ventricular systolic pressure, vascular reactivity, Ca²+ imaging, patch-clamp electrophysiology, chromatin immunoprecipitation (ChIP), and Western blotting. The LSD1 inhibitor OG-L002 was applied to isolated pulmonary arterial smooth muscle cells (PASMCs) and arterial rings to test partial pharmacological improvement. Antenatal hypoxia elevated right ventricular systolic pressure, increased right ventricular wall thickness and pulmonary wall thickness, impaired angiotensin II (Ang II)-evoked vasoconstriction in isolated pulmonary arteries. Mechanistically, hypoxia was associated with suppression of the mineralocorticoid receptor-L-type Ca²+ channel (CaV1.2) signaling axis, with reduced AT1R, NR3C2 and CaV1.2 protein expression and attenuated Ca²+ currents. ChIP-qPCR revealed reduced H3K4me2 enrichment at the assayed Nr3c2 promoter regions. In separate experiments, 48-h treatment with the LSD1 inhibitor OG-L002 partially increased H3K4me2 at the assayed Nr3c2 promoter regions and partially increased Nr3c2 transcription in PASMCs, whereas 30-min OG-L002 pretreatment partially increased agonist-evoked Ca²+ transients and Ang II-induced contraction in hypoxic preparations. These findings support a proposed mechanism in which LSD1-sensitive chromatin regulation contributes to the functional defect. Antenatal hypoxia suppresses the NR3C2-L-type Ca²+ channel axis in PASMCs of male offspring, associated with reduced H3K4me2 at the Nr3c2 promoter. LSD1 inhibition partially increases this molecular mark and improves Ca²+ signaling and contractile function ex vivo. These findings support a proposed LSD1-sensitive chromatin mechanism.",
+      "authors": [
+        "Qiutong Zheng",
+        "Xiangwei Wang",
+        "Li Xia",
+        "Shuqin Wu",
+        "Jianhong Pu",
+        "Eryun Zhang",
+        "Yanting Wu",
+        "Hefeng Huang"
+      ],
+      "published_date": "2026",
+      "indexed_date": "2027-01-01",
+      "journal": "Frontiers in endocrinology",
+      "doi": "10.3389/fendo.2026.1996925",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43264123/",
+      "categories": [],
+      "keywords": [
+        "H3K4me2",
+        "NR3C2",
+        "antenatal hypoxia",
+        "calcium channel",
+        "vessel constriction"
+      ],
+      "publication_types": [
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 17,
+        "ai": {
+          "score": 5,
+          "topic": "Antenatal hypoxia and pulmonary vascular signaling",
+          "reason": "Physiology and molecular signaling study with no EEG, sleep, or neural time-series methodology.",
+          "summary": "In a rat model of mid-to-late gestational hypoxia, antenatal hypoxia elevated right ventricular systolic pressure and pulmonary wall thickness and suppressed angiotensin II–evoked vasoconstriction in adult male offspring. The authors report reduced AT1R, NR3C2, and CaV1.2 expression, attenuated Ca²⁺ currents, and reduced H3K4me2 at the Nr3c2 promoter, with LSD1 inhibition partially increasing H3K4me2, Nr3c2 transcription, Ca²⁺ transients, and constriction ex vivo.",
+          "keywords": [
+            "antenatal hypoxia",
+            "NR3C2",
+            "H3K4me2",
+            "L-type calcium channel",
+            "pulmonary arterial smooth muscle"
+          ],
+          "paper_type": "Research Article",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43261471",
+      "title": "Delayed-Onset Hemiballismus Following Diabetic Ketoacidosis: A Case of Diabetic Striatopathy.",
+      "abstract": "Diabetic striatopathy (DS) is a rare hyperkinetic movement disorder characterized by hemichorea-hemiballismus associated with hyperglycemia and contralateral striatal abnormalities. DS typically occurs with severe nonketotic hyperglycemia, while delayed presentations following diabetic ketoacidosis (DKA) are less common. A woman in her early 60s with type 2 diabetes mellitus complicated by retinopathy with blindness, chronic kidney disease, multivessel coronary artery disease, hypertension, and hyperlipidemia presented with approximately one month of progressive involuntary left-sided movements. She had been hospitalized for DKA approximately two months earlier and was documented to be at her neurological baseline during that admission. On presentation, she had uncontrolled movements of the left upper and lower extremities, mild left facial grimacing, and inward deviation of the left foot, with preserved right-sided function. Serum glucose was 153 mg/dL, and hemoglobin A1c was 7.9%. Computed tomography and computed tomography angiography showed no acute intracranial or vascular abnormality. Brain magnetic resonance imaging showed susceptibility artifacts consistent with mineralization in the right striatum, anatomically corresponding to the contralateral hemiballismus, without acute infarction. Video electroencephalography showed no epileptiform discharges or seizures. Levetiracetam was initially trialed without improvement and was discontinued. Haloperidol and clonazepam were subsequently titrated, resulting in substantial improvement in involuntary movements. Higher doses were limited by somnolence and decreased mentation; symptoms remained controlled after dose reduction to haloperidol 2.5 mg twice daily and clonazepam 1 mg three times daily, alongside diabetes management. This case illustrates a delayed-onset hemiballismus syndrome after DKA with atypical glycemic and imaging findings. DS should remain in the differential diagnosis for unilateral hyperkinetic movements in patients with diabetes even after apparent correction of an acute metabolic disturbance. Recognition can prevent unnecessary stroke- or seizure-directed treatment and support prompt glycemic control with individualized symptomatic therapy.",
+      "authors": [
+        "Emad Ramadan",
+        "Samia Khan",
+        "Dayla Trillayes",
+        "Ashwin Krishnan",
+        "Batool Kirmani"
+      ],
+      "published_date": "2026-Nov",
+      "indexed_date": "2026-12-31",
+      "journal": "Cureus",
+      "doi": "10.7759/cureus.120495",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43261471/",
+      "categories": [],
+      "keywords": [
+        "chorea hyperglycemia basal ganglia syndrome",
+        "diabetic striatopathy",
+        "hemichorea hemiballismus syndrome",
+        "hemichorea-hemiballismus",
+        "hyperglycemic hemichorea",
+        "hyperintense basal ganglia",
+        "non-ketotic hyperglycemia hemichorea-hemiballismus syndrome",
+        "non-ketotic hyperglycemic hemichorea-hemiballismus (nhh)",
+        "striatal lesions",
+        "uncontrolled hyperglycemia"
+      ],
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "extra": {
+        "prefilter_score": 22,
+        "ai": {
+          "score": 5,
+          "topic": "Diabetic striatopathy case",
+          "reason": "Clinical case report of movement disorder; not relevant to EEG methods or sleep analysis.",
+          "summary": "This case report describes a woman in her early 60s with type 2 diabetes who developed progressive left-sided hemiballismus approximately two months after diabetic ketoacidosis, with MRI susceptibility artifacts in the right striatum and no acute infarction or epileptiform discharges. Haloperidol and clonazepam substantially improved involuntary movements after levetiracetam was ineffective.",
+          "keywords": [
+            "diabetic striatopathy",
+            "hemiballismus",
+            "diabetic ketoacidosis",
+            "basal ganglia mineralization",
+            "hyperkinetic movement disorder"
+          ],
+          "paper_type": "Case Report",
           "digest_pick": true
         }
       }
@@ -1999,6 +2039,54 @@
             "winter wheat"
           ],
           "paper_type": "Methods/Resource",
+          "digest_pick": true
+        }
+      }
+    },
+    {
+      "source": "pubmed",
+      "source_id": "43263505",
+      "title": "A20 Haploinsufficiency with New-Onset Optic Nerve Sheath Thickening and Low-Titer Anti-GAD65 Antibodies in a Pediatric Patient: A Case Report.",
+      "abstract": "To present the first pediatric case of A20 Haploinsufficiency in a patient who developed optic nerve sheath thickening with cerebrospinal fluid (CSF) anti-GAD65 antibodies despite ongoing immunosuppressive maintenance therapy. A 5-year-old boy with genetically confirmed TNFAIP3 mutation (chr6:138197151, NM_006290.3: c.653del, p.Leu218TrpfsTer10) who developed a headache while on maintenance immunosuppression. Diagnostic evaluation revealed elevated CSF opening pressure (220 mmH2O), bilateral papilledema, bilateral optic disc protrusion with optic nerve sheath dilation on MRI, and positive CSF anti-GAD65 antibodies by cell-based immunofluorescence assay (endpoint titer 1:10), a value below conventional diagnostic thresholds. Electroencephalogram (EEG) demonstrated slowed background rhythm. Although the clinical presentation did not meet conventional criteria for autoimmune encephalitis, a broad-spectrum therapeutic trial of immunosuppression was initiated, resulting in headache and papilledema remission. At 1-year follow-up, the patient remained asymptomatic. Serum anti-GAD65 antibodies became undetectable. Serial MRI demonstrated complete resolution of optic nerve sheath thickening. EEG abnormalities persisted without clinical significance. This first pediatric case of A20 Haploinsufficiency with low-titer anti-GAD65 antibody positivity and suspected immunemediated central nervous system (CNS) disease expands the clinical spectrum of the disease and highlights the need for vigilance for autoimmune complications even during maintenance immunosuppression.",
+      "authors": [
+        "Ronghui Pu",
+        "Li Pan",
+        "Zhuanggui Chen",
+        "Xiaoyuan Yang",
+        "Yating Li"
+      ],
+      "published_date": "2026-Dec",
+      "indexed_date": "2026-12-31",
+      "journal": "Annals of clinical and laboratory science",
+      "doi": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263505/",
+      "categories": [],
+      "keywords": [
+        "A20 haploinsufficiency",
+        "Anti-GAD65 antibody",
+        "TNFAIP3",
+        "case report",
+        "pediatric"
+      ],
+      "publication_types": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "extra": {
+        "prefilter_score": 35,
+        "ai": {
+          "score": 5,
+          "topic": "Pediatric A20 haploinsufficiency case",
+          "reason": "Clinical case report with incidental EEG; outside the researcher's methodological and sleep/animal scope.",
+          "summary": "This case report presents a 5-year-old boy with genetically confirmed TNFAIP3 mutation and A20 haploinsufficiency who developed optic nerve sheath thickening, papilledema, and low-titer CSF anti-GAD65 antibodies during maintenance immunosuppression. A broad-spectrum immunosuppression trial produced headache and papilledema remission, with anti-GAD65 antibodies becoming undetectable and MRI resolution at 1 year.",
+          "keywords": [
+            "A20 haploinsufficiency",
+            "TNFAIP3",
+            "anti-GAD65 antibodies",
+            "optic nerve sheath thickening",
+            "pediatric autoimmune CNS disease"
+          ],
+          "paper_type": "Case Report",
           "digest_pick": true
         }
       }
